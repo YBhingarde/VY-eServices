@@ -1,0 +1,3 @@
+# ही file ".dev.vars" नावाने copy करा (फक्त local testing साठी, GitHub वर टाकू नका)
+ADMIN_PASSWORD=apla-strong-password-ithe
+SESSION_SECRET=kahihi-lamb-random-akshare-32-plus

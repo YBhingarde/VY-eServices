@@ -1,0 +1,358 @@
+// ===== VY E-Services : website logic =====
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const wa = (text) => `https://wa.me/${VY.whatsapp}?text=${encodeURIComponent(text)}`;
+
+  function toast(msg) {
+    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // ---------- सेवा list (icon + रंग) ----------
+  const SERVICES = [
+    { key: 'bharti', icon: 'ti-briefcase', c: '#FF7A00,#FF4D00' },
+    { key: 'pan', icon: 'ti-id', c: '#163C8C,#0A2463' },
+    { key: 'udyam', icon: 'ti-building-factory-2', c: '#12A150,#0B7A3B' },
+    { key: 'admission', icon: 'ti-school', c: '#6D4AFF,#4A2BD6' },
+    { key: 'project', icon: 'ti-chart-bar', c: '#FF7A00,#E85D00' },
+    { key: 'dl', icon: 'ti-car', c: '#1E6BFF,#0A4BD6' },
+    { key: 'pf', icon: 'ti-users', c: '#FF8A3D,#F26A00' },
+    { key: 'dsc', icon: 'ti-signature', c: '#5B3FD9,#3E25B0' },
+    { key: 'website', icon: 'ti-code', c: '#0E9F6E,#047857' },
+    { key: 'recharge', icon: 'ti-device-mobile', c: '#2563EB,#1D4ED8' },
+    { key: 'other', icon: 'ti-dots', c: '#FF7A00,#FF4D00' },
+  ];
+
+  // ---------- Contact links ----------
+  function setupContact() {
+    const hello = () => wa(t('wa.hello'));
+    ['#heroWa', '#waFloat', '#cWa', '#heroBub', '#popWa'].forEach((id) => { const el = $(id); if (el) el.href = hello(); });
+    $('#webWa').href = wa(t('wa.web'));
+    $('#cCall').href = 'tel:+91' + VY.phone; $('#cPhone').textContent = VY.phone;
+    $('#cWaNum').textContent = VY.phone;
+    $('#cMail').href = 'mailto:' + VY.email; $('#cEmail').textContent = VY.email;
+    $('#yr').textContent = new Date().getFullYear();
+  }
+
+  function onlineStatus() {
+    const h = new Date().getHours();
+    const on = h >= VY.workHours.start && h < VY.workHours.end;
+    const el = $('#onlineDot'); el.classList.toggle('on', on);
+    el.querySelector('span').textContent = t(on ? 'online' : 'offline');
+  }
+
+  // ---------- अक्षर मोठे (A+) ----------
+  const SIZES = [16, 18, 20];
+  function applyFont(i) { document.documentElement.style.setProperty('--fs', SIZES[i] + 'px'); }
+  let fontIdx = +(localStorage.getItem('vy_fs') || 0) % SIZES.length; applyFont(fontIdx);
+  $('#fontBtn').addEventListener('click', () => { fontIdx = (fontIdx + 1) % SIZES.length; localStorage.setItem('vy_fs', fontIdx); applyFont(fontIdx); });
+
+  // जुन्या / स्वस्त फोनवर blur बंद (speed साठी)
+  if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) document.body.classList.add('lite');
+
+  // ---------- सेवा render ----------
+  function renderServices() {
+    const q = ($('#q').value || '').trim().toLowerCase();
+    const grid = $('#svcGrid');
+    const list = SERVICES.filter((s) => !q || t('svc.' + s.key).toLowerCase().includes(q) || s.key.includes(q));
+    grid.innerHTML = list.map((s) => `
+      <button class="svc glass tilt spot" data-svc="${s.key}">
+        <span class="ic" style="background:linear-gradient(135deg,${s.c})"><i class="ti ${s.icon}"></i></span>
+        <b>${esc(t('svc.' + s.key))}</b>
+        <small><i class="ti ti-brand-whatsapp"></i>WhatsApp</small>
+      </button>`).join('');
+  }
+  $('#svcGrid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-svc]'); if (!b) return;
+    window.open(wa(t('wa.service', { s: t('svc.' + b.dataset.svc) })), '_blank', 'noopener');
+  });
+
+  // ---------- भरती ----------
+  let BH = [], CAT = 'all', LOADED = false, LIVE = [];
+  const todayMid = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  function daysLeft(dateStr) {
+    if (!dateStr) return null;
+    const [y, m, d] = dateStr.split('-').map(Number);
+    return Math.round((new Date(y, m - 1, d) - todayMid()) / 86400000);
+  }
+  function fmtDate(dateStr) {
+    if (!dateStr) return '—';
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const loc = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN' }[getLang()];
+    try { return new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' }).format(new Date(y, m - 1, d)); }
+    catch (e) { return `${d}/${m}/${y}`; }
+  }
+  function badge(n) {
+    if (n === null) return '';
+    if (n < 0) return `<span class="cd over">${t('bh.expired')}</span>`;
+    if (n === 0) return `<span class="cd hot">${t('bh.today')}</span>`;
+    if (n <= 3) return `<span class="cd hot">${t('bh.lastdays', { n })}</span>`;
+    return `<span class="cd">${t('bh.daysleft', { n })}</span>`;
+  }
+  const docsOf = (r) => pick(r, 'docs').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
+  function card(r) {
+    const n = daysLeft(r.last_date), over = n !== null && n < 0;
+    const title = pick(r, 'title'), docs = docsOf(r);
+    return `
+    <article class="bh-card glass tilt spot ${over ? 'expired' : ''}" id="bh-${r.id}" data-id="${r.id}">
+      <div class="bh-head">
+        <div class="row"><span class="cat">${esc(t('cat.' + (r.category || 'bharti')))}</span>${badge(n)}</div>
+        <h3>${esc(title)}</h3>${r.subtitle ? `<div class="subt">${esc(r.subtitle)}</div>` : ''}
+      </div>
+      ${r.image ? `<img class="bh-thumb" src="${esc(r.image)}" alt="${esc(title)}" loading="lazy" data-zoom>` : ''}
+      <div class="bh-body">
+        <div class="bh-meta ${r.posts ? '' : 'one'}">
+          ${r.posts ? `<div><small>${t('bh.posts')}</small><b>${esc(r.posts)}</b></div>` : ''}
+          <div class="date"><small>${t('bh.lastdate')}</small><b>${esc(fmtDate(r.last_date))}</b></div>
+        </div>
+        ${r.fee_note ? `<div class="fee"><i class="ti ti-receipt-rupee"></i> ${esc(r.fee_note)}</div>` : ''}
+        ${docs.length ? `<details class="docs"><summary><span>${t('bh.docs')} (${docs.length})</span><i class="ti ti-chevron-down"></i></summary>
+          <div class="hint">${t('bh.docs.hint')}</div>
+          <ul>${docs.map((d, i) => `<li><label><input type="checkbox" data-doc="${i}"><span>${esc(d)}</span></label></li>`).join('')}</ul></details>` : ''}
+        <div class="bh-actions">
+          <button class="btn btn-wa btn-sm" data-apply><i class="ti ti-brand-whatsapp"></i>${over ? t('bh.ask') : t('bh.apply')}</button>
+          ${r.official_link ? `<a class="btn btn-ghost btn-sm" href="${esc(r.official_link)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>${t('bh.official')}</a>` : ''}
+          <button class="btn btn-ghost btn-sm" data-share style="flex:0"><i class="ti ti-share"></i></button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderBharti() {
+    if (!LOADED) return;
+    const q = ($('#q').value || '').trim().toLowerCase();
+    const list = BH.filter((r) => (CAT === 'all' || r.category === CAT) &&
+      (!q || [r.title_mr, r.title_hi, r.title_en, r.subtitle].join(' ').toLowerCase().includes(q)));
+    $('#bhGrid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty glass">${t('bh.empty')}</div>`;
+
+    // Ticker + hero mini: फक्त चालू भरती
+    const live = BH.filter((r) => { const n = daysLeft(r.last_date); return n === null || n >= 0; });
+    const tk = $('#ticker');
+    if (live.length) {
+      tk.hidden = false;
+      const items = live.map((r) => `<a href="#bh-${r.id}">🔴 ${esc(pick(r, 'title'))}${r.last_date ? ' · ' + t('bh.lastdate') + ': ' + esc(fmtDate(r.last_date)) : ''}</a>`).join('');
+      $('#tickerMove').innerHTML = items + items;
+    } else {
+      tk.hidden = true;
+    }
+    LIVE = live;
+    // Hero badge: सर्वात जवळची शेवटची तारीख असलेली भरती
+    const pb = $('#pbNewT'), pd = $('#pbNewD');
+    if (pb) {
+      if (live.length) {
+        const r = live[0], n = daysLeft(r.last_date);
+        pb.removeAttribute('data-i18n'); pb.textContent = pick(r, 'title');
+        pd.hidden = n === null; if (n !== null) pd.textContent = n === 0 ? t('pb.today') : t('pb.left', { n });
+        $('#pbNew').href = '#bh-' + r.id;
+      } else { pb.textContent = t('pb.none'); pd.hidden = true; $('#pbNew').href = '#bharti'; }
+    }
+  }
+
+  async function loadBharti() {
+    try {
+      const r = await fetch('/api/bharti');
+      if (!r.ok) throw 0;
+      BH = (await r.json()).items || [];
+    } catch (e) {
+      try { BH = await (await fetch('data/bharti.json')).json(); } catch (e2) { BH = []; }
+    }
+    LOADED = true;
+    renderBharti();
+    if (location.hash.startsWith('#bh-')) document.querySelector(location.hash)?.scrollIntoView();
+  }
+
+  $('#filters').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    CAT = b.dataset.cat; $$('#filters button').forEach((x) => x.classList.toggle('active', x === b)); renderBharti();
+  });
+
+  $('#bhGrid').addEventListener('click', async (e) => {
+    const cardEl = e.target.closest('.bh-card'); if (!cardEl) return;
+    const r = BH.find((x) => String(x.id) === cardEl.dataset.id); if (!r) return;
+    if (e.target.closest('[data-zoom]')) { const lb = $('#lightbox'); lb.querySelector('img').src = r.image; lb.classList.add('open'); return; }
+    if (e.target.closest('[data-apply]')) {
+      const docs = docsOf(r), checked = $$('input[data-doc]', cardEl).filter((c) => c.checked).map((c) => +c.dataset.doc);
+      let msg = t('wa.apply', { s: pick(r, 'title') });
+      if (checked.length) {
+        msg += `\n\n✅ ${t('wa.have')}\n` + checked.map((i) => '• ' + docs[i]).join('\n');
+        const miss = docs.filter((_, i) => !checked.includes(i));
+        if (miss.length) msg += `\n\n❌ ${t('wa.missing')}\n` + miss.map((d) => '• ' + d).join('\n');
+      }
+      window.open(wa(msg), '_blank', 'noopener');
+      return;
+    }
+    if (e.target.closest('[data-share]')) {
+      const url = location.origin + location.pathname + '#bh-' + r.id;
+      if (navigator.share) { try { await navigator.share({ title: pick(r, 'title'), url }); } catch (err) {} }
+      else { try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch (err) {} }
+    }
+  });
+  $('#lightbox').addEventListener('click', () => $('#lightbox').classList.remove('open'));
+
+  // ---------- Search ----------
+  $('#q').addEventListener('input', () => { renderBharti(); renderServices(); });
+
+  // ---------- Status check ----------
+  $('#stMobile').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
+  $('#statusForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const receipt = $('#stReceipt').value.trim().toUpperCase(), mobile = $('#stMobile').value.trim();
+    const out = $('#stResult');
+    if (!receipt || mobile.length !== 10) { out.innerHTML = `<div class="err">${t('status.err')}</div>`; return; }
+    out.innerHTML = `<div style="color:var(--muted)">${t('bh.loading')}</div>`;
+    try {
+      const r = await fetch(`/api/status?receipt=${encodeURIComponent(receipt)}&mobile=${mobile}`);
+      const j = await r.json();
+      if (!j.ok) throw 0;
+      const it = j.item, steps = ['received', 'in_progress', 'done'], idx = steps.indexOf(it.work_status);
+      out.innerHTML = `
+        <div style="font-weight:700;color:var(--navy)">${esc(it.service_name)} <span style="color:var(--muted);font-weight:500">· ${esc(it.receipt_no)}</span></div>
+        <div class="track-line">${steps.map((s, i) => `${i ? `<div class="bar ${i <= idx ? 'on' : ''}"></div>` : ''}<div class="st ${i <= idx ? 'on' : ''}">${t('work.' + s)}</div>`).join('')}</div>
+        <div style="font-weight:600;color:${it.pay_status === 'paid' ? 'var(--green)' : 'var(--amber)'}">${t('pay.' + it.pay_status)}</div>`;
+    } catch (err) { out.innerHTML = `<div class="err">${t('status.notfound')}</div>`; }
+  });
+
+  // ---------- Reveal on scroll + tabbar active ----------
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+  $$('.reveal').forEach((el) => io.observe(el));
+  const secs = ['home', 'bharti', 'services', 'tools', 'status', 'about', 'contact'].map((id) => document.getElementById(id));
+  const so = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (en.isIntersecting) $$('#tabbar a, .nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach((s) => s && so.observe(s));
+
+  // ---------- Hero animation frames (scroll सोबत) ----------
+  function setupFrames() {
+    const F = VY.frames; if (!F || !F.count) return;
+    const cv = $('#frameCanvas'), ctx = cv.getContext('2d');
+    const mobile = matchMedia('(max-width: 640px)').matches;
+    const step = mobile && F.count > 60 ? 2 : 1; // मोबाईलवर निम्मे frames (speed)
+    const imgs = [];
+    for (let i = 1; i <= F.count; i += step) { const im = new Image(); im.src = F.path(i); imgs.push(im); }
+    const draw = (i) => { const im = imgs[i]; if (im && im.complete && im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; ctx.drawImage(im, 0, 0); } };
+    imgs[0].onload = () => { cv.style.display = 'block'; $$('#heroArt > :not(canvas)').forEach((e) => (e.style.display = 'none')); draw(0); };
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 1.2)));
+        draw(Math.min(imgs.length - 1, Math.floor(p * imgs.length))); ticking = false;
+      });
+    }, { passive: true });
+  }
+
+
+  // ===================== v2: animations =====================
+  // ---------- Rotating words (pill) ----------
+  let rotI = 0, rotT;
+  function startRot() {
+    clearInterval(rotT);
+    const words = t('hero.rot').split('|'), el = $('#rot');
+    const show = () => { el.textContent = words[rotI % words.length]; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); rotI++; };
+    show(); rotT = setInterval(show, 2200);
+  }
+
+  // ---------- Count-up numbers ----------
+  const co = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return; co.unobserve(en.target);
+    const el = en.target, to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+    const step = (now) => { const p = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .5 });
+  $$('[data-count]').forEach((el) => co.observe(el));
+
+  // ---------- Marquee + home tools ----------
+  function renderMarquee() {
+    const items = SERVICES.map((s) => `<span class="mi"><i class="ti ${s.icon}"></i>${esc(t('svc.' + s.key))}</span>`).join('');
+    $('#marquee').innerHTML = items + items;
+  }
+  function renderTools() {
+    $('#tlGrid').innerHTML = TOOLS.map((x, i) => `
+      <a class="tl glass tilt spot reveal in" href="tools.html#${x.id}">
+        <span class="ic" style="background:linear-gradient(135deg,${x.c})"><i class="ti ${x.icon}"></i></span>
+        <span><b>${esc(t('tl.' + x.id))}</b><small>${esc(t('tl.' + x.id + '.d'))}</small></span>
+        <i class="ti ti-arrow-up-right go"></i>
+      </a>`).join('');
+  }
+
+  // ---------- Hero parallax: mouse हलवला की layers वेगवेगळ्या वेगाने हलतात ----------
+  const art = $('#heroArt'), layers = $$('#heroArt [data-depth]');
+  function parallax(e) {
+    const r = art.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+    const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+    layers.forEach((el) => { const d = +el.dataset.depth * 0.45; el.style.translate = `${(-x * d).toFixed(1)}px ${(-y * d).toFixed(1)}px`; });
+  }
+
+  // ---------- 3D tilt + spotlight (फक्त mouse वर) ----------
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let last = null;
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest('.tilt');
+      if (last && last !== el) { last.style.transform = ''; }
+      last = el;
+      const g = $('#glow'); g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
+      parallax(e);
+      if (!el) return;
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 9}deg) translateY(-4px)`;
+      el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { if (last) last.style.transform = ''; });
+  }
+
+  // ---------- Scroll progress + back to top ----------
+  const prog = $('#progress'), top = $('#toTop'), ring = $('#topRing');
+  let sTick = false;
+  addEventListener('scroll', () => {
+    if (sTick) return; sTick = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0;
+      prog.style.transform = `scaleX(${p})`; ring.style.strokeDashoffset = 138 - 138 * p;
+      top.classList.toggle('show', scrollY > innerHeight * 0.8); sTick = false;
+    });
+  }, { passive: true });
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---------- Preloader ----------
+  const t0 = Date.now();
+  function hidePre() { const pl = $('#preloader'); if (!pl || pl.classList.contains('done')) return; setTimeout(() => { pl.classList.add('done'); document.body.classList.add('ready'); setTimeout(popup, 2600); }, Math.max(0, 600 - (Date.now() - t0))); }
+  addEventListener('load', hidePre); setTimeout(hidePre, 2500);
+
+  // ---------- Welcome popup (एका session मध्ये एकदाच) ----------
+  const wel = $('#welcome');
+  function popup() {
+    try { if (sessionStorage.getItem('vy_pop')) return; sessionStorage.setItem('vy_pop', '1'); } catch (e) {}
+    if (location.hash && location.hash !== '#home') return;
+    fillPopup(); wel.classList.add('open');
+    const m = wel.querySelector('.modal'), cols = ['#FF7A00', '#FFD21F', '#163C8C', '#12A150', '#FF4D00'];
+    for (let i = 0; i < 16; i++) { const sp = document.createElement('i'); sp.className = 'sparkle'; sp.style.left = Math.random() * 100 + '%'; sp.style.top = '-10px'; sp.style.background = cols[i % cols.length]; sp.style.animationDelay = Math.random() * 2.5 + 's'; m.prepend(sp); }
+  }
+  function fillPopup() {
+    const lt = $('#popLatest');
+    if (LIVE.length) {
+      const r = LIVE[0]; lt.hidden = false;
+      $('#popLatestT').textContent = pick(r, 'title');
+      const n = daysLeft(r.last_date);
+      $('#popLatestD').textContent = r.last_date ? `${t('bh.lastdate')}: ${fmtDate(r.last_date)}${n !== null && n >= 0 ? ' · ' + (n === 0 ? t('bh.today') : t('bh.daysleft', { n })) : ''}` : '';
+      lt.onclick = () => { closePop(); setTimeout(() => document.getElementById('bh-' + r.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200); };
+    } else lt.hidden = true;
+  }
+  function closePop() { wel.classList.remove('open'); }
+  $('#popX').addEventListener('click', closePop); $('#popLater').addEventListener('click', closePop); $('#popSee').addEventListener('click', closePop);
+  wel.addEventListener('click', (e) => { if (e.target === wel) closePop(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
+
+  // ---------- Language ----------
+  $$('[data-lang-btn]').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.langBtn)));
+  document.addEventListener('langchange', () => { document.body.classList.add('lang-fade'); setTimeout(() => document.body.classList.remove('lang-fade'), 220); setupContact(); onlineStatus(); renderServices(); renderBharti(); renderMarquee(); renderTools(); startRot(); if (wel.classList.contains('open')) fillPopup(); });
+
+  applyLang();
+  loadBharti();
+  setupFrames();
+  setInterval(onlineStatus, 60000);
+})();

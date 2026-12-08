@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | VY E-Services</title>
+  <meta name="theme-color" content="#0A2463">
+  <link rel="icon" href="../images/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ===== Login ===== -->
+  <div class="login-wrap" id="loginView" hidden>
+    <form class="login glass" id="loginForm">
+      <img src="../images/logo/vy-logo.png" alt="VY E-Services">
+      <h1>Admin Login</h1>
+      <input class="input" type="password" id="pw" placeholder="Password" autocomplete="current-password" style="width:100%">
+      <div class="err" id="loginErr"></div>
+      <button class="btn btn-navy" style="width:100%;margin-top:14px"><i class="ti ti-lock-open"></i>Login</button>
+      <a href="../index.html" style="display:block;margin-top:14px;color:var(--muted)">← Website</a>
+    </form>
+  </div>
+
+  <!-- ===== App ===== -->
+  <div id="app" hidden>
+    <header class="adm-top container">
+      <div class="bar glass">
+        <img src="../images/logo/vy-logo.png" alt="">
+        <span class="ttl">Admin</span>
+        <nav class="tabs" id="tabs">
+          <button data-page="dash" class="active"><i class="ti ti-layout-dashboard"></i>डॅशबोर्ड</button>
+          <button data-page="bill"><i class="ti ti-file-plus"></i>नवीन बिल</button>
+          <button data-page="bills"><i class="ti ti-receipt"></i>बिल्स / कामे</button>
+          <button data-page="bharti"><i class="ti ti-speakerphone"></i>भरती + Banner</button>
+          <button data-page="prices"><i class="ti ti-currency-rupee"></i>Price List</button>
+        </nav>
+        <span class="sp"></span>
+        <a class="icon-btn" href="../index.html" target="_blank" title="Website"><i class="ti ti-world"></i></a>
+        <button class="icon-btn" id="logout" title="Logout"><i class="ti ti-logout"></i></button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- ===== Dashboard ===== -->
+      <section class="page active" id="p-dash">
+        <h2>नमस्कार 👋 <span class="sp"></span><button class="btn btn-primary btn-sm" data-go="bill"><i class="ti ti-plus"></i>नवीन बिल</button></h2>
+        <div class="tiles" id="tiles"></div>
+        <div class="panel glass" style="margin-top:16px">
+          <b style="color:var(--navy)">मागील 14 दिवसांची कमाई (सेवा शुल्क)</b>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="panel glass">
+          <h2 style="font-size:1.15rem">अलीकडील बिल्स <span class="sp"></span>
+            <input class="input" type="date" id="exFrom" style="flex:0 1 160px;min-width:0"> <input class="input" type="date" id="exTo" style="flex:0 1 160px;min-width:0">
+            <a class="btn btn-ghost btn-sm" id="exportBtn"><i class="ti ti-file-spreadsheet"></i>Excel Download</a>
+          </h2>
+          <div class="table-wrap"><table class="tbl" id="recentTbl"></table></div>
+        </div>
+      </section>
+
+      <!-- ===== नवीन / Edit बिल ===== -->
+      <section class="page" id="p-bill">
+        <h2 id="billTitle">नवीन बिल</h2>
+        <form id="billForm" class="bill-layout" novalidate>
+          <div>
+            <div class="panel glass">
+              <div class="fgrid">
+                <div class="f"><label>ग्राहकाचे नाव <span class="req">*</span></label><input class="input" name="customer_name" required></div>
+                <div class="f"><label>मोबाईल <span class="req">*</span></label><input class="input" name="mobile" inputmode="numeric" maxlength="10" required></div>
+                <div class="f"><label>दिनांक</label><input class="input" type="date" name="bill_date"></div>
+                <div class="f full"><label>पत्ता (optional)</label><input class="input" name="address"></div>
+                <div class="f"><label>सेवा <span class="req">*</span></label><select class="input" name="service_key" id="svcSel"></select></div>
+                <div class="f"><label>सेवेचे नाव (बिलवर दिसेल) <span class="req">*</span></label><input class="input" name="service_name" required><span class="hint">उदा. DMER Staff Nurse भरती अर्ज</span></div>
+                <div class="f"><label>Application / Ref No.</label><input class="input" name="ref_no"><span class="hint">सरकारी साईटवरचा acknowledgement नंबर</span></div>
+              </div>
+            </div>
+            <div class="panel glass">
+              <div class="fgrid money">
+                <div class="f"><label>शासकीय फी (₹)</label><input class="input" type="number" min="0" step="1" name="govt_fee"></div>
+                <div class="f"><label>सेवा शुल्क (₹)</label><input class="input" type="number" min="0" step="1" name="service_charge"></div>
+                <div class="f"><label>इतर शुल्क (₹)</label><input class="input" type="number" min="0" step="1" name="other_charge"></div>
+                <div class="f"><label>इतर शुल्काचे नाव</label><input class="input" name="other_label" placeholder="प्रिंट / फोटो / स्कॅन" style="text-align:left;font-weight:400"></div>
+                <div class="f"><label>सूट / Discount (₹)</label><input class="input" type="number" min="0" step="1" name="discount"></div>
+              </div>
+            </div>
+            <div class="panel glass">
+              <div class="fgrid">
+                <div class="f money"><label>भरलेली रक्कम (₹)</label><input class="input" type="number" min="0" step="1" name="paid"><button type="button" class="btn btn-ghost btn-sm" id="fullPaid">पूर्ण भरले</button></div>
+                <div class="f"><label>पेमेंट प्रकार</label><select class="input" name="payment_mode"><option>UPI</option><option>Cash</option><option>Bank</option></select></div>
+                <div class="f"><label>कामाचा स्टेटस</label><select class="input" name="work_status"><option value="received">मिळाले</option><option value="in_progress">काम सुरू</option><option value="done">पूर्ण</option></select></div>
+                <div class="f full"><label>टीप (फक्त तुमच्यासाठी)</label><input class="input" name="note"></div>
+              </div>
+            </div>
+          </div>
+          <aside class="summary glass">
+            <h3><i class="ti ti-receipt"></i> हिशोब</h3>
+            <div class="ln"><span>शासकीय फी</span><b id="sGovt">₹0</b></div>
+            <div class="ln"><span>सेवा शुल्क</span><b id="sSvc">₹0</b></div>
+            <div class="ln"><span>इतर</span><b id="sOther">₹0</b></div>
+            <div class="ln"><span>सूट</span><b id="sDisc">− ₹0</b></div>
+            <div class="ln tot"><span>एकूण</span><span id="sTot">₹0</span></div>
+            <div class="ln"><span>भरले</span><b id="sPaid">₹0</b></div>
+            <div class="ln due"><span>बाकी</span><span id="sDue">₹0</span></div>
+            <div class="err" id="billErr"></div>
+            <button class="btn btn-primary" type="submit" id="saveBill"><i class="ti ti-device-floppy"></i>Save आणि पावती बनवा</button>
+            <button class="btn btn-ghost" type="button" id="resetBill"><i class="ti ti-refresh"></i>नवीन / रिकामे करा</button>
+          </aside>
+        </form>
+      </section>
+
+      <!-- ===== Bills list ===== -->
+      <section class="page" id="p-bills">
+        <h2>बिल्स / कामे <span class="sp"></span><button class="btn btn-primary btn-sm" data-go="bill"><i class="ti ti-plus"></i>नवीन बिल</button></h2>
+        <div class="panel glass">
+          <div class="toolbar">
+            <input class="input" id="bq" placeholder="शोधा: नाव, मोबाईल, Receipt No., सेवा">
+            <select class="input" id="bWork"><option value="">सर्व काम</option><option value="received">मिळाले</option><option value="in_progress">काम सुरू</option><option value="done">पूर्ण</option></select>
+            <select class="input" id="bPay"><option value="">सर्व पेमेंट</option><option value="paid">पूर्ण</option><option value="partial">अर्धवट</option><option value="pending">बाकी</option></select>
+            <input class="input" type="date" id="bFrom"><input class="input" type="date" id="bTo">
+          </div>
+          <div class="table-wrap"><table class="tbl" id="billsTbl"></table></div>
+          <div class="pager"><span id="bCount"></span><span><button class="btn btn-ghost btn-sm" id="bPrev">←</button> <button class="btn btn-ghost btn-sm" id="bNext">→</button></span></div>
+        </div>
+      </section>
+
+      <!-- ===== भरती + Banner Maker ===== -->
+      <section class="page" id="p-bharti">
+        <h2>भरती / योजना + Banner Maker <span class="sp"></span><button class="btn btn-primary btn-sm" id="bhNew"><i class="ti ti-plus"></i>नवीन भरती</button></h2>
+        <div class="bh-layout">
+          <div>
+            <form class="panel glass" id="bhForm" novalidate>
+              <b style="color:var(--navy)" id="bhFormTitle">नवीन भरती</b>
+              <div class="fgrid" style="margin-top:10px">
+                <div class="f full"><label>Title (मराठी) <span class="req">*</span></label><input class="input" name="title_mr" placeholder="उदा. DMER अधिपरिचारिका भरती 2026"></div>
+                <div class="f"><label>Title (हिंदी)</label><input class="input" name="title_hi"></div>
+                <div class="f"><label>Title (English)</label><input class="input" name="title_en"></div>
+                <div class="f"><label>Subtitle</label><input class="input" name="subtitle" placeholder="(Staff Nurse)"></div>
+                <div class="f"><label>Category</label><select class="input" name="category"><option value="bharti">भरती</option><option value="admission">प्रवेश</option><option value="yojana">योजना</option><option value="certificate">प्रमाणपत्र</option></select></div>
+                <div class="f"><label>जागा</label><input class="input" name="posts" placeholder="3911"></div>
+                <div class="f"><label>शेवटची तारीख</label><input class="input" type="date" name="last_date"></div>
+                <div class="f full"><label>फी माहिती (optional)</label><input class="input" name="fee_note" placeholder="शासकीय फी: Open ₹1000 / राखीव ₹900"></div>
+                <div class="f full"><label>लागणारी कागदपत्रे (मराठी) — एका ओळीत एक</label><textarea class="input" name="docs_mr"></textarea></div>
+                <div class="f"><label>कागदपत्रे (हिंदी)</label><textarea class="input" name="docs_hi"></textarea></div>
+                <div class="f"><label>Documents (English)</label><textarea class="input" name="docs_en"></textarea></div>
+                <div class="f full"><label>अधिकृत वेबसाईट लिंक</label><input class="input" name="official_link" placeholder="https://..."></div>
+                <div class="f full"><label>Image path (optional)</label><input class="input" name="image" placeholder="images/banners/xyz.jpg"><span class="hint">Image नसेल तरी चालेल, website वर design केलेला card आपोआप दिसतो.</span></div>
+                <div class="f"><label style="display:flex;gap:10px;align-items:center"><span class="switch"><input type="checkbox" name="active" checked><span></span></span>Website वर दाखवा</label></div>
+              </div>
+              <div class="err" id="bhErr"></div>
+              <div class="row-btns">
+                <button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy"></i>Save (Website वर Live)</button>
+                <button class="btn btn-ghost" type="button" id="bhClear"><i class="ti ti-refresh"></i>रिकामे करा</button>
+              </div>
+            </form>
+            <div class="panel glass bh-list" id="bhList"></div>
+          </div>
+          <aside class="banner-box glass">
+            <b style="color:var(--navy);display:flex;gap:6px;align-items:center"><i class="ti ti-photo"></i>Banner Preview (Live)</b>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+              <div class="seg wide" id="bnSize"><button class="active" data-v="square">Post 1:1</button><button data-v="story">Status 9:16</button></div>
+              <div class="seg wide" id="bnLang"><button class="active" data-v="mr">मरा</button><button data-v="hi">हिं</button><button data-v="en">EN</button></div>
+            </div>
+            <canvas id="bnCanvas" width="1080" height="1080"></canvas>
+            <div class="row-btns">
+              <button class="btn btn-navy" type="button" id="bnDl"><i class="ti ti-download"></i>PNG Download</button>
+              <button class="btn btn-ghost" type="button" id="bnCap"><i class="ti ti-copy"></i>Caption Copy</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== Price list ===== -->
+      <section class="page" id="p-prices">
+        <h2>Price List (सेवा आणि charges) <span class="sp"></span><button class="btn btn-ghost btn-sm" id="pAdd"><i class="ti ti-plus"></i>सेवा जोडा</button><button class="btn btn-primary btn-sm" id="pSave"><i class="ti ti-device-floppy"></i>Save</button></h2>
+        <div class="panel glass">
+          <p style="color:var(--muted);margin-bottom:10px">बिल बनवताना सेवा निवडली की हे charges आपोआप भरतात (नंतर बिलमध्ये बदलता येतात).</p>
+          <div class="table-wrap"><table class="tbl price-tbl" id="priceTbl"></table></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="adm-tabbar glass" id="tabbar2">
+      <button data-page="dash" class="active"><i class="ti ti-layout-dashboard"></i>होम</button>
+      <button data-page="bill"><i class="ti ti-file-plus"></i>नवीन बिल</button>
+      <button data-page="bills"><i class="ti ti-receipt"></i>बिल्स</button>
+      <button data-page="bharti"><i class="ti ti-speakerphone"></i>भरती</button>
+      <button data-page="prices"><i class="ti ti-currency-rupee"></i>Price</button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/vendor/qrcode.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="banner.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

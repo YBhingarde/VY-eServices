@@ -1,0 +1,15 @@
+name = "vy-eservices"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+# Cloudflare D1 database (free)
+# 1) npx wrangler d1 create vy-db
+# 2) तिथे मिळालेला database_id खाली paste करा
+[[d1_databases]]
+binding = "DB"
+database_name = "vy-db"
+database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+
+# ADMIN_PASSWORD आणि SESSION_SECRET हे इथे लिहू नका.
+# Cloudflare Dashboard > Pages > vy-eservices > Settings > Variables and Secrets मध्ये "Secret" म्हणून टाका.
+# Local testing साठी .dev.vars file वापरा (README पहा).

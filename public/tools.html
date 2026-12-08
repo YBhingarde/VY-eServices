@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>मोफत टूल्स: फोटो/सही Resize, PDF, वय, EMI, QR | VY E-Services</title>
+  <meta name="description" content="सरकारी फॉर्मसाठी मोफत टूल्स: फोटो 20-50KB, सही 10-20KB, सही स्वच्छ करा, फोटोवर नाव-तारीख, JPG to PDF, PDF merge, PDF compress, वय, टक्केवारी, EMI, QR code. VY E-Services">
+  <meta name="theme-color" content="#0A2463">
+  <link rel="icon" href="images/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .t-hero { text-align: center; padding: 34px 0 10px; }
+    .t-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .t-hero h1 span { background: linear-gradient(90deg, #FF7A00, #FF3D00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .t-hero p { color: var(--muted); max-width: 640px; margin: 8px auto 0; }
+    .t-hero .pill { margin-top: 12px; }
+    .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 22px 0 8px; }
+    .pk { border-radius: 18px; padding: 14px 10px; text-align: center; cursor: pointer; border: 1px solid var(--glass-border); transition: transform .2s, box-shadow .2s, background .2s; color: var(--navy-ink); font-weight: 700; font-size: .92rem; line-height: 1.25; }
+    .pk .ic { width: 44px; height: 44px; border-radius: 14px; margin: 0 auto 8px; display: grid; place-items: center; color: #fff; font-size: 1.4rem; }
+    .pk:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .pk.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 12px 28px rgba(10,36,99,.3); }
+    .tool { border-radius: var(--r); padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; scroll-margin-top: 90px; animation: toolIn .45s cubic-bezier(.2,.9,.3,1.1); }
+    .tool.one { grid-template-columns: 1fr; }
+    @keyframes toolIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+    .tool h2 { color: var(--navy); font-size: 1.55rem; font-weight: 800; line-height: 1.2; display: flex; gap: 10px; align-items: center; }
+    .tool h2 .ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 1.3rem; flex: none; }
+    .tool .lead { color: var(--muted); margin-top: 4px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+    .field label, .lbl { font-weight: 600; color: var(--navy-ink); font-size: .92rem; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .input { width: 100%; min-width: 0; }
+    select.input { appearance: auto; }
+    .drop { display: block; border: 2px dashed rgba(10, 36, 99, .22); border-radius: 18px; padding: 22px; text-align: center; cursor: pointer; background: rgba(255,255,255,.55); transition: border .2s, background .2s; margin-top: 14px; }
+    .drop:hover, .drop.over { border-color: var(--orange); background: var(--orange-soft); }
+    .drop i { font-size: 2.1rem; color: var(--orange); }
+    .drop b { display: block; color: var(--navy); }
+    .drop small { color: var(--muted); }
+    .preview { border-radius: 18px; background: repeating-conic-gradient(#eef2f9 0 25%, #fff 0 50%) 50% / 20px 20px; min-height: 240px; display: grid; place-items: center; padding: 16px; border: 1px solid var(--line); }
+    .preview img, .preview canvas { max-height: 340px; max-width: 100%; box-shadow: var(--shadow); background: #fff; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .meta span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid var(--line); font-weight: 600; font-size: .9rem; color: var(--navy); }
+    .meta span.ok { color: var(--green); } .meta span.warn { color: #B07000; }
+    .wbtn { width: 100%; margin-top: 14px; }
+    .flist { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .flist li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: rgba(255,255,255,.8); border: 1px solid var(--line); }
+    .flist li img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; flex: none; }
+    .flist li .fi { width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; background: #FDE2E2; color: #C0262D; font-size: 1.4rem; flex: none; }
+    .flist li .nm { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .flist li small { color: var(--muted); }
+    .flist li button { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--navy); display: grid; place-items: center; }
+    .big-res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .big-res div { border-radius: 16px; padding: 16px 10px; text-align: center; background: rgba(255,255,255,.85); border: 1px solid var(--line); }
+    .big-res b { display: block; font-size: 1.7rem; color: var(--navy); line-height: 1.1; font-weight: 800; }
+    .big-res small { color: var(--muted); font-weight: 600; }
+    .big-res.two-c { grid-template-columns: 1fr 1fr; }
+    .big-res .hl b { color: var(--orange); }
+    .prog { height: 8px; border-radius: 8px; background: rgba(10,36,99,.08); overflow: hidden; margin-top: 12px; display: none; }
+    .prog span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--orange), var(--navy-2)); transition: width .2s; }
+    .card-sec { border-radius: 18px; padding: 16px; background: rgba(255,255,255,.6); border: 1px solid var(--line); }
+    .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--navy); margin: 14px 0 0; }
+    .range-row { display: flex; align-items: center; gap: 10px; }
+    .range-row input[type=range] { flex: 1; accent-color: var(--orange); }
+    .cta-box { margin-top: 26px; border-radius: var(--r); padding: 22px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .cta-box b { color: var(--navy); font-size: 1.2rem; }
+    @media (max-width: 860px) { .tool { grid-template-columns: 1fr; padding: 18px; } .picker { grid-template-columns: repeat(3, 1fr); } .three { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .picker { grid-template-columns: repeat(3, 1fr); gap: 8px; } .pk { padding: 10px 6px; font-size: .8rem; } .pk .ic { width: 38px; height: 38px; font-size: 1.2rem; } .big-res b { font-size: 1.35rem; } }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="bg" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="header container">
+    <div class="bar glass">
+      <a href="index.html" class="logo"><img src="images/logo/vy-logo.png" alt="VY E-Services" width="120" height="83"></a>
+      <nav class="nav"><a href="index.html" data-i18n="nav.home"></a><a href="index.html#bharti" data-i18n="nav.bharti"></a><a href="index.html#services" data-i18n="nav.services"></a><a href="tools.html" class="active" data-i18n="nav.tools"></a></nav>
+      <div class="hdr-tools"><div class="seg"><button data-lang-btn="mr">मरा</button><button data-lang-btn="hi">हिं</button><button data-lang-btn="en">EN</button></div></div>
+    </div>
+    <a class="back" href="index.html"><i class="ti ti-arrow-left"></i><span data-i18n="nav.home"></span></a>
+  </header>
+
+  <main class="container">
+    <div class="t-hero">
+      <h1><span data-i18n="tools.title"></span></h1>
+      <p data-i18n="tools.sub"></p>
+      <span class="pill"><i class="ti ti-lock"></i><span data-i18n="tp.private"></span></span>
+    </div>
+    <div class="picker" id="picker"></div>
+
+    <!-- 1. Resize -->
+    <section class="tool glass" data-tool="resize" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.resize"></span></h2>
+        <p class="lead" data-i18n="rz.sub"></p>
+        <label class="drop"><i class="ti ti-cloud-upload"></i><b data-i18n="rz.pick"></b><small data-i18n="tp.local"></small><input type="file" id="rzFile" accept="image/*" hidden></label>
+        <div class="field"><label data-i18n="rz.type"></label>
+          <select class="input" id="rzPreset"><option value="photo" data-i18n="rz.photo"></option><option value="sign" data-i18n="rz.sign"></option><option value="custom" data-i18n="rz.custom"></option></select></div>
+        <div class="two">
+          <div class="field"><label data-i18n="rz.w"></label><input class="input" id="rzW" type="number" min="20" max="3000"></div>
+          <div class="field"><label data-i18n="rz.h"></label><input class="input" id="rzH" type="number" min="20" max="3000"></div>
+          <div class="field"><label data-i18n="rz.min"></label><input class="input" id="rzMin" type="number" min="0" max="2000"></div>
+          <div class="field"><label data-i18n="rz.max"></label><input class="input" id="rzMax" type="number" min="2" max="5000"></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="rzFit" style="width:18px;height:18px;accent-color:var(--orange)"><span data-i18n="rz.fit"></span></label>
+        <div class="two" style="margin-top:14px"><button class="btn btn-ghost" id="rzRot"><i class="ti ti-rotate-clockwise"></i><span data-i18n="rz.rotate"></span></button><button class="btn btn-primary" id="rzGo"><i class="ti ti-wand"></i><span data-i18n="rz.go"></span></button></div>
+      </div>
+      <div><div class="preview" id="rzPrev"><span style="color:var(--muted)" data-i18n="rz.none"></span></div><div class="meta" id="rzMeta"></div><a class="btn btn-navy wbtn" id="rzDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 2. Signature cleaner -->
+    <section class="tool glass" data-tool="sign" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.sign"></span></h2>
+        <p class="lead" data-i18n="sg.sub"></p>
+        <label class="drop"><i class="ti ti-signature"></i><b data-i18n="sg.pick"></b><small data-i18n="tp.local"></small><input type="file" id="sgFile" accept="image/*" hidden></label>
+        <div class="field"><label data-i18n="sg.thr"></label><div class="range-row"><input type="range" id="sgThr" min="-60" max="60" value="0"><b id="sgThrV">0</b></div></div>
+        <div class="two">
+          <div class="field"><label data-i18n="sg.ink"></label><select class="input" id="sgInk"><option value="#111111" data-i18n="sg.black"></option><option value="#0B2A8A" data-i18n="sg.blue"></option></select></div>
+          <div class="field"><label data-i18n="sg.out"></label><select class="input" id="sgOut"><option value="140x60">140 × 60 px</option><option value="350x150">350 × 150 px</option><option value="auto" data-i18n="sg.auto"></option></select></div>
+        </div>
+        <div class="field"><label data-i18n="rz.max"></label><input class="input" id="sgMax" type="number" value="20" min="2"></div>
+      </div>
+      <div><div class="preview" id="sgPrev"><span style="color:var(--muted)" data-i18n="rz.none"></span></div><div class="meta" id="sgMeta"></div><a class="btn btn-navy wbtn" id="sgDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 3. Name & date on photo -->
+    <section class="tool glass" data-tool="namedate" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.namedate"></span></h2>
+        <p class="lead" data-i18n="nd.sub"></p>
+        <label class="drop"><i class="ti ti-user-square"></i><b data-i18n="rz.pick"></b><small data-i18n="tp.local"></small><input type="file" id="ndFile" accept="image/*" hidden></label>
+        <div class="field"><label data-i18n="nd.name"></label><input class="input" id="ndName" placeholder="YASH BHINGARDE"></div>
+        <div class="two">
+          <div class="field"><label data-i18n="nd.date"></label><input class="input" type="date" id="ndDate"></div>
+          <div class="field"><label data-i18n="nd.size"></label><select class="input" id="ndSize"><option value="200x230">200 × 230 px</option><option value="350x450">350 × 450 px (3.5×4.5)</option><option value="413x531">413 × 531 px (300 DPI)</option></select></div>
+        </div>
+        <div class="field"><label data-i18n="rz.max"></label><input class="input" id="ndMax" type="number" value="50" min="5"></div>
+      </div>
+      <div><div class="preview" id="ndPrev"><span style="color:var(--muted)" data-i18n="rz.none"></span></div><div class="meta" id="ndMeta"></div><a class="btn btn-navy wbtn" id="ndDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 4. Images → PDF -->
+    <section class="tool glass" data-tool="img2pdf" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.img2pdf"></span></h2>
+        <p class="lead" data-i18n="ip.sub"></p>
+        <label class="drop"><i class="ti ti-photo-plus"></i><b data-i18n="ip.pick"></b><small data-i18n="tp.local"></small><input type="file" id="ipFile" accept="image/*" multiple hidden></label>
+        <div class="two">
+          <div class="field"><label data-i18n="ip.page"></label><select class="input" id="ipPage"><option value="a4" data-i18n="ip.a4"></option><option value="fit" data-i18n="ip.fit"></option></select></div>
+          <div class="field"><label data-i18n="tp.quality"></label><select class="input" id="ipQ"><option value="high" data-i18n="tp.high"></option><option value="med" selected data-i18n="tp.med"></option><option value="low" data-i18n="tp.low"></option></select></div>
+        </div>
+        <button class="btn btn-primary wbtn" id="ipGo"><i class="ti ti-file-type-pdf"></i><span data-i18n="ip.make"></span></button>
+        <div class="prog" id="ipProg"><span></span></div>
+      </div>
+      <div><ul class="flist" id="ipList"></ul><div class="meta" id="ipMeta"></div><a class="btn btn-navy wbtn" id="ipDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 5. Merge PDF -->
+    <section class="tool glass" data-tool="merge" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.merge"></span></h2>
+        <p class="lead" data-i18n="mg.sub"></p>
+        <label class="drop"><i class="ti ti-file-upload"></i><b data-i18n="mg.pick"></b><small data-i18n="tp.local"></small><input type="file" id="mgFile" accept="application/pdf" multiple hidden></label>
+        <button class="btn btn-primary wbtn" id="mgGo"><i class="ti ti-files"></i><span data-i18n="mg.make"></span></button>
+      </div>
+      <div><ul class="flist" id="mgList"></ul><div class="meta" id="mgMeta"></div><a class="btn btn-navy wbtn" id="mgDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 6. Compress PDF -->
+    <section class="tool glass" data-tool="compress" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.compress"></span></h2>
+        <p class="lead" data-i18n="cp.sub"></p>
+        <label class="drop"><i class="ti ti-file-upload"></i><b data-i18n="cp.pick"></b><small data-i18n="tp.local"></small><input type="file" id="cpFile" accept="application/pdf" hidden></label>
+        <div class="field"><label data-i18n="cp.level"></label><select class="input" id="cpLvl"><option value="low" data-i18n="cp.l1"></option><option value="med" selected data-i18n="cp.l2"></option><option value="high" data-i18n="cp.l3"></option></select></div>
+        <button class="btn btn-primary wbtn" id="cpGo"><i class="ti ti-file-zip"></i><span data-i18n="cp.make"></span></button>
+        <div class="prog" id="cpProg"><span></span></div>
+        <p class="disclaimer" style="margin-top:14px"><i class="ti ti-info-circle"></i><span data-i18n="cp.note"></span></p>
+      </div>
+      <div><ul class="flist" id="cpList"></ul><div class="big-res two-c" id="cpRes" hidden><div><b id="cpB">–</b><small data-i18n="tp.before"></small></div><div class="hl"><b id="cpA">–</b><small data-i18n="tp.after"></small></div></div><div class="meta" id="cpMeta"></div><a class="btn btn-navy wbtn" id="cpDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 7. Age -->
+    <section class="tool glass" data-tool="age" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.age"></span></h2>
+        <p class="lead" data-i18n="age.sub"></p>
+        <div class="field"><label for="dob" data-i18n="age.dob"></label><input class="input" type="date" id="dob"></div>
+        <div class="field"><label for="ason" data-i18n="age.ason"></label><input class="input" type="date" id="ason"></div>
+      </div>
+      <div>
+        <div class="big-res"><div class="hl"><b id="ay">–</b><small data-i18n="age.y"></small></div><div><b id="am">–</b><small data-i18n="age.m"></small></div><div><b id="ad">–</b><small data-i18n="age.d"></small></div></div>
+        <div class="meta" id="ageMeta"></div>
+        <p class="disclaimer" style="margin-top:12px"><i class="ti ti-info-circle"></i><span data-i18n="age.note"></span></p>
+      </div>
+    </section>
+
+    <!-- 8. Percentage / CGPA -->
+    <section class="tool glass" data-tool="percent" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.percent"></span></h2>
+        <div class="card-sec" style="margin-top:14px">
+          <div class="lbl" data-i18n="pc.marks"></div>
+          <div class="two"><div class="field"><label data-i18n="pc.obt"></label><input class="input" type="number" id="pcObt" min="0" placeholder="456"></div><div class="field"><label data-i18n="pc.total"></label><input class="input" type="number" id="pcTot" min="1" placeholder="500"></div></div>
+          <div class="big-res two-c"><div class="hl"><b id="pcRes">–</b><small>%</small></div><div><b id="pcGrade">–</b><small data-i18n="pc.cls"></small></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-sec" style="margin-top:14px">
+          <div class="lbl" data-i18n="pc.cgpa"></div>
+          <div class="two"><div class="field"><label>CGPA / CGPI</label><input class="input" type="number" step="0.01" id="pcCg" min="0" max="10" placeholder="8.4"></div><div class="field"><label data-i18n="pc.factor"></label><input class="input" type="number" step="0.05" id="pcF" value="9.5"></div></div>
+          <div class="big-res two-c" style="grid-template-columns:1fr"><div class="hl"><b id="pcCgRes">–</b><small>%</small></div></div>
+          <p class="disclaimer" style="margin-top:12px"><i class="ti ti-info-circle"></i><span data-i18n="pc.note"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EMI -->
+    <section class="tool glass" data-tool="emi" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.emi"></span></h2>
+        <div class="field"><label data-i18n="em.amt"></label><input class="input" type="number" id="emP" value="200000" min="0"></div>
+        <div class="two">
+          <div class="field"><label data-i18n="em.rate"></label><input class="input" type="number" step="0.05" id="emR" value="10.5" min="0"></div>
+          <div class="field"><label data-i18n="em.years"></label><input class="input" type="number" step="0.5" id="emN" value="3" min="0.5"></div>
+        </div>
+      </div>
+      <div>
+        <div class="big-res"><div class="hl"><b id="emE">–</b><small data-i18n="em.emi"></small></div><div><b id="emI">–</b><small data-i18n="em.int"></small></div><div><b id="emT">–</b><small data-i18n="em.total"></small></div></div>
+        <div class="card-sec" style="margin-top:12px"><div style="display:flex;height:14px;border-radius:8px;overflow:hidden"><span id="emBarP" style="background:var(--navy-2)"></span><span id="emBarI" style="background:var(--orange)"></span></div>
+        <div class="meta"><span>■ <span data-i18n="em.amt"></span></span><span style="color:var(--orange)">■ <span data-i18n="em.int"></span></span></div></div>
+      </div>
+    </section>
+
+    <!-- 10. Days -->
+    <section class="tool glass" data-tool="days" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.days"></span></h2>
+        <div class="two"><div class="field"><label data-i18n="dy.from"></label><input class="input" type="date" id="dyA"></div><div class="field"><label data-i18n="dy.to"></label><input class="input" type="date" id="dyB"></div></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="dyInc" style="width:18px;height:18px;accent-color:var(--orange)"><span data-i18n="dy.incl"></span></label>
+        <div class="big-res"><div class="hl"><b id="dyD">–</b><small data-i18n="age.d"></small></div><div><b id="dyW">–</b><small data-i18n="dy.weeks"></small></div><div><b id="dyM">–</b><small data-i18n="age.m"></small></div></div>
+      </div>
+      <div>
+        <div class="card-sec" style="margin-top:14px">
+          <div class="lbl" data-i18n="dy.add"></div>
+          <div class="two"><div class="field"><label data-i18n="dy.from"></label><input class="input" type="date" id="dyS"></div><div class="field"><label data-i18n="dy.n"></label><input class="input" type="number" id="dyN" value="30"></div></div>
+          <div class="big-res two-c" style="grid-template-columns:1fr"><div class="hl"><b id="dyR" style="font-size:1.3rem">–</b><small data-i18n="dy.after"></small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. QR -->
+    <section class="tool glass" data-tool="qr" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.qr"></span></h2>
+        <div class="field"><label data-i18n="qr.type"></label><select class="input" id="qrType"><option value="text" data-i18n="qr.link"></option><option value="upi" data-i18n="qr.upi"></option><option value="wa">WhatsApp</option></select></div>
+        <div id="qrText"><div class="field"><label data-i18n="qr.data"></label><textarea class="input" id="qrData" rows="3" placeholder="https://..."></textarea></div></div>
+        <div id="qrUpi" hidden>
+          <div class="field"><label data-i18n="qr.upiid"></label><input class="input" id="qrPa" placeholder="name@okaxis"></div>
+          <div class="two"><div class="field"><label data-i18n="qr.name"></label><input class="input" id="qrPn"></div><div class="field"><label data-i18n="qr.amt"></label><input class="input" type="number" id="qrAm" min="0"></div></div>
+        </div>
+        <div id="qrWa" hidden>
+          <div class="field"><label data-i18n="status.mobile"></label><input class="input" id="qrWn" inputmode="numeric" maxlength="10"></div>
+          <div class="field"><label data-i18n="qr.msg"></label><input class="input" id="qrWm"></div>
+        </div>
+      </div>
+      <div><div class="preview" id="qrPrev"><span style="color:var(--muted)" data-i18n="rz.none"></span></div><a class="btn btn-navy wbtn" id="qrDl" hidden download="qr-code.png"><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <div class="cta-box glass">
+      <div><b data-i18n="tp.need"></b><div style="color:var(--muted)" data-i18n="tp.needd"></div></div>
+      <a class="btn btn-wa" id="ctaWa" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="hero.cta1"></span></a>
+    </div>
+  </main>
+
+  <footer class="container"><div>© VY E-Services · <span data-i18n="tagline"></span></div><div class="dev-line"><span data-i18n="footer.dev"></span> <a href="https://yashbhingarde.vercel.app/" target="_blank" rel="noopener">Yash Bhingarde</a></div></footer>
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
