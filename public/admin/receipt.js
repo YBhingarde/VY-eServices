@@ -1,4 +1,4 @@
-// ===== Classic पावती / Receipt (३ भाषा) =====
+// ===== Classic receipt (Marathi / Hindi / English) =====
 (function () {
   const L = {
     mr: { title: 'पावती / RECEIPT', rno: 'पावती क्र.', date: 'दिनांक', name: 'ग्राहकाचे नाव', mobile: 'मोबाईल', addr: 'पत्ता', svc: 'सेवा', ref: 'अर्ज / Ref क्र.',

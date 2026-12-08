@@ -22,7 +22,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .container { width: min(1160px, 100% - 32px); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* ---------- Background colour blobs (glass च्या मागे) ---------- */
+/* ---------- Background colour blobs (behind the glass) ---------- */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(160deg, #F4F7FD 0%, #E8EFFB 45%, #FDF3EA 100%); }
 .bg span { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
 .bg span:nth-child(1) { width: 520px; height: 520px; background: #8FB2FF; top: -160px; left: -120px; }
@@ -109,7 +109,7 @@ section.block { padding: 44px 0; scroll-margin-top: 80px; }
 .filters button { border: 1px solid var(--line); background: rgba(255, 255, 255, .7); padding: 7px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; color: var(--muted); transition: all .2s; }
 .filters button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-/* ---------- भरती cards ---------- */
+/* ---------- Recruitment cards ---------- */
 .grid { display: grid; gap: 18px; }
 .bh-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
 .bh-card { border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
@@ -148,7 +148,7 @@ details.docs input[type=checkbox] { width: 18px; height: 18px; accent-color: var
 .skeleton { border-radius: var(--r); height: 330px; background: linear-gradient(90deg, rgba(255,255,255,.5) 25%, rgba(255,255,255,.85) 37%, rgba(255,255,255,.5) 63%); background-size: 400% 100%; animation: shimmer 1.4s infinite; border: 1px solid var(--glass-border); }
 .empty { padding: 28px; border-radius: var(--r); text-align: center; color: var(--muted); }
 
-/* ---------- सेवा ---------- */
+/* ---------- Services ---------- */
 .svc-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .svc { border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; cursor: pointer; transition: transform .2s, box-shadow .2s; text-align: left; border: 1px solid var(--glass-border); }
 .svc:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
@@ -418,7 +418,7 @@ footer img { height: 46px; margin: 0 auto 8px; }
 
 
 
-/* ---------- Entry animations (preloader नंतर) ---------- */
+/* ---------- Entry animations (after preloader) ---------- */
 .hero .rot-pill, .hero h1 > span, .hero p.sub, .hero .cta, .hero .stats { opacity: 0; transform: translateY(24px); }
 body.ready .hero .rot-pill { animation: upIn .7s cubic-bezier(.2,.8,.2,1) .05s forwards; }
 body.ready .hero h1 > span:nth-child(1) { animation: upIn .8s cubic-bezier(.2,.8,.2,1) .15s forwards; }
@@ -454,7 +454,7 @@ body.lang-fade main, body.lang-fade footer { opacity: .35; }
 
 
 /* =====================================================================
-   v4: Professional portrait card (साधं, realistic)
+   v4: Professional portrait card (clean, realistic)
    ===================================================================== */
 .hero-art.pro { width: min(400px, 100%); aspect-ratio: auto; padding: 16px 16px 0 0; container-type: normal; }
 .p-accent { position: absolute; top: 0; right: 0; width: calc(100% - 16px); height: calc(100% - 16px); border-radius: 30px; border: 2px solid rgba(255,122,0,.55); }

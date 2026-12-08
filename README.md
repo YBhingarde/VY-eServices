@@ -1,124 +1,84 @@
-# VY E-Services: Website + Admin (Cloudflare Pages + D1)
+# VY E-Services
 
-**Stack:** HTML + CSS + vanilla JavaScript (frontend) · Cloudflare Pages Functions, JavaScript (backend API) · Cloudflare D1, SQL (database).
-सगळं **free** plan वर चालतं. PHP / MySQL / वेगळा server लागत नाही.
+Website and admin panel for **VY E-Services**, an online e-seva service (government job applications, PAN, Udyam, DSC, college admissions and more), available in **Marathi, Hindi and English**.
 
----
+**Stack:** HTML + CSS + vanilla JavaScript (frontend) · Cloudflare Worker (backend API, `src/worker.js`) · Cloudflare D1 / SQLite (database). Runs entirely on Cloudflare's free plan.
 
-## 📁 Folder रचना
+## Features
+
+- **Website:** glass UI, 3 languages, live recruitment cards (countdown, document checklist → WhatsApp), services, work-status tracking, welcome popup, mobile tab bar
+- **11 free tools** (all client-side, nothing is uploaded): photo/signature resize to KB, signature cleaner, name & date on photo, images → PDF, merge PDF, compress PDF, age calculator, percentage/CGPA, EMI, day counter, QR code
+- **Admin panel** (`/admin/`, password protected): dashboard, bills/receipts with government fee and service charge shown separately, work status, recruitment manager with an automatic banner maker (post + status sizes), price list, CSV export
+
+## Project structure
 
 ```
 vy-eservices/
-├── public/                  ← Website (हेच live होते)
-│   ├── index.html           ← मुख्य साईट (मराठी · हिंदी · English)
-│   ├── tools.html           ← ११ मोफत टूल्स (फोटो/सही, PDF, वय, %, EMI, दिवस, QR)
-│   ├── css/style.css        ← Glass (iPhone style) design
-│   ├── js/config.js         ← ⭐ फोन, WhatsApp, email, UPI इथे बदला
-│   ├── js/i18n.js           ← ३ भाषांचा सगळा text
-│   ├── js/main.js           ← साईटचे logic
-│   ├── js/tools.js
-│   ├── js/vendor/           ← QR, pdf-lib, pdf.js (PDF tools साठी, local)
-│   ├── data/bharti.json     ← backup (API चालत नसेल तेव्हाच वापरला जातो)
-│   ├── images/logo/         ← vy-logo.png, favicon.png
-│   ├── images/hero/         ← तुमचा photo (yash.webp, yash-avatar.png)
-│   ├── images/banners/      ← भरतीचे banner images
-│   ├── frames/              ← hero animation frames (optional)
-│   └── admin/               ← Admin Panel (password ने सुरक्षित)
-│       ├── index.html       ← डॅशबोर्ड, बिल, भरती + Banner Maker, Price list
-│       ├── receipt.html     ← Classic पावती (Print / PDF / WhatsApp)
-│       ├── admin.js, banner.js, receipt.js, admin.css
-├── functions/api/           ← Backend API (Cloudflare Functions)
-├── lib/                     ← API चे helpers
-├── schema.sql               ← Database tables
-├── wrangler.toml            ← Cloudflare setting
-└── package.json
+├── public/                  # Static website
+│   ├── index.html           # Main site
+│   ├── tools.html           # Free tools
+│   ├── css/style.css
+│   ├── js/config.js         # Phone, WhatsApp, email, UPI ID: edit here
+│   ├── js/i18n.js           # All text in 3 languages
+│   ├── js/main.js, tools.js
+│   ├── js/vendor/           # qrcode, pdf-lib, pdf.js (bundled locally)
+│   ├── data/bharti.json     # Fallback data if the API is unavailable
+│   ├── images/              # logo, hero photo, banners
+│   ├── frames/              # Optional hero animation frames
+│   └── admin/               # Admin panel, receipt page, banner maker
+├── src/worker.js            # Worker entry: serves public/ and routes /api/*
+├── functions/api/           # API handlers
+├── lib/                     # Shared helpers (auth, validation, billing)
+├── schema.sql               # D1 tables + seed data
+└── wrangler.toml            # Cloudflare config
 ```
 
----
-
-## 🚀 Live करायच्या स्टेप्स (एकदाच)
-
-**लागेल:** Cloudflare account (free) आणि कॉम्प्युटरवर Node.js (nodejs.org वरून LTS).
+## Deploy (one time)
 
 ```bash
-# 1) folder मध्ये जा आणि install करा
-cd vy-eservices
 npm install
-
-# 2) Cloudflare ला login (browser उघडेल)
 npx wrangler login
-
-# 3) Database बनवा
-npx wrangler d1 create vy-db
-#    → आलेला "database_id" copy करून wrangler.toml मध्ये paste करा
-
-# 4) Database मध्ये tables + सुरुवातीचा data
-npm run db:remote
-
-# 5) Pages project बनवा आणि deploy करा
-npx wrangler pages project create vy-eservices --production-branch main
-npm run deploy
-#    → https://vy-eservices.pages.dev असा link मिळेल
-
-# 6) Admin password सेट करा (Secret, कुठेही code मध्ये दिसत नाही)
-npx wrangler pages secret put ADMIN_PASSWORD --project-name vy-eservices
-npx wrangler pages secret put SESSION_SECRET --project-name vy-eservices
-#    SESSION_SECRET = कोणतीही लांब random अक्षरे (32+), उदा. password generator वापरा
-
-# 7) Secret नंतर एकदा पुन्हा deploy
-npm run deploy
+npx wrangler d1 create vy-db             # paste the printed database_id into wrangler.toml
+npm run db:remote                        # create tables
 ```
 
-✅ झालं! Website: `https://vy-eservices.pages.dev` · Admin: `https://vy-eservices.pages.dev/admin/`
+**Auto-deploy from GitHub:** Cloudflare Dashboard → Workers & Pages → Create application → From Git repository → GitHub → select this repo → project name `vy-eservices` (must match `name` in wrangler.toml) → deploy command `npx wrangler deploy` → Deploy. Every `git push` then redeploys the site.
 
-**नंतर code बदलला की फक्त:** `npm run deploy`
+**Or deploy from the terminal:** `npm run deploy`
 
-**स्वतःचं domain (उदा. vyeservices.in):** Cloudflare Dashboard → Workers & Pages → vy-eservices → Custom domains → Set up.
-
----
-
-## 💻 आपल्या कॉम्प्युटरवर test करायला
+**Admin secrets** (after the first deploy):
 
 ```bash
-cp .dev.vars.example .dev.vars     # त्यात password लिहा
-npm run db:local
-npm run dev                        # → http://localhost:8788
+npx wrangler secret put ADMIN_PASSWORD   # strong password
+npx wrangler secret put SESSION_SECRET   # 32+ random characters
 ```
 
----
+Site: `https://vy-eservices.<your-subdomain>.workers.dev` · Admin: `/admin/`
 
-## ⚙️ रोजचं काम कसं करायचं
+## Local development
 
-| काम | कुठे |
+```bash
+cp .dev.vars.example .dev.vars           # set ADMIN_PASSWORD and SESSION_SECRET
+npm run db:local
+npm run dev                              # http://localhost:8788
+```
+
+## Configuration (`public/js/config.js`)
+
+| Key | Purpose |
 |---|---|
-| नवीन भरती टाकणे + Banner बनवणे | Admin → **भरती + Banner** → माहिती भरा → Save (साईटवर लगेच live) → PNG Download / Caption Copy |
-| बिल / पावती बनवणे | Admin → **नवीन बिल** → सेवा निवडा (charges आपोआप) → Save → पावती उघडेल → Print/PDF किंवा WhatsApp |
-| कामाचा status बदलणे | Admin → **बिल्स / कामे** → "काम" column मधून बदला. Customer साईटवर Receipt No. + मोबाईलने बघू शकतो |
-| सेवांचे charges | Admin → **Price List** |
-| महिन्याचा हिशोब Excel मध्ये | Admin → डॅशबोर्ड → तारखा निवडा → **Excel Download** |
+| `phone`, `whatsapp`, `email` | Contact details |
+| `upiId` | Shows a UPI QR for the balance on receipts |
+| `googleReviewLink` | Shows a Google review QR on receipts |
+| `workHours` | Hours for the "Online now" badge |
+| `frames.count` | Number of hero animation frames in `public/frames/` |
+
+## Security notes
+
+- Admin API requires a signed, HttpOnly session cookie (7 days).
+- Keep `ADMIN_PASSWORD` strong. Never commit `.dev.vars` (already in `.gitignore`).
+- Customer documents (Aadhaar, PAN etc.) are never stored on the website; collect them on WhatsApp only.
 
 ---
 
-## 🔧 Settings (`public/js/config.js`)
-
-- `phone`, `whatsapp`, `email`: संपर्क
-- `upiId`: उदा. `yourname@okaxis` टाकला की पावतीवर बाकी रकमेचा **UPI QR** आपोआप येतो
-- `googleReviewLink`: Google Business review link टाकला की पावतीवर **Review QR**
-- `workHours`: "आता Online / Offline" साठी वेळ
-- `frames.count`: hero animation frames (खाली पहा)
-
-### Animation frames
-`public/frames/` मध्ये `frame-0001.jpg, frame-0002.jpg …` टाका (80–120 frames, प्रत्येकी 100KB पेक्षा कमी), आणि `config.js` मध्ये `frames.count: 120` लिहा. Hero मध्ये scroll सोबत animation चालेल. Frame नावाचा pattern वेगळा असेल तर `frames.path` बदला.
-
-### भरतीसोबत image
-Image `public/images/banners/` मध्ये टाका, deploy करा, आणि Admin मध्ये "Image path" ला `images/banners/naav.jpg` लिहा. Image नसेल तरी website वर design केलेला card आपोआप दिसतो.
-
----
-
-## 🔒 Security
-
-- Admin API password शिवाय उघडत नाही (signed cookie, 7 दिवस login राहते).
-- **ADMIN_PASSWORD मजबूत ठेवा** (12+ अक्षरे, अंक आणि चिन्हांसह).
-- `.dev.vars` कधीही GitHub वर टाकू नका (`.gitignore` मध्ये आधीच आहे).
-- Customer चे Aadhaar/PAN documents website वर साठवले जात नाहीत. ते फक्त WhatsApp वर घ्या.
-- अजून सुरक्षा हवी असेल तर Cloudflare Zero Trust → Access ने `/admin/*` फक्त तुमच्या email ला उघडेल असं करता येतं (free).
+Designed & developed by [Yash Bhingarde](https://yashbhingarde.vercel.app/)

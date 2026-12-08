@@ -1,4 +1,4 @@
-// ===== ३ भाषा: मराठी (mr) · हिंदी (hi) · English (en) =====
+// ===== Translations: Marathi (mr) · Hindi (hi) · English (en) =====
 const I18N = {
   mr: {
     'nav.home': 'होम', 'nav.bharti': 'भरती', 'nav.services': 'सेवा', 'nav.tools': 'टूल्स', 'nav.status': 'स्टेटस', 'nav.contact': 'संपर्क',
@@ -164,13 +164,13 @@ function applyLang(lang) {
   document.dispatchEvent(new CustomEvent('langchange', { detail: cur }));
 }
 
-// भरतीतील title/docs भाषेनुसार (हिंदी/English नसेल तर मराठी)
+// Pick a recruitment field in the current language (falls back to Marathi)
 function pick(row, field) {
   const l = getLang();
   return (row[field + '_' + l] || row[field + '_mr'] || '').trim();
 }
 
-// ===== नवीन design चे text (३ भाषा) =====
+// ===== Text for the new design (3 languages) =====
 Object.assign(I18N.mr, {
   'pb.new': 'नवीन अपडेट', 'pb.none': 'भरतीचे नवीन अपडेट्स', 'pb.feeL': 'फी', 'pb.fee': 'पावतीसह पारदर्शक फी', 'pb.docsL': 'सोपी प्रक्रिया', 'pb.docs': 'कागदपत्रे WhatsApp वर पाठवा', 'pb.left': '{n} दिवस बाकी', 'pb.today': 'आज शेवटचा दिवस',
   'nav.about': 'आमच्याबद्दल',
@@ -250,7 +250,7 @@ Object.assign(I18N.en, {
   'tl.qr': 'QR Code maker', 'tl.qr.d': 'QR for link, UPI, text',
 });
 
-// सर्व टूल्सची यादी (home + tools page दोन्हीकडे वापरली जाते)
+// Tool list (used on both the home page and the tools page)
 const TOOLS = [
   { id: 'resize', icon: 'ti-photo-scan', c: '#FF7A00,#FF4D00' },
   { id: 'sign', icon: 'ti-signature', c: '#163C8C,#0A2463' },

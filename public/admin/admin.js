@@ -174,7 +174,7 @@
     return `नमस्कार ${b.customer_name},\nVY E-Services ची पावती 🧾\n\nReceipt No: ${b.receipt_no}\nसेवा: ${b.service_name}${b.ref_no ? `\nApplication No: ${b.ref_no}` : ''}\nशासकीय फी: ${rs(b.govt_fee)}\nसेवा शुल्क: ${rs(b.service_charge)}${b.other_charge ? `\nइतर: ${rs(b.other_charge)}` : ''}${b.discount ? `\nसूट: − ${rs(b.discount)}` : ''}\nएकूण: ${rs(b.total)}\nभरले: ${rs(b.paid)}${b.total - b.paid > 0 ? `\nबाकी: ${rs(b.total - b.paid)}` : ' ✅'}\nकाम: ${WORK[b.work_status]}\n\nस्टेटस बघा: ${location.origin}/#status\nधन्यवाद 🙏`;
   }
 
-  // ---------- भरती + Banner ----------
+  // ---------- Recruitment + Banner ----------
   const BF = $('#bhForm');
   let BHS = [], BH_EDIT = null, bnSize = 'square', bnLang = 'mr';
   const bhData = () => { const d = Object.fromEntries(new FormData(BF)); d.active = BF.elements.active.checked ? 1 : 0; return d; };

@@ -1,4 +1,4 @@
-// ===== Banner Maker: भरतीच्या माहितीवरून आपोआप banner (PNG) =====
+// ===== Banner Maker: auto-generates a PNG banner from recruitment details =====
 const BN_TXT = {
   mr: { posts: 'जागा', last: 'शेवटची तारीख', online: 'ऑनलाईन अर्ज सुरू!', apply: 'Apply Now', docs: 'लागणारी कागदपत्रे', scan: 'Scan करा · WhatsApp',
         tag: 'तुमची सेवा, आमची जबाबदारी!', contact: 'CONTACT US', email: 'EMAIL US', left: 'शेवटचे {n} दिवस!', today: 'आज शेवटचा दिवस!', more: '+ {n} अधिक',
@@ -27,7 +27,7 @@ function wrap(ctx, text, maxW) {
   if (line) lines.push(line);
   return lines;
 }
-// text box मध्ये बसेल असा font size शोधा
+// Find the largest font size that fits the text box
 function fit(ctx, text, maxW, maxLines, start, min, weight = 800) {
   for (let s = start; s >= min; s -= 2) {
     ctx.font = `${weight} ${s}px ${FONT}`;
@@ -65,7 +65,7 @@ function check(ctx, cx, cy, r) {
 async function drawBanner(canvas, d, opt = {}) {
   const lang = opt.lang || 'mr', story = opt.size === 'story', T = BN_TXT[lang];
   const W = 1080, H = story ? 1920 : 1080;
-  // format नुसार माप (Square मध्ये compact, Status मध्ये मोठे)
+  // Sizes per format (compact for square post, larger for status/story)
   const S = story
     ? { logo: 150, tStart: 92, tLines: 4, sub: 44, infoH: 150, postF: 76, dateF: 58, rbH: 100, gap: 34, rowH: 62, fs: 34, qr: 260, cols: 1 }
     : { logo: 104, tStart: 66, tLines: 2, sub: 34, infoH: 108, postF: 58, dateF: 46, rbH: 78, gap: 18, rowH: 44, fs: 26, qr: 178, cols: 2 };
@@ -84,7 +84,7 @@ async function drawBanner(canvas, d, opt = {}) {
   x.fillStyle = 'rgba(22,60,140,.07)'; x.beginPath(); x.arc(W - 40, story ? 520 : 300, 360, 0, Math.PI * 2); x.fill();
   x.fillStyle = 'rgba(255,122,0,.08)'; x.beginPath(); x.arc(60, H - 360, 300, 0, Math.PI * 2); x.fill();
   x.fillStyle = C.navy; x.fillRect(0, 0, W, 14); x.fillStyle = C.orange; x.fillRect(0, 14, W, 6);
-  // कोपऱ्यातले छोटे चौकोन (logo सारखे)
+  // Small corner squares (matching the logo)
   [[W - 70, 44, 22, C.navy], [W - 104, 78, 16, C.orange], [W - 64, 84, 14, C.navy], [W - 132, 46, 12, C.navy]].forEach(([a, b, z, c]) => { x.fillStyle = c; rr(x, a, b, z, z, 3); x.fill(); });
 
   // ---- Header: logo + category ----
@@ -111,7 +111,7 @@ async function drawBanner(canvas, d, opt = {}) {
   x.fillStyle = '#fff'; x.font = `800 ${tf.size}px ${FONT}`; x.textBaseline = 'top';
   tf.lines.forEach((l, i) => x.fillText(l, P + 40, y + 26 + i * lh));
   if (d.subtitle) { x.font = `700 ${S.sub}px ${FONT}`; x.fillStyle = '#FFB066'; x.fillText(d.subtitle, P + 40, y + 28 + tf.lines.length * lh); }
-  if (n !== null && n >= 0 && n <= 3) { // शेवटचे दिवस sticker
+  if (n !== null && n >= 0 && n <= 3) { // "Last days" sticker
     const r = story ? 82 : 70; x.save(); x.translate(W - P - 30, y - 4); x.rotate(-0.18);
     x.fillStyle = C.red; x.beginPath(); for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, rad = i % 2 ? r * 0.86 : r; x.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); } x.closePath(); x.fill();
     x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -121,7 +121,7 @@ async function drawBanner(canvas, d, opt = {}) {
   }
   y += boxH + S.gap;
 
-  // ---- जागा + शेवटची तारीख ----
+  // ---- Posts + last date ----
   const hasPosts = !!String(d.posts || '').trim(), w1 = hasPosts ? 320 : 0, w2 = boxW - (hasPosts ? w1 + 24 : 0);
   x.textAlign = 'center'; x.textBaseline = 'middle';
   if (hasPosts) {
@@ -139,7 +139,7 @@ async function drawBanner(canvas, d, opt = {}) {
   x.textAlign = 'left';
   y += S.infoH + S.gap;
 
-  // ---- ऑनलाईन अर्ज सुरू ribbon + Apply Now ----
+  // ---- "Online form started" ribbon + Apply Now ----
   const rbH = S.rbH, aw = story ? 230 : 210, ax = W - P - aw;
   x.fillStyle = C.yellow; x.beginPath();
   x.moveTo(P + 10, y + 8); x.lineTo(ax - 30, y); x.lineTo(ax - 10, y + rbH / 2); x.lineTo(ax - 30, y + rbH); x.lineTo(P, y + rbH - 6); x.lineTo(P + 18, y + rbH / 2); x.closePath(); x.fill();
@@ -150,7 +150,7 @@ async function drawBanner(canvas, d, opt = {}) {
   x.fillStyle = '#fff'; x.font = `800 ${story ? 36 : 32}px ${FONT}`; x.textAlign = 'center'; x.fillText(T.apply + ' ›', ax + aw / 2, y + rbH / 2 + 2); x.textAlign = 'left';
   y += rbH + S.gap;
 
-  // ---- कागदपत्रे + QR ----
+  // ---- Documents list + QR ----
   const footerH = story ? 150 : 132, fy = H - footerH;
   const availH = fy - 24 - y, qrS = Math.min(S.qr, availH - 40), docBoxW = boxW - qrS - 28;
   const listTop = story ? 104 : 88, rows = Math.max(1, Math.floor((availH - listTop - 8) / S.rowH));

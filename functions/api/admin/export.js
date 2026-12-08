@@ -1,4 +1,4 @@
-// सगळी bills Excel (CSV) मध्ये download
+// Download all bills as an Excel-friendly CSV
 import { isDate } from '../../../lib/util.js';
 
 const COLS = ['receipt_no','bill_date','customer_name','mobile','service_name','ref_no','govt_fee','service_charge','other_charge','discount','total','paid','payment_mode','pay_status','work_status','note'];

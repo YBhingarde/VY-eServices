@@ -1,4 +1,4 @@
-// ===== मोफत टूल्स (११) : सगळं browser मध्येच, कोणतीही file upload होत नाही =====
+// ===== Free tools (11): everything runs in the browser, no file is uploaded =====
 Object.assign(I18N.mr, {
   'tp.private': 'सगळं तुमच्या मोबाईलमध्येच होतं, कोणतीही file upload होत नाही', 'tp.local': 'File फक्त तुमच्या device मध्ये राहते',
   'tp.dl': 'Download करा', 'tp.quality': 'Quality', 'tp.high': 'जास्त (मोठी file)', 'tp.med': 'मध्यम', 'tp.low': 'कमी (लहान file)',
@@ -103,7 +103,7 @@ Object.assign(I18N.en, {
     ['dragleave', 'drop'].forEach((ev) => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.remove('over'); }));
     z.addEventListener('drop', (e) => onFiles([...e.dataTransfer.files]));
   }
-  // canvas → JPEG जो minB–maxB मध्ये बसेल (गरज असेल तर size कमी)
+  // Encode canvas to a JPEG within minB–maxB bytes (shrinks dimensions if needed)
   async function encodeUnder(draw, w, h, minB, maxB) {
     let best = null;
     for (let scale = 1; scale >= 0.3 && !best; scale -= 0.12) {
@@ -147,7 +147,7 @@ Object.assign(I18N.en, {
   $('#rzPreset').addEventListener('change', (e) => { rzPreset(e.target.value); rzGo(); }); rzPreset('photo');
   dropZone($('#rzFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; rzImg = await loadImg(f[0]); rzRot = 0; rzGo(); });
   $('#rzRot').addEventListener('click', () => { rzRot = (rzRot + 90) % 360; rzGo(); });
-  function srcCanvas(img, rot) { // फिरवलेला source
+  function srcCanvas(img, rot) { // rotated source canvas
     const c = document.createElement('canvas'), sw = rot % 180 ? img.height : img.width, sh = rot % 180 ? img.width : img.height;
     c.width = sw; c.height = sh; const x = c.getContext('2d'); x.translate(sw / 2, sh / 2); x.rotate(rot * Math.PI / 180); x.drawImage(img, -img.width / 2, -img.height / 2); return c;
   }
@@ -190,7 +190,7 @@ Object.assign(I18N.en, {
       const ink = $('#sgInk').value, ir = parseInt(ink.slice(1, 3), 16), ig = parseInt(ink.slice(3, 5), 16), ib = parseInt(ink.slice(5, 7), 16);
       let minX = W, minY = H, maxX = 0, maxY = 0;
       for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
-        const i = y * W + xx, a = Math.max(0, Math.min(1, (th + 12 - g[i]) / 24)); // मऊ कडा
+        const i = y * W + xx, a = Math.max(0, Math.min(1, (th + 12 - g[i]) / 24)); // soft edge
         p[i * 4] = 255 + (ir - 255) * a; p[i * 4 + 1] = 255 + (ig - 255) * a; p[i * 4 + 2] = 255 + (ib - 255) * a; p[i * 4 + 3] = 255;
         if (a > 0.5) { if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (y < minY) minY = y; if (y > maxY) maxY = y; }
       }

@@ -10,7 +10,7 @@
     clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  // ---------- सेवा list (icon + रंग) ----------
+  // ---------- Services list (icon + colour) ----------
   const SERVICES = [
     { key: 'bharti', icon: 'ti-briefcase', c: '#FF7A00,#FF4D00' },
     { key: 'pan', icon: 'ti-id', c: '#163C8C,#0A2463' },
@@ -43,16 +43,16 @@
     el.querySelector('span').textContent = t(on ? 'online' : 'offline');
   }
 
-  // ---------- अक्षर मोठे (A+) ----------
+  // ---------- Font size (A+) ----------
   const SIZES = [16, 18, 20];
   function applyFont(i) { document.documentElement.style.setProperty('--fs', SIZES[i] + 'px'); }
   let fontIdx = +(localStorage.getItem('vy_fs') || 0) % SIZES.length; applyFont(fontIdx);
   $('#fontBtn').addEventListener('click', () => { fontIdx = (fontIdx + 1) % SIZES.length; localStorage.setItem('vy_fs', fontIdx); applyFont(fontIdx); });
 
-  // जुन्या / स्वस्त फोनवर blur बंद (speed साठी)
+  // Disable blur on low-end phones (performance)
   if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) document.body.classList.add('lite');
 
-  // ---------- सेवा render ----------
+  // ---------- Render services ----------
   function renderServices() {
     const q = ($('#q').value || '').trim().toLowerCase();
     const grid = $('#svcGrid');
@@ -69,7 +69,7 @@
     window.open(wa(t('wa.service', { s: t('svc.' + b.dataset.svc) })), '_blank', 'noopener');
   });
 
-  // ---------- भरती ----------
+  // ---------- Recruitments ----------
   let BH = [], CAT = 'all', LOADED = false, LIVE = [];
   const todayMid = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
   function daysLeft(dateStr) {
@@ -128,7 +128,7 @@
       (!q || [r.title_mr, r.title_hi, r.title_en, r.subtitle].join(' ').toLowerCase().includes(q)));
     $('#bhGrid').innerHTML = list.length ? list.map(card).join('') : `<div class="empty glass">${t('bh.empty')}</div>`;
 
-    // Ticker + hero mini: फक्त चालू भरती
+    // Ticker: only open recruitments
     const live = BH.filter((r) => { const n = daysLeft(r.last_date); return n === null || n >= 0; });
     const tk = $('#ticker');
     if (live.length) {
@@ -139,7 +139,7 @@
       tk.hidden = true;
     }
     LIVE = live;
-    // Hero badge: सर्वात जवळची शेवटची तारीख असलेली भरती
+    // Hero badge: recruitment with the nearest last date
     const pb = $('#pbNewT'), pd = $('#pbNewD');
     if (pb) {
       if (live.length) {
@@ -224,12 +224,12 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach((s) => s && so.observe(s));
 
-  // ---------- Hero animation frames (scroll सोबत) ----------
+  // ---------- Hero animation frames (scroll-driven) ----------
   function setupFrames() {
     const F = VY.frames; if (!F || !F.count) return;
     const cv = $('#frameCanvas'), ctx = cv.getContext('2d');
     const mobile = matchMedia('(max-width: 640px)').matches;
-    const step = mobile && F.count > 60 ? 2 : 1; // मोबाईलवर निम्मे frames (speed)
+    const step = mobile && F.count > 60 ? 2 : 1; // half the frames on mobile (performance)
     const imgs = [];
     for (let i = 1; i <= F.count; i += step) { const im = new Image(); im.src = F.path(i); imgs.push(im); }
     const draw = (i) => { const im = imgs[i]; if (im && im.complete && im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; ctx.drawImage(im, 0, 0); } };
@@ -278,7 +278,7 @@
       </a>`).join('');
   }
 
-  // ---------- Hero parallax: mouse हलवला की layers वेगवेगळ्या वेगाने हलतात ----------
+  // ---------- Hero parallax: layers move at different speeds with the mouse ----------
   const art = $('#heroArt'), layers = $$('#heroArt [data-depth]');
   function parallax(e) {
     const r = art.getBoundingClientRect();
@@ -288,7 +288,7 @@
     layers.forEach((el) => { const d = +el.dataset.depth * 0.45; el.style.translate = `${(-x * d).toFixed(1)}px ${(-y * d).toFixed(1)}px`; });
   }
 
-  // ---------- 3D tilt + spotlight (फक्त mouse वर) ----------
+  // ---------- 3D tilt + spotlight (mouse only) ----------
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let last = null;
     document.addEventListener('pointermove', (e) => {
@@ -323,7 +323,7 @@
   function hidePre() { const pl = $('#preloader'); if (!pl || pl.classList.contains('done')) return; setTimeout(() => { pl.classList.add('done'); document.body.classList.add('ready'); setTimeout(popup, 2600); }, Math.max(0, 600 - (Date.now() - t0))); }
   addEventListener('load', hidePre); setTimeout(hidePre, 2500);
 
-  // ---------- Welcome popup (एका session मध्ये एकदाच) ----------
+  // ---------- Welcome popup (once per session) ----------
   const wel = $('#welcome');
   function popup() {
     try { if (sessionStorage.getItem('vy_pop')) return; sessionStorage.setItem('vy_pop', '1'); } catch (e) {}

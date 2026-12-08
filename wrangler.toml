@@ -1,15 +1,20 @@
 name = "vy-eservices"
-pages_build_output_dir = "public"
+main = "src/worker.js"
 compatibility_date = "2026-11-01"
+
+# Static website files (HTML, CSS, JS, images) served from public/
+[assets]
+directory = "./public"
+binding = "ASSETS"
 
 # Cloudflare D1 database (free)
 # 1) npx wrangler d1 create vy-db
-# 2) तिथे मिळालेला database_id खाली paste करा
+# 2) Paste the database_id it prints below
 [[d1_databases]]
 binding = "DB"
 database_name = "vy-db"
 database_id = "e89ea01c-62b2-4a7f-a295-8cda8327383d"
 
-# ADMIN_PASSWORD आणि SESSION_SECRET हे इथे लिहू नका.
-# Cloudflare Dashboard > Pages > vy-eservices > Settings > Variables and Secrets मध्ये "Secret" म्हणून टाका.
-# Local testing साठी .dev.vars file वापरा (README पहा).
+# Do NOT put ADMIN_PASSWORD or SESSION_SECRET in this file.
+# Set them as secrets: npx wrangler secret put ADMIN_PASSWORD (or Dashboard > Workers & Pages > vy-eservices > Settings > Variables and Secrets).
+# For local testing, use a .dev.vars file (see README).

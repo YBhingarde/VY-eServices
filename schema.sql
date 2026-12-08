@@ -1,7 +1,7 @@
 -- VY E-Services : Cloudflare D1 database
--- चालवा: npx wrangler d1 execute vy-db --remote --file=schema.sql
+-- Run: npx wrangler d1 execute vy-db --remote --file=schema.sql
 
--- भरती / योजना / प्रवेश (website वर दिसणारे cards + banners)
+-- Recruitments / schemes / admissions (cards + banners shown on the website)
 CREATE TABLE IF NOT EXISTS bharti (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,
   category      TEXT NOT NULL DEFAULT 'bharti',   -- bharti | admission | yojana | certificate
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS bharti (
   updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
--- सेवा आणि त्यांचे ठरलेले charges (bill मध्ये auto-fill होतात)
+-- Services and their default charges (auto-filled when creating a bill)
 CREATE TABLE IF NOT EXISTS services (
   key            TEXT PRIMARY KEY,
   name_mr        TEXT NOT NULL,
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS services (
   sort           INTEGER NOT NULL DEFAULT 0
 );
 
--- Bills / पावत्या + कामाचा status (हाच order register)
+-- Bills / receipts + work status (this is also the order register)
 CREATE TABLE IF NOT EXISTS bills (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   receipt_no     TEXT UNIQUE,
@@ -63,7 +63,7 @@ CREATE INDEX IF NOT EXISTS idx_bills_date   ON bills(bill_date);
 CREATE INDEX IF NOT EXISTS idx_bills_mobile ON bills(mobile);
 CREATE INDEX IF NOT EXISTS idx_bharti_active ON bharti(active, last_date);
 
--- सुरुवातीच्या सेवा (charges 0 ठेवले आहेत, Admin > Price List मधून बदला)
+-- Initial services (charges set to 0, update them in Admin > Price List)
 INSERT OR IGNORE INTO services (key, name_mr, name_hi, name_en, sort) VALUES
  ('bharti',    'भरती ऑनलाईन अर्ज',            'भर्ती ऑनलाइन आवेदन',            'Recruitment Online Form', 1),
  ('pan',       'पॅन कार्ड',                    'पैन कार्ड',                      'PAN Card', 2),
@@ -77,7 +77,7 @@ INSERT OR IGNORE INTO services (key, name_mr, name_hi, name_en, sort) VALUES
  ('recharge',  'मोबाईल रिचार्ज आणि बिल पेमेंट',   'मोबाइल रिचार्ज और बिल पेमेंट',     'Mobile Recharge & Bill Payment', 10),
  ('other',     'इतर ऑनलाईन सेवा',               'अन्य ऑनलाइन सेवाएँ',               'Other Online Services', 11);
 
--- पहिली भरती (उदाहरण)
+-- First recruitment (sample)
 INSERT INTO bharti (category, title_mr, title_hi, title_en, subtitle, posts, last_date, docs_mr, docs_hi, docs_en, image)
 SELECT 'bharti',
  'DMER अधिपरिचारिका भरती 2026', 'DMER स्टाफ नर्स भर्ती 2026', 'DMER Staff Nurse Recruitment 2026',

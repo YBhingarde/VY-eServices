@@ -1,4 +1,4 @@
-// Public: website वर दिसणाऱ्या active भरती
+// Public: active recruitments shown on the website
 import { json } from '../../lib/util.js';
 
 export async function onRequestGet({ env }) {

@@ -1,4 +1,4 @@
-// Public: customer चा कामाचा status (Receipt No. + Mobile दोन्ही जुळले तरच)
+// Public: customer work status (only when Receipt No. and mobile both match)
 import { json, bad, str } from '../../lib/util.js';
 
 export async function onRequestGet({ request, env }) {

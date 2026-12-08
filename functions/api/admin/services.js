@@ -5,7 +5,7 @@ export async function onRequestGet({ env }) {
   return json({ ok: true, items: results });
 }
 
-// संपूर्ण price list एकदम save
+// Save the whole price list at once
 export async function onRequestPut({ request, env }) {
   const { items } = await body(request);
   if (!Array.isArray(items)) return bad('invalid');
