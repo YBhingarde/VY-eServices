@@ -8,7 +8,7 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "vy-db"
-database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+database_id = "e89ea01c-62b2-4a7f-a295-8cda8327383d"
 
 # ADMIN_PASSWORD आणि SESSION_SECRET हे इथे लिहू नका.
 # Cloudflare Dashboard > Pages > vy-eservices > Settings > Variables and Secrets मध्ये "Secret" म्हणून टाका.
