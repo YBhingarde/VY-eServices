@@ -74,10 +74,11 @@
   // translateX(-50%) loops seamlessly. Repeated copies get the "dup" flag (hidden from screen readers
   // and hidden when the visitor prefers reduced motion).
   function splitRows(list, rows) { const out = Array.from({ length: rows }, () => []); list.forEach((x, i) => out[i % rows].push(x)); return out; }
-  function mqRow(list, build, { min = 8, rev = false, sec = 4 } = {}) {
+  // echo = this row only repeats items already shown in another row (hidden from screen readers / keyboard)
+  function mqRow(list, build, { min = 8, rev = false, sec = 4, echo = false } = {}) {
     let set = list.slice(); while (set.length < min) set = set.concat(list);
-    const half = (dupAll) => set.map((x, i) => build(x, dupAll || i >= list.length)).join('');
-    return `<div class="mrow${rev ? ' rev' : ''}"><div class="mtrack" style="--d:${Math.round(set.length * sec)}s">${half(false)}${half(true)}</div></div>`;
+    const half = (dupAll) => set.map((x, i) => build(x, echo || dupAll || i >= list.length)).join('');
+    return `<div class="mrow${rev ? ' rev' : ''}${echo ? ' echo' : ''}"${echo ? ' aria-hidden="true"' : ''}><div class="mtrack" style="--d:${Math.round(set.length * sec)}s">${half(false)}${half(true)}</div></div>`;
   }
 
   // ---------- Render services ----------
@@ -108,8 +109,18 @@
     }
     grid.hidden = true; stage.hidden = false;
     const st = $('#stSvc'); if (st) { st.dataset.count = SERVICES.length; if (st.textContent !== '0') st.textContent = SERVICES.length + '+'; }
-    const n = SERVICES.length, rows = n >= 15 ? 3 : n >= 5 ? 2 : 1;
-    $('#svcRows').innerHTML = splitRows(SERVICES, rows).map((r, i) => mqRow(r, svcCard, { min: 8, rev: i % 2 === 1, sec: i % 2 ? 4.6 : 4 })).join('');
+    // Always 3 rows (fewer only if there are 1-2 services). With many services each row gets its own share;
+    // with fewer, every row shows the whole list starting at a different service, so no card repeats inside one view.
+    const n = SERVICES.length, rows = Math.min(3, n), per = Math.ceil(n / rows);
+    // Each row also gets a different order (normal / reversed / every k-th), so two rows never line up
+    // the same cards side by side while they pass each other.
+    const split = per >= 7;
+    const rot = (l, k) => l.slice(k % l.length).concat(l.slice(0, k % l.length));
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    const stride = (l) => { for (let k = 2; k < l.length - 1; k++) if (gcd(k, l.length) === 1) return l.map((_, i) => l[(i * k) % l.length]); return l.slice().reverse(); };
+    const rowLists = split ? splitRows(SERVICES, rows)
+      : [SERVICES, rot(SERVICES.slice().reverse(), per), rot(stride(SERVICES), per * 2)].slice(0, rows);
+    $('#svcRows').innerHTML = rowLists.map((r, i) => mqRow(r, svcCard, { min: 8, rev: i % 2 === 1, sec: [4.2, 4.8, 4.5][i], echo: !split && i > 0 })).join('');
   }
   $('#services').addEventListener('click', (e) => {
     const b = e.target.closest('[data-svc]'); if (!b) return;
@@ -330,6 +341,8 @@
   // ---------- Marquee + home tools ----------
   function renderMarquee() {
     const fill = (id, html) => { const el = $(id); if (el) el.innerHTML = html + html; };
+    fill('#mq1', SERVICES.map((s) => `<span class="mi"><i class="ti ${esc(s.icon)}"></i>${esc(svcName(s))}</span>`).join(''));
+    fill('#mq2', TOOLS.map((x) => `<a class="mi tool" href="tools.html#${x.id}"><i class="ti ${x.icon}"></i>${esc(t('tl.' + x.id))}</a>`).join(''));
     const rating = SITE && SITE.rating && SITE.rating.count ? `<span class="mi star">★ ${SITE.rating.avg} · ${esc(t('rv.count', { n: SITE.rating.count }))}</span>` : '';
     const ann = announce() ? `<span class="mi ann">📢 ${esc(announce())}</span>` : '';
     const quotes = (SITE && SITE.reviews ? SITE.reviews.filter((r) => r.comment).slice(0, 6) : []).map((r) => `<span class="mi quote">“${esc(r.comment.slice(0, 70))}${r.comment.length > 70 ? '…' : ''}” <b>– ${esc(r.name)}</b></span>`).join('');

@@ -303,7 +303,7 @@ footer img { height: 46px; margin: 0 auto 8px; }
 .marquee:hover .mtrack { animation-play-state: paused; }
 .marquee .mi { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); font-weight: 600; color: var(--navy-ink); }
 .marquee .mi i { color: var(--orange); }
-@keyframes marq { to { transform: translateX(-50%); } }
+@keyframes marq { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .marquee .mtrack { animation-name: marq; }
 
 /* ---------- Section eyebrow ---------- */
@@ -598,7 +598,7 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 .mq-track > * { margin-right: 10px; }
 .mq-row.rev .mq-track { animation-direction: reverse; animation-duration: 56s; }
 .mq-row.slow .mq-track { animation-duration: 64s; }
-.mq:hover .mq-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .mq:hover .mq-track { animation-play-state: paused; } }
 .mq .mi { display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border-radius: 999px; font-weight: 600; font-size: .92rem; color: #fff;
   background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); transition: background .25s, box-shadow .25s, transform .25s; }
 .mq .mi i { color: #FFB066; font-size: 1.05rem; }
@@ -655,17 +655,19 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
    v8: moving service cards on a navy light stage + review wall
    ===================================================================== */
 /* Shared marquee rows */
-.mrow { overflow: hidden; padding: 8px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.mtrack { display: flex; align-items: stretch; width: max-content; animation: marq var(--d, 40s) linear infinite; will-change: transform; }
+.mrow { overflow: hidden; padding: 8px 0; contain: paint; }
+.mtrack { display: flex; align-items: stretch; width: max-content; animation: marq var(--d, 40s) linear infinite; will-change: transform; backface-visibility: hidden; }
 .mrow.rev .mtrack { animation-direction: reverse; }
-.mrow:hover .mtrack, .mrow:focus-within .mtrack, .mrow.hold .mtrack { animation-play-state: paused; }
+/* Pause: mouse hover, keyboard focus, or a finger held on the row (touch never gets a stuck hover) */
+.mrow.hold .mtrack, .mrow:has(:focus-visible) .mtrack { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .mrow:hover .mtrack { animation-play-state: paused; } }
 .st-light { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; z-index: 0;
   background: radial-gradient(340px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,150,60,.22), transparent 65%); }
 .svc-stage:hover .st-light, .rv-stage:hover .st-light { opacity: 1; }
 
 /* Services stage */
 .svc-stage { position: relative; overflow: hidden; isolation: isolate; border-radius: 28px; padding: 16px 0;
-  background: radial-gradient(55% 90% at 0% 0%, rgba(255,122,0,.30), transparent 60%), radial-gradient(55% 90% at 100% 100%, rgba(70,130,255,.32), transparent 60%), linear-gradient(135deg, #0A2463, #13317C 50%, #0A2463);
+  background: radial-gradient(50% 70% at 30% 0%, rgba(255,122,0,.16), transparent 60%), radial-gradient(55% 90% at 100% 100%, rgba(70,130,255,.22), transparent 60%), linear-gradient(135deg, #0A2463, #13317C 50%, #0A2463);
   box-shadow: 0 26px 60px rgba(10,36,99,.28), inset 0 0 0 1px rgba(255,255,255,.08); }
 .svc-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: radial-gradient(rgba(255,255,255,.11) 1px, transparent 1.3px); background-size: 22px 22px;
@@ -673,13 +675,13 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 .svc-stage::after { content: ''; position: absolute; top: -30%; bottom: -30%; width: 24%; left: -35%; z-index: 2; pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(255,255,255,.08) 40%, rgba(255,190,120,.22) 50%, rgba(255,255,255,.08) 60%, transparent);
   transform: skewX(-18deg); animation: beam 7s ease-in-out infinite; }
-.svc-rows { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
-.sv2 { flex: none; width: 250px; min-height: 150px; margin-right: 16px; position: relative; overflow: hidden; border-radius: 20px; padding: 16px;
+.svc-rows { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; }
+.sv2 { flex: none; width: 250px; min-height: 138px; margin-right: 16px; -webkit-tap-highlight-color: transparent; position: relative; overflow: hidden; border-radius: 20px; padding: 16px;
   display: flex; flex-direction: column; gap: 10px; text-align: left; cursor: pointer; color: #fff;
   background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.14);
   transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s, background .3s; }
 .sv2::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); }
-.sv2:hover, .sv2:focus-visible { transform: translateY(-5px); outline: none; border-color: rgba(255,160,80,.65);
+.sv2:focus-visible { transform: translateY(-5px); outline: none; border-color: rgba(255,160,80,.65);
   background: linear-gradient(160deg, rgba(255,140,40,.24), rgba(255,255,255,.06)); box-shadow: 0 0 0 1px rgba(255,140,40,.3), 0 16px 34px rgba(255,110,0,.28); }
 .sv2 .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 1.5rem; box-shadow: 0 10px 24px -8px var(--gc, #FF7A00); }
 .sv2 b { font-size: 1rem; line-height: 1.3; font-weight: 700; padding-right: 26px; }
@@ -689,7 +691,7 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 .sv2 .f small { color: #4ADE80; font-weight: 700; font-size: .82rem; display: inline-flex; align-items: center; gap: 4px; }
 .sv2 .go { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem;
   background: rgba(255,255,255,.08); color: rgba(255,255,255,.75); transition: background .3s, color .3s, transform .3s; }
-.sv2:hover .go, .sv2:focus-visible .go { background: #25D366; color: #fff; transform: rotate(45deg); }
+.sv2:focus-visible .go { background: #25D366; color: #fff; transform: rotate(45deg); }
 
 /* Review wall */
 .rv-wrap { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; align-items: stretch; }
@@ -720,7 +722,7 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 .rv-rows { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
 .rv-rows .rv-card { flex: none; width: 320px; margin-right: 16px; }
 .rv-card { position: relative; background: rgba(255,255,255,.95); border: 1px solid rgba(10,36,99,.08); box-shadow: 0 10px 26px rgba(10,36,99,.08); gap: 10px; }
-.rv-card:hover { transform: translateY(-4px); border-color: rgba(255,122,0,.45); box-shadow: 0 0 0 1px rgba(255,122,0,.18), 0 18px 36px rgba(255,110,0,.16); }
+.rv-card:focus-within { transform: translateY(-4px); border-color: rgba(255,122,0,.45); box-shadow: 0 0 0 1px rgba(255,122,0,.18), 0 18px 36px rgba(255,110,0,.16); }
 .rv-q { position: absolute; top: 12px; right: 14px; font-size: 2.4rem; color: var(--orange); opacity: .16; }
 .rv-card > .rv-st { font-size: 1.05rem; letter-spacing: 1px; }
 .rv-card p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; }
@@ -741,11 +743,10 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 }
 @media (max-width: 640px) {
   .svc-stage { border-radius: 22px; padding: 10px 0; }
-  .sv2 { width: 200px; min-height: 138px; padding: 13px; margin-right: 12px; border-radius: 18px; gap: 8px; }
-  .sv2 .ic { width: 42px; height: 42px; font-size: 1.3rem; border-radius: 12px; }
+  .sv2 { width: 196px; min-height: 120px; padding: 12px; margin-right: 12px; border-radius: 18px; gap: 7px; }
+  .sv2 .ic { width: 38px; height: 38px; font-size: 1.2rem; border-radius: 12px; }
   .sv2 b { font-size: .93rem; }
   .sv2 .go { width: 26px; height: 26px; top: 12px; right: 12px; }
-  .mrow { -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
   .rv-rows .rv-card { width: 270px; margin-right: 12px; padding: 15px; }
   .rv-stage { border-radius: 22px; }
 }
@@ -796,7 +797,8 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 .tw-col.up { animation-direction: normal; }
 .tw-col:nth-child(2) { margin-top: -56px; }
 @keyframes twv { to { transform: translateY(-50%); } }
-.tw-wall:hover .tw-col, .tw-wall:focus-within .tw-col { animation-play-state: paused; }
+.tw-wall:has(:focus-visible) .tw-col { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .tw-wall:hover .tw-col { animation-play-state: paused; } }
 .tw-t { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; padding: 12px; border-radius: 18px; color: inherit; text-decoration: none;
   background: rgba(255,255,255,.96); border: 1px solid rgba(10,36,99,.07); box-shadow: 0 10px 24px rgba(10,36,99,.08);
   transition: opacity .45s, filter .45s, transform .3s, box-shadow .3s, border-color .3s; }
@@ -804,7 +806,7 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 .tw-t .tx { min-width: 0; }
 .tw-t b { display: block; color: var(--navy); font-size: .92rem; line-height: 1.25; }
 .tw-t small { display: block; color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tw-t:hover, .tw-t:focus-visible { outline: none; transform: translateY(-3px) scale(1.03); border-color: rgba(255,122,0,.5); box-shadow: 0 0 0 1px rgba(255,122,0,.2), 0 16px 30px rgba(255,110,0,.2); }
+.tw-t:focus-visible { outline: none; transform: translateY(-3px) scale(1.03); border-color: rgba(255,122,0,.5); box-shadow: 0 0 0 1px rgba(255,122,0,.2), 0 16px 30px rgba(255,110,0,.2); }
 /* Category highlight: the picked group lights up, the rest fades back */
 .tw-tilt:not([data-cat="all"]) .tw-t { opacity: .22; filter: grayscale(.7); }
 .tw-tilt[data-cat="photo"] .tw-t[data-cat="photo"], .tw-tilt[data-cat="pdf"] .tw-t[data-cat="pdf"],
@@ -851,3 +853,55 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 /* Service cards: keep the fee pill on one line on small cards */
 .sv2 .f { flex-wrap: wrap; row-gap: 6px; }
 .sv2 .f em { white-space: nowrap; }
+
+/* ---------- v9: smoother motion on phones ---------- */
+/* Hover looks only for a real mouse (a tap on a phone must not leave a card stuck "lifted") */
+@media (hover: hover) and (pointer: fine) {
+  .sv2:hover { transform: translateY(-5px); outline: none; border-color: rgba(255,160,80,.65);
+    background: linear-gradient(160deg, rgba(255,140,40,.24), rgba(255,255,255,.06)); box-shadow: 0 0 0 1px rgba(255,140,40,.3), 0 16px 34px rgba(255,110,0,.28); }
+  .sv2:hover .go { background: #25D366; color: #fff; transform: rotate(45deg); }
+  .rv-card:hover { transform: translateY(-4px); border-color: rgba(255,122,0,.45); box-shadow: 0 0 0 1px rgba(255,122,0,.18), 0 18px 36px rgba(255,110,0,.16); }
+  .tw-t:hover { transform: translateY(-3px) scale(1.03); border-color: rgba(255,122,0,.5); box-shadow: 0 0 0 1px rgba(255,122,0,.2), 0 16px 30px rgba(255,110,0,.2); }
+}
+.sv2:active { transform: scale(.97); }
+.tw-t, .rv-card { -webkit-tap-highlight-color: transparent; }
+
+/* Soft edges drawn on top (instead of a CSS mask, which flickers on some phones) */
+.svc-rows::before, .svc-rows::after, .rv-rows::before, .rv-rows::after { content: ''; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 3; pointer-events: none; }
+.svc-rows::before { left: 0; background: linear-gradient(90deg, #0A2463, rgba(10,36,99,0)); }
+.svc-rows::after { right: 0; background: linear-gradient(270deg, #0C2869, rgba(12,40,105,0)); }
+.rv-rows::before { left: 0; background: linear-gradient(90deg, #FDFCFB, rgba(253,252,251,0)); }
+.rv-rows::after { right: 0; background: linear-gradient(270deg, #FFF4E9, rgba(255,244,233,0)); }
+.rv-rows:has(.rv-empty, .rv-static)::before, .rv-rows:has(.rv-empty, .rv-static)::after { display: none; }
+@media (max-width: 640px) {
+  .svc-rows::before, .svc-rows::after, .rv-rows::before, .rv-rows::after { width: 26px; }
+}
+
+/* Light beams move with transform only (no layout work every frame) */
+.mq::before { --bx: 682%; }
+.svc-stage::after { --bx: 646%; }
+.rv-score::after { --bx: 450%; }
+.rv-stage::after { --bx: 705%; }
+.tw-wall::after { --bx: 596%; }
+.mq::before, .svc-stage::after, .rv-score::after, .rv-stage::after, .tw-wall::after { animation-name: sweep; will-change: translate; }
+@keyframes sweep { 0% { translate: 0 0; } 60%, 100% { translate: var(--bx) 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mrow.echo { display: none; }
+  .svc-rows::before, .svc-rows::after, .rv-rows::before, .rv-rows::after { display: none; }
+}
+/* Service card titles never grow past 2 lines (keeps all 3 rows the same height) */
+.sv2 b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Phones: compact card - icon beside the name, so 3 rows fit comfortably on screen */
+@media (max-width: 640px) {
+  .sv2 { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 9px; row-gap: 6px;
+    width: 196px; min-height: 0; padding: 12px; }
+  .sv2 .go { display: none; }
+  .sv2 .ic { grid-row: 1; grid-column: 1; width: 34px; height: 34px; font-size: 1.1rem; border-radius: 11px; }
+  .sv2 b { grid-row: 1; grid-column: 2; align-self: center; padding-right: 0; font-size: .88rem; line-height: 1.25; }
+  .sv2 .d { grid-row: 2; grid-column: 1 / -1; margin-top: 0; font-size: .78rem; -webkit-line-clamp: 1; }
+  .sv2 .f { grid-row: 3; grid-column: 1 / -1; align-self: end; flex-wrap: nowrap; }
+  .sv2 .f em { font-size: .7rem; padding: 1px 7px; }
+  .sv2 .f small { font-size: .76rem; }
+  .svc-stage { padding: 8px 0; }
+}
