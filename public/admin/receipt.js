@@ -107,12 +107,17 @@
   document.getElementById('lang').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; lang = x.dataset.l; localStorage.setItem('vy_rc_lang', lang); if (B) render(); });
   $('#waBtn').addEventListener('click', () => {
     if (!B) return; const T = L[lang], due = Math.max(0, B.total - B.paid);
-    const msg = `${T.title} – VY E-Services\n${T.rno}: ${B.receipt_no}\n${T.date}: ${dmy(B.bill_date)}\n${T.svc}: ${B.service_name}${B.ref_no ? `\n${T.ref}: ${B.ref_no}` : ''}\n\n${B.govt_fee ? `${T.govt}: ₹${money(B.govt_fee)}\n` : ''}${T.scharge}: ₹${money(B.service_charge)}${B.other_charge ? `\n${T.other}: ₹${money(B.other_charge)}` : ''}${B.discount ? `\n${T.disc}: − ₹${money(B.discount)}` : ''}\n*${T.total}: ₹${money(B.total)}*\n${T.paid}: ₹${money(B.paid)}${due ? `\n${T.due}: ₹${money(due)}` : ' ✅'}\n\n${T.n3} ${location.origin}/#status\n${T.thanks}`;
+    const msg = `${T.title} – VY E-Services\n${T.rno}: ${B.receipt_no}\n${T.date}: ${dmy(B.bill_date)}\n${T.svc}: ${B.service_name}${B.ref_no ? `\n${T.ref}: ${B.ref_no}` : ''}\n\n${B.govt_fee ? `${T.govt}: ₹${money(B.govt_fee)}\n` : ''}${T.scharge}: ₹${money(B.service_charge)}${B.other_charge ? `\n${T.other}: ₹${money(B.other_charge)}` : ''}${B.discount ? `\n${T.disc}: − ₹${money(B.discount)}` : ''}\n*${T.total}: ₹${money(B.total)}*\n${T.paid}: ₹${money(B.paid)}${due ? `\n${T.due}: ₹${money(due)}` : ' ✅'}\n\n${T.n3} ${location.origin}/#status${B.work_status === 'done' ? `\n⭐ Review: ${location.origin}/?review=1` : ''}\n${T.thanks}`;
     window.open(`https://wa.me/91${B.mobile}?text=${encodeURIComponent(msg)}`, '_blank');
   });
 
   (async () => {
     const id = new URLSearchParams(location.search).get('id');
+    try { // contact / UPI details saved in Admin > Settings
+      const st = (await (await fetch('/api/site')).json()).settings || {};
+      VY.phone = st.phone || VY.phone; VY.email = st.email || VY.email; VY.whatsapp = st.whatsapp || VY.whatsapp;
+      VY.upiId = st.upi_id || VY.upiId; VY.googleReviewLink = st.google_review_link || VY.googleReviewLink;
+    } catch (e) {}
     try {
       const r = await fetch('/api/admin/bills/' + encodeURIComponent(id), { credentials: 'same-origin' });
       if (r.status === 401) { location.href = 'index.html'; return; }

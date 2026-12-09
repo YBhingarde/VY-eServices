@@ -81,6 +81,61 @@ Object.assign(I18N.en, {
   'qr.type': 'Type', 'qr.link': 'Link / Text', 'qr.upi': 'UPI payment', 'qr.data': 'Link or text', 'qr.upiid': 'UPI ID', 'qr.name': 'Name', 'qr.amt': 'Amount (optional)', 'qr.msg': 'Message (optional)',
 });
 
+// ===== Strings for tools 12-17 =====
+Object.assign(I18N.mr, {
+  'ps.sub': 'एका फोटोपासून प्रिंटसाठी तयार पासपोर्ट फोटोंची शीट. कोणत्याही studio मध्ये 4×6 वर प्रिंट करा.', 'ps.size': 'फोटो size', 'ps.paper': 'कागद', 'ps.cut': 'कापण्यासाठी रेषा', 'ps.n': '{n} फोटो', 'ps.print': 'प्रिंट करताना 100% scale (Actual size) निवडा',
+  'ic.sub': 'फोटोचा KB कमी करा किंवा JPG / PNG / WEBP मध्ये बदला.', 'ic.fmt': 'Format', 'ic.maxkb': 'कमाल KB (optional)', 'ic.maxw': 'कमाल रुंदी px (optional)', 'ic.go': 'Compress करा',
+  'pj.sub': 'PDF चे प्रत्येक पान JPG फोटो म्हणून download करा.', 'pj.go': 'JPG बनवा', 'pj.page': 'पान',
+  'sp.sub': 'PDF मधून हवी ती पाने वेगळी काढा, आणि गरज असेल तर फिरवा.', 'sp.pages': 'पाने (उदा. 1-3, 5). रिकामे ठेवले तर सर्व', 'sp.rot': 'पाने फिरवा', 'sp.r0': 'फिरवू नका', 'sp.go': 'नवीन PDF बनवा', 'sp.bad': 'पानांचे क्रमांक तपासा',
+  'gs.amt': 'रक्कम (₹)', 'gs.rate': 'GST दर (%)', 'gs.mode': 'प्रकार', 'gs.add': 'GST जोडा (रक्कम GST शिवाय)', 'gs.rm': 'GST काढा (रक्कम GST सह)', 'gs.base': 'मूळ रक्कम', 'gs.total': 'एकूण',
+  'wd.amt': 'रक्कम (₹) अक्षरी', 'wd.date': 'जन्मतारीख / तारीख अक्षरी', 'wd.copy': 'Copy करा', 'tp.copied': 'Copy झाले ✅',
+});
+Object.assign(I18N.hi, {
+  'ps.sub': 'एक फोटो से प्रिंट के लिए तैयार पासपोर्ट फोटो शीट. किसी भी studio में 4×6 पर प्रिंट करें.', 'ps.size': 'फोटो साइज़', 'ps.paper': 'कागज़', 'ps.cut': 'काटने के लिए रेखाएँ', 'ps.n': '{n} फोटो', 'ps.print': 'प्रिंट करते समय 100% scale (Actual size) चुनें',
+  'ic.sub': 'फोटो का KB कम करें या JPG / PNG / WEBP में बदलें.', 'ic.fmt': 'Format', 'ic.maxkb': 'अधिकतम KB (optional)', 'ic.maxw': 'अधिकतम चौड़ाई px (optional)', 'ic.go': 'Compress करें',
+  'pj.sub': 'PDF का हर पेज JPG फोटो के रूप में download करें.', 'pj.go': 'JPG बनाएँ', 'pj.page': 'पेज',
+  'sp.sub': 'PDF से ज़रूरी पेज अलग निकालें, और ज़रूरत हो तो घुमाएँ.', 'sp.pages': 'पेज (जैसे 1-3, 5). खाली छोड़ें तो सभी', 'sp.rot': 'पेज घुमाएँ', 'sp.r0': 'न घुमाएँ', 'sp.go': 'नई PDF बनाएँ', 'sp.bad': 'पेज नंबर जाँचें',
+  'gs.amt': 'राशि (₹)', 'gs.rate': 'GST दर (%)', 'gs.mode': 'प्रकार', 'gs.add': 'GST जोड़ें (राशि GST के बिना)', 'gs.rm': 'GST हटाएँ (राशि GST सहित)', 'gs.base': 'मूल राशि', 'gs.total': 'कुल',
+  'wd.amt': 'राशि (₹) शब्दों में', 'wd.date': 'जन्मतिथि / तारीख शब्दों में', 'wd.copy': 'Copy करें', 'tp.copied': 'Copy हो गया ✅',
+});
+Object.assign(I18N.en, {
+  'ps.sub': 'Turn one photo into a print-ready sheet of passport photos. Print it on 4×6 at any studio.', 'ps.size': 'Photo size', 'ps.paper': 'Paper', 'ps.cut': 'Cutting guides', 'ps.n': '{n} photos', 'ps.print': 'Print at 100% scale (Actual size)',
+  'ic.sub': 'Reduce an image\'s size in KB or convert it to JPG / PNG / WEBP.', 'ic.fmt': 'Format', 'ic.maxkb': 'Max KB (optional)', 'ic.maxw': 'Max width px (optional)', 'ic.go': 'Compress',
+  'pj.sub': 'Download every page of a PDF as a JPG image.', 'pj.go': 'Make JPGs', 'pj.page': 'Page',
+  'sp.sub': 'Extract the pages you need from a PDF and rotate them if needed.', 'sp.pages': 'Pages (e.g. 1-3, 5). Leave empty for all', 'sp.rot': 'Rotate pages', 'sp.r0': 'Don\'t rotate', 'sp.go': 'Make new PDF', 'sp.bad': 'Check the page numbers',
+  'gs.amt': 'Amount (₹)', 'gs.rate': 'GST rate (%)', 'gs.mode': 'Mode', 'gs.add': 'Add GST (amount excludes GST)', 'gs.rm': 'Remove GST (amount includes GST)', 'gs.base': 'Base amount', 'gs.total': 'Total',
+  'wd.amt': 'Amount (₹) in words', 'wd.date': 'Date of birth / date in words', 'wd.copy': 'Copy', 'tp.copied': 'Copied ✅',
+});
+
+// ===== Strings for tools 18-21 =====
+Object.assign(I18N.mr, {
+  'ld.sub': '7/12 उतारा, खरेदीखत किंवा प्लॉटसाठी जमिनीचे क्षेत्र एका युनिटमधून दुसऱ्यात बदला.', 'ld.val': 'क्षेत्र', 'ld.unit': 'युनिट',
+  'ld.guntha': 'गुंठा', 'ld.acre': 'एकर', 'ld.hectare': 'हेक्टर', 'ld.are': 'आर', 'ld.sqft': 'चौ. फूट', 'ld.sqm': 'चौ. मीटर', 'ld.sqyd': 'चौ. यार्ड',
+  'ld.ag': 'एकर – गुंठे', 'ld.ha': 'हेक्टर – आर (7/12 प्रमाणे)', 'ld.note': '1 गुंठा = 1089 चौ. फूट, 1 एकर = 40 गुंठे, 1 हेक्टर = 100 आर. अधिकृत कामासाठी सरकारी नोंदी तपासा.',
+  'ty.sub': 'भरती परीक्षेसारखा English टायपिंग सराव. खालच्या box मध्ये टाईप करायला सुरुवात केली की वेळ सुरू होईल.', 'ty.new': 'नवीन परिच्छेद', 'ty.time': 'वेळ', 'ty.acc': 'अचूकता',
+  'ty.ph': 'इथे टाईप करायला सुरुवात करा…', 'ty.net': 'Net WPM', 'ty.gross': 'Gross WPM', 'ty.errs': 'चुका',
+  'wc.ph': 'इथे मजकूर टाका किंवा paste करा…', 'wc.words': 'शब्द', 'wc.chars': 'अक्षरे', 'wc.nospace': 'जागेशिवाय', 'wc.sent': 'वाक्ये', 'wc.lines': 'ओळी', 'wc.clear': 'रिकामे करा',
+  'in.p': 'मूळ रक्कम (₹)', 'in.type': 'व्याजाचा प्रकार', 'in.simple': 'सरळ व्याज', 'in.q': 'चक्रवाढ: तिमाही (FD)', 'in.m': 'चक्रवाढ: मासिक', 'in.h': 'चक्रवाढ: सहामाही', 'in.y': 'चक्रवाढ: वार्षिक', 'in.mat': 'मुदतीनंतर रक्कम',
+});
+Object.assign(I18N.hi, {
+  'ld.sub': '7/12, बैनामा या प्लॉट के लिए ज़मीन का क्षेत्रफल एक यूनिट से दूसरे में बदलें.', 'ld.val': 'क्षेत्रफल', 'ld.unit': 'यूनिट',
+  'ld.guntha': 'गुंठा', 'ld.acre': 'एकड़', 'ld.hectare': 'हेक्टेयर', 'ld.are': 'आर', 'ld.sqft': 'वर्ग फुट', 'ld.sqm': 'वर्ग मीटर', 'ld.sqyd': 'वर्ग गज',
+  'ld.ag': 'एकड़ – गुंठा', 'ld.ha': 'हेक्टेयर – आर (7/12 अनुसार)', 'ld.note': '1 गुंठा = 1089 वर्ग फुट, 1 एकड़ = 40 गुंठा, 1 हेक्टेयर = 100 आर. आधिकारिक काम के लिए सरकारी रिकॉर्ड जाँचें.',
+  'ty.sub': 'भर्ती परीक्षा जैसा English टाइपिंग अभ्यास. नीचे box में टाइप शुरू करते ही समय शुरू होगा.', 'ty.new': 'नया पैराग्राफ', 'ty.time': 'समय', 'ty.acc': 'शुद्धता',
+  'ty.ph': 'यहाँ टाइप करना शुरू करें…', 'ty.net': 'Net WPM', 'ty.gross': 'Gross WPM', 'ty.errs': 'गलतियाँ',
+  'wc.ph': 'यहाँ text लिखें या paste करें…', 'wc.words': 'शब्द', 'wc.chars': 'अक्षर', 'wc.nospace': 'बिना space', 'wc.sent': 'वाक्य', 'wc.lines': 'पंक्तियाँ', 'wc.clear': 'खाली करें',
+  'in.p': 'मूल राशि (₹)', 'in.type': 'ब्याज का प्रकार', 'in.simple': 'साधारण ब्याज', 'in.q': 'चक्रवृद्धि: तिमाही (FD)', 'in.m': 'चक्रवृद्धि: मासिक', 'in.h': 'चक्रवृद्धि: छमाही', 'in.y': 'चक्रवृद्धि: वार्षिक', 'in.mat': 'परिपक्वता राशि',
+});
+Object.assign(I18N.en, {
+  'ld.sub': 'Convert land area for 7/12 extracts, sale deeds or plots.', 'ld.val': 'Area', 'ld.unit': 'Unit',
+  'ld.guntha': 'Guntha', 'ld.acre': 'Acre', 'ld.hectare': 'Hectare', 'ld.are': 'Are', 'ld.sqft': 'Sq ft', 'ld.sqm': 'Sq m', 'ld.sqyd': 'Sq yard',
+  'ld.ag': 'Acre – guntha', 'ld.ha': 'Hectare – are (as on 7/12)', 'ld.note': '1 guntha = 1089 sq ft, 1 acre = 40 guntha, 1 hectare = 100 are. Check government records for official work.',
+  'ty.sub': 'Exam-style English typing practice. The timer starts when you begin typing in the box below.', 'ty.new': 'New passage', 'ty.time': 'Time', 'ty.acc': 'Accuracy',
+  'ty.ph': 'Start typing here…', 'ty.net': 'Net WPM', 'ty.gross': 'Gross WPM', 'ty.errs': 'Errors',
+  'wc.ph': 'Type or paste text here…', 'wc.words': 'Words', 'wc.chars': 'Characters', 'wc.nospace': 'No spaces', 'wc.sent': 'Sentences', 'wc.lines': 'Lines', 'wc.clear': 'Clear',
+  'in.p': 'Principal (₹)', 'in.type': 'Interest type', 'in.simple': 'Simple interest', 'in.q': 'Compound: quarterly (FD)', 'in.m': 'Compound: monthly', 'in.h': 'Compound: half-yearly', 'in.y': 'Compound: yearly', 'in.mat': 'Maturity amount',
+});
+
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -95,7 +150,12 @@ Object.assign(I18N.en, {
   const loadScript = (src) => scripts[src] || (scripts[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }));
   const pdfLib = () => loadScript('js/vendor/pdf-lib.min.js').then(() => window.PDFLib);
   const pdfJs = () => loadScript('js/vendor/pdf.min.js').then(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'js/vendor/pdf.worker.min.js'; return pdfjsLib; });
-  function setDl(a, blob, name) { if (a._u) URL.revokeObjectURL(a._u); a._u = URL.createObjectURL(blob); a.href = a._u; a.download = name; a.hidden = false; }
+  function setDl(a, blob, name) {
+    if (a._u) URL.revokeObjectURL(a._u); a._u = URL.createObjectURL(blob); a.href = a._u; a.download = name; a.hidden = false;
+    if (!a._rv) { a._rv = 1; a.addEventListener('click', () => askReview(a)); }
+  }
+  // After a successful download, ask for a review (once per session)
+  const askReview = (el) => { const sec = el && el.closest('[data-tool]'); VYReview.maybePrompt(sec ? sec.dataset.tool : ''); };
   function dropZone(input, onFiles) {
     const z = input.closest('.drop');
     input.addEventListener('change', () => { if (input.files.length) onFiles([...input.files]); input.value = ''; });
@@ -406,6 +466,267 @@ Object.assign(I18N.en, {
   }
   ['qrType', 'qrData', 'qrPa', 'qrPn', 'qrAm', 'qrWn', 'qrWm'].forEach((id) => $('#' + id).addEventListener('input', qrGo));
 
+
+  const isPdf = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+  const rs2 = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // =============== 12. Passport photo sheet ===============
+  let psImg = null;
+  dropZone($('#psFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; psImg = await loadImg(f[0]); psGo(); });
+  ['psSize', 'psPaper', 'psCut'].forEach((id) => $('#' + id).addEventListener('input', () => psGo()));
+  async function psGo() {
+    if (!psImg) return;
+    const DPI = 300, mm = (v) => Math.round((v / 25.4) * DPI);
+    const [wmm, hmm] = $('#psSize').value.split('x').map(Number), paper = $('#psPaper').value;
+    let PW = paper === '4x6' ? 1800 : mm(210), PH = paper === '4x6' ? 1200 : mm(297);
+    const pw = mm(wmm), ph = mm(hmm), gap = mm(2), margin = mm(2);
+    const fit = (W, H) => ({ cols: Math.floor((W - 2 * margin + gap) / (pw + gap)), rows: Math.floor((H - 2 * margin + gap) / (ph + gap)) });
+    let f = fit(PW, PH);
+    if (paper === '4x6') { const g = fit(PH, PW); if (g.cols * g.rows > f.cols * f.rows) { [PW, PH] = [PH, PW]; f = g; } }
+    const c = document.createElement('canvas'); c.width = PW; c.height = PH;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, PW, PH);
+    const photo = drawFit(psImg, pw, ph, false);
+    const sx = Math.round((PW - (f.cols * pw + (f.cols - 1) * gap)) / 2), sy = Math.round((PH - (f.rows * ph + (f.rows - 1) * gap)) / 2);
+    x.strokeStyle = '#B8B8B8'; x.lineWidth = 2; x.setLineDash([10, 8]);
+    for (let r = 0; r < f.rows; r++) for (let k = 0; k < f.cols; k++) {
+      const px = sx + k * (pw + gap), py = sy + r * (ph + gap);
+      x.drawImage(photo, px, py);
+      if ($('#psCut').checked) x.strokeRect(px - 4, py - 4, pw + 8, ph + 8);
+    }
+    const b = await toBlob(c, 0.92);
+    $('#psPrev').innerHTML = `<img src="${URL.createObjectURL(b)}" alt="">`;
+    $('#psMeta').innerHTML = `<span class="ok">${t('ps.n', { n: f.cols * f.rows })}</span><span>${wmm}×${hmm} mm · ${paper === 'a4' ? 'A4' : '4×6'} · 300 DPI</span><span class="warn">${t('ps.print')}</span>`;
+    setDl($('#psDl'), b, `passport-photos-${wmm}x${hmm}mm-${paper}.jpg`);
+  }
+
+  // =============== 13. Image compress / convert ===============
+  let icFile = null, icImg = null;
+  dropZone($('#icFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; icFile = f[0]; icImg = await loadImg(f[0]); $('#icB').textContent = kb(icFile.size); icGo(); });
+  $('#icGo').addEventListener('click', () => icGo());
+  async function icGo() {
+    if (!icImg) return toast(t('rz.nofile'));
+    const type = $('#icFmt').value, maxW = +$('#icW').value || 0, maxB = (+$('#icKb').value || 0) * 1024;
+    const draw = (sc) => {
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(icImg.width * sc)); c.height = Math.max(1, Math.round(icImg.height * sc));
+      const x = c.getContext('2d'); if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(icImg, 0, 0, c.width, c.height); return c;
+    };
+    let k = maxW && icImg.width > maxW ? maxW / icImg.width : 1, c = draw(k), b;
+    if (type === 'image/png') {
+      b = await toBlob(c, undefined, 'image/png');
+      while (maxB && b.size > maxB && k > 0.1) { k *= 0.85; c = draw(k); b = await toBlob(c, undefined, 'image/png'); }
+    } else if (maxB) {
+      let best = null;
+      for (let sc = k; sc >= 0.1 && !best; sc *= 0.85) {
+        c = draw(sc); let lo = 0.05, hi = 0.95;
+        for (let i = 0; i < 9; i++) { const q = (lo + hi) / 2, bb = await toBlob(c, q, type); if (bb.size <= maxB) { best = bb; lo = q; } else hi = q; }
+      }
+      b = best || (await toBlob(c, 0.05, type));
+    } else b = await toBlob(c, 0.82, type);
+    $('#icPrev').innerHTML = `<img src="${URL.createObjectURL(b)}" alt="">`;
+    $('#icA').textContent = kb(b.size); $('#icRes').hidden = false;
+    const pct = Math.round((1 - b.size / icFile.size) * 100);
+    $('#icMeta').innerHTML = `<span>${c.width} × ${c.height} px</span><span class="${pct > 0 ? 'ok' : 'warn'}">${pct > 0 ? '−' + pct : '+' + -pct}%</span>`;
+    const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[type];
+    setDl($('#icDl'), b, icFile.name.replace(/\.[^.]+$/, '') + '-compressed.' + ext);
+  }
+
+  // =============== 14. PDF → JPG ===============
+  let pjFile = null;
+  dropZone($('#pjFile'), (fs) => { const f = fs.find(isPdf); if (!f) return; pjFile = f; $('#pjMeta').innerHTML = `<span>${esc(f.name)} · ${kb(f.size)}</span>`; $('#pjOut').innerHTML = ''; });
+  $('#pjGo').addEventListener('click', async () => {
+    if (!pjFile) return toast(t('cp.none'));
+    const btn = $('#pjGo'); btn.disabled = true; $('#pjOut').innerHTML = '';
+    try {
+      const lib = await pdfJs(), src = await lib.getDocument({ data: new Uint8Array(await pjFile.arrayBuffer()) }).promise, scale = +$('#pjQ').value;
+      const base = pjFile.name.replace(/\.pdf$/i, '');
+      for (let i = 1; i <= src.numPages; i++) {
+        setProg('#pjProg', (i - 1) / src.numPages);
+        const page = await src.getPage(i), vp = page.getViewport({ scale });
+        const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: x, viewport: vp }).promise;
+        const b = await toBlob(c, 0.88), u = URL.createObjectURL(b), a = document.createElement('a');
+        a.href = u; a.download = `${base}-page-${i}.jpg`;
+        a.innerHTML = `<img src="${u}" alt=""><i class="ti ti-download"></i> ${t('pj.page')} ${i} · ${kb(b.size)}`;
+        a.addEventListener('click', () => askReview(a)); $('#pjOut').append(a);
+      }
+      setProg('#pjProg', null);
+      $('#pjMeta').innerHTML = `<span>${esc(pjFile.name)}</span><span class="ok">${src.numPages} ${t('tp.pages')}</span>`;
+    } catch (e) { console.error(e); toast(t('tp.err')); setProg('#pjProg', null); }
+    finally { btn.disabled = false; }
+  });
+
+  // =============== 15. Split / extract PDF pages ===============
+  let spFile = null, spCount = 0;
+  dropZone($('#spFile'), async (fs) => {
+    const f = fs.find(isPdf); if (!f) return;
+    try {
+      const { PDFDocument } = await pdfLib(), d = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+      spFile = f; spCount = d.getPageCount();
+      $('#spList').innerHTML = `<li><span class="fi"><i class="ti ti-file-type-pdf"></i></span><span class="nm">${esc(f.name)}<br><small>${kb(f.size)} · ${spCount} ${t('tp.pages')}</small></span></li>`;
+      $('#spPages').placeholder = `1-${spCount}`; $('#spDl').hidden = true; $('#spMeta').innerHTML = '';
+    } catch (e) { toast(t('tp.err')); }
+  });
+  function parsePages(str, max) {
+    if (!str.trim()) return [...Array(max).keys()];
+    const out = [];
+    for (const part of str.split(',')) {
+      const m = part.trim().match(/^(\d+)\s*(?:-\s*(\d+))?$/); if (!m) return null;
+      const a = +m[1], b = m[2] ? +m[2] : a; if (a < 1 || b > max || a > b) return null;
+      for (let i = a; i <= b; i++) out.push(i - 1);
+    }
+    return out;
+  }
+  $('#spGo').addEventListener('click', async () => {
+    if (!spFile) return toast(t('cp.none'));
+    const idx = parsePages($('#spPages').value, spCount); if (!idx || !idx.length) return toast(t('sp.bad'));
+    const btn = $('#spGo'); btn.disabled = true;
+    try {
+      const { PDFDocument, degrees } = await pdfLib();
+      const src = await PDFDocument.load(await spFile.arrayBuffer(), { ignoreEncryption: true }), out = await PDFDocument.create(), rot = +$('#spRot').value;
+      (await out.copyPages(src, idx)).forEach((p) => { if (rot) p.setRotation(degrees((p.getRotation().angle + rot) % 360)); out.addPage(p); });
+      const blob = new Blob([await out.save()], { type: 'application/pdf' });
+      $('#spMeta').innerHTML = `<span class="ok">${idx.length} ${t('tp.pages')}</span><span>${kb(blob.size)}</span>`;
+      setDl($('#spDl'), blob, spFile.name.replace(/\.pdf$/i, '') + '-pages.pdf');
+    } catch (e) { console.error(e); toast(t('tp.err')); }
+    finally { btn.disabled = false; }
+  });
+
+  // =============== 16. GST ===============
+  function gst() {
+    const A = +$('#gsA').value || 0, r = +$('#gsR').value || 0, add = $('#gsM').value === 'add';
+    const base = add ? A : (A * 100) / (100 + r), tax = add ? (A * r) / 100 : A - base;
+    $('#gsBase').textContent = rs2(base); $('#gsTax').textContent = rs2(tax); $('#gsTot').textContent = rs2(base + tax);
+    $('#gsMeta').innerHTML = `<span>CGST ${r / 2}%: ${rs2(tax / 2)}</span><span>SGST ${r / 2}%: ${rs2(tax / 2)}</span><span>IGST ${r}%: ${rs2(tax)}</span>`;
+  }
+  ['gsA', 'gsR', 'gsM'].forEach((id) => $('#' + id).addEventListener('input', gst)); gst();
+
+  // =============== 17. Amount / date in words ===============
+  const ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const two = (n) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + ONES[n % 10] : ''));
+  const three = (n) => (n >= 100 ? ONES[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + two(n % 100) : '') : two(n));
+  function indWords(n) { // Indian numbering: crore, lakh, thousand
+    if (n === 0) return 'Zero';
+    const out = [], cr = Math.floor(n / 1e7); n %= 1e7; const lk = Math.floor(n / 1e5); n %= 1e5; const th = Math.floor(n / 1e3); n %= 1e3;
+    if (cr) out.push(indWords(cr) + ' Crore'); if (lk) out.push(two(lk) + ' Lakh'); if (th) out.push(two(th) + ' Thousand'); if (n) out.push(three(n));
+    return out.join(' ');
+  }
+  function amtWords() {
+    const v = parseFloat($('#wdN').value);
+    if (!(v >= 0)) { $('#wdOut').textContent = '–'; return; }
+    const r = Math.floor(v), p = Math.round((v - r) * 100);
+    $('#wdOut').textContent = `Rupees ${indWords(r)}${p ? ' and ' + two(p) + ' Paise' : ''} Only`;
+  }
+  const ORD = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth', 'Thirteenth', 'Fourteenth', 'Fifteenth', 'Sixteenth', 'Seventeenth', 'Eighteenth', 'Nineteenth', 'Twentieth', 'Twenty First', 'Twenty Second', 'Twenty Third', 'Twenty Fourth', 'Twenty Fifth', 'Twenty Sixth', 'Twenty Seventh', 'Twenty Eighth', 'Twenty Ninth', 'Thirtieth', 'Thirty First'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function dateWords() {
+    const v = $('#wdD').value; if (!v) { $('#wdDOut').textContent = '–'; return; }
+    const [y, m, d] = v.split('-').map(Number);
+    $('#wdDOut').textContent = `${ORD[d]} ${MONTHS[m - 1]} ${indWords(y)}`;
+  }
+  $('#wdN').addEventListener('input', amtWords); $('#wdD').addEventListener('input', dateWords);
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const txt = $(b.dataset.copy).textContent; if (!txt || txt === '–') return;
+    try { await navigator.clipboard.writeText(txt); toast(t('tp.copied')); askReview(b); } catch (e) {}
+  }));
+
+
+  // =============== 18. Land area converter ===============
+  const SQM = { sqft: 0.09290304, sqm: 1, guntha: 101.17141056, acre: 4046.8564224, hectare: 10000, are: 100, sqyd: 0.83612736 };
+  const fmtN = (n, d = 4) => Number(n.toFixed(d)).toLocaleString('en-IN', { maximumFractionDigits: d });
+  function land() {
+    const v = parseFloat($('#ldV').value), u = $('#ldU').value;
+    if (!(v >= 0)) return;
+    const m2 = v * SQM[u];
+    $('#ldOut').innerHTML = Object.keys(SQM).map((k) => `<li class="${k === u ? 'cur' : ''}"><span class="nm">${t('ld.' + k)}</span><b>${fmtN(m2 / SQM[k], k === 'sqft' || k === 'sqm' || k === 'sqyd' ? 2 : 4)}</b></li>`).join('');
+    const totalG = m2 / SQM.guntha, ac = Math.floor(totalG / 40 + 1e-9), g = totalG - ac * 40;
+    $('#ldAG').textContent = `${ac} ${t('ld.acre')} ${fmtN(g, 2)} ${t('ld.guntha')}`;
+    const ha = Math.floor(m2 / 10000 + 1e-9), ar = (m2 - ha * 10000) / 100;
+    $('#ldHA').textContent = `${ha} ${t('ld.hectare')} ${fmtN(ar, 2)} ${t('ld.are')}`;
+  }
+  ['ldV', 'ldU'].forEach((id) => $('#' + id).addEventListener('input', land)); land();
+
+  // =============== 19. Typing speed test ===============
+  const PASSAGES = [
+    'Digital services have changed the way citizens apply for government schemes. Today a student in a small village can fill an admission form, pay the fee online and download the receipt within minutes. Good typing speed and accuracy help candidates finish such work quickly and without mistakes.',
+    'Agriculture is the backbone of the rural economy. Farmers depend on timely rain, quality seeds and fair prices for their crops. Many state schemes now offer subsidies for drip irrigation, crop insurance and farm machinery, and the applications for these schemes are mostly accepted online.',
+    'A clerk in a government office handles letters, files and records every day. The work requires patience, clear language and attention to detail. Candidates preparing for clerical posts should practise typing daily, because speed improves slowly and accuracy matters more than speed.',
+    'Public libraries play an important role in building a reading culture. They provide free access to books, newspapers and the internet for people who cannot afford them. A well maintained library becomes a meeting place for students, job seekers and senior citizens of the town.',
+    'Cleanliness is not only the duty of the municipal staff but of every citizen. Simple habits such as using dustbins, separating wet and dry waste and avoiding plastic bags can keep our streets clean. When people work together, even a large city can become clean and healthy.',
+  ];
+  let TY = { text: '', start: 0, timer: null, done: false, dur: 60 };
+  function tyNew() {
+    clearInterval(TY.timer);
+    const cur = TY.text; let next = cur;
+    while (next === cur) next = PASSAGES[Math.floor(Math.random() * PASSAGES.length)];
+    TY = { text: next, start: 0, timer: null, done: false, dur: +$('#tyDur').value };
+    $('#tyIn').value = ''; $('#tyIn').disabled = false; $('#tyRes').hidden = true;
+    $('#tyTime').textContent = fmtT(TY.dur); $('#tyWpm').textContent = '0'; $('#tyAcc').textContent = '100%';
+    tyPaint('');
+  }
+  const fmtT = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec) % 60).padStart(2, '0')}`;
+  function tyPaint(typed) {
+    const tx = TY.text; let html = '';
+    for (let i = 0; i < tx.length; i++) {
+      const ch = esc(tx[i]);
+      if (i < typed.length) html += `<span class="${typed[i] === tx[i] ? 'ok' : 'bad'}">${ch}</span>`;
+      else if (i === typed.length) html += `<span class="cur">${ch}</span>`;
+      else html += ch;
+    }
+    $('#tyText').innerHTML = html;
+  }
+  function tyStats(final) {
+    const typed = $('#tyIn').value, mins = Math.max(1 / 60, (Date.now() - TY.start) / 60000);
+    let errs = 0; for (let i = 0; i < typed.length; i++) if (typed[i] !== TY.text[i]) errs++;
+    const gross = typed.length / 5 / mins, net = Math.max(0, gross - errs / mins), acc = typed.length ? ((typed.length - errs) / typed.length) * 100 : 100;
+    $('#tyWpm').textContent = Math.round(net); $('#tyAcc').textContent = Math.round(acc) + '%';
+    if (final) { $('#tyNet').textContent = Math.round(net); $('#tyGross').textContent = Math.round(gross); $('#tyErr').textContent = errs; $('#tyRes').hidden = false; }
+  }
+  function tyEnd() { if (TY.done) return; TY.done = true; clearInterval(TY.timer); $('#tyIn').disabled = true; tyStats(true); VYReview.maybePrompt('typing', 1800); }
+  $('#tyIn').addEventListener('input', () => {
+    if (TY.done) return;
+    if (!TY.start) {
+      TY.start = Date.now();
+      TY.timer = setInterval(() => { const left = TY.dur - Math.floor((Date.now() - TY.start) / 1000); $('#tyTime').textContent = fmtT(left); tyStats(false); if (left <= 0) tyEnd(); }, 250);
+    }
+    const typed = $('#tyIn').value; tyPaint(typed);
+    if (typed.length >= TY.text.length) tyEnd();
+  });
+  $('#tyIn').addEventListener('paste', (e) => e.preventDefault());
+  $('#tyNew').addEventListener('click', tyNew); $('#tyDur').addEventListener('change', tyNew);
+  tyNew();
+
+  // =============== 20. Word / character counter ===============
+  function wc() {
+    const v = $('#wcIn').value;
+    $('#wcW').textContent = (v.trim().match(/\S+/g) || []).length;
+    $('#wcC').textContent = [...v].length;
+    $('#wcN').textContent = [...v.replace(/\s/g, '')].length;
+    $('#wcS').textContent = (v.match(/[^.!?।]+[.!?।]+/g) || (v.trim() ? [v] : [])).length;
+    $('#wcL').textContent = v ? v.split(/\n/).length : 0;
+  }
+  $('#wcIn').addEventListener('input', wc);
+  $('#wcClear').addEventListener('click', () => { $('#wcIn').value = ''; wc(); });
+  $('#wcCopy').addEventListener('click', async () => { if (!$('#wcIn').value) return; try { await navigator.clipboard.writeText($('#wcIn').value); toast(t('tp.copied')); } catch (e) {} });
+
+  // =============== 21. Interest / FD ===============
+  function interest() {
+    const P = +$('#inP').value || 0, r = (+$('#inR').value || 0) / 100, yrs = +$('#inT').value || 0, n = +$('#inC').value;
+    const M = n ? P * Math.pow(1 + r / n, n * yrs) : P * (1 + r * yrs), I = M - P;
+    $('#inPr').textContent = rs(P); $('#inI').textContent = rs(I); $('#inM').textContent = rs(M);
+    $('#inBarP').style.width = M ? (P / M) * 100 + '%' : '0'; $('#inBarI').style.width = M ? (I / M) * 100 + '%' : '0';
+  }
+  ['inP', 'inR', 'inT', 'inC'].forEach((id) => $('#' + id).addEventListener('input', interest)); interest();
+
+  // Review button + contact details from Admin > Settings
+  $('#ctaRv').addEventListener('click', () => VYReview.open({ tool: location.hash.slice(1) }));
+  fetch('/api/site').then((r) => r.json()).then((d) => {
+    const st = d.settings || {}; if (st.whatsapp) VY.whatsapp = st.whatsapp; if (st.phone) VY.phone = st.phone;
+    document.dispatchEvent(new CustomEvent('langchange', { detail: getLang() }));
+  }).catch(() => {});
+
   // =============== Page ===============
   const prog = $('#progress');
   addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }, { passive: true });
@@ -413,7 +734,7 @@ Object.assign(I18N.en, {
   document.addEventListener('langchange', () => {
     const hello = `https://wa.me/${VY.whatsapp}?text=${encodeURIComponent(t('wa.hello'))}`;
     $('#waFloat').href = hello; $('#ctaWa').href = hello;
-    renderPicker(); openTool(location.hash.slice(1)); pct(); days();
+    renderPicker(); openTool(location.hash.slice(1)); pct(); days(); land();
   });
   applyLang();
 })();

@@ -22,7 +22,7 @@
   // ---------- Login ----------
   function showLogin() { $('#app').hidden = true; $('#loginView').hidden = false; $('#pw').focus(); }
   async function boot() {
-    try { await api('admin/me'); $('#loginView').hidden = true; $('#app').hidden = false; go(location.hash.slice(1) || 'dash'); }
+    try { await api('admin/me'); $('#loginView').hidden = true; $('#app').hidden = false; api('admin/settings').then((r) => applySettings(r.settings)).catch(() => {}); go(location.hash.slice(1) || 'dash'); }
     catch (e) { if (e.message !== 'unauthorized') { $('#loginErr').textContent = 'Server शी connect होत नाही (Functions / D1 setup तपासा).'; showLogin(); } }
   }
   $('#loginForm').addEventListener('submit', async (e) => {
@@ -39,7 +39,7 @@
     $$('[data-page]').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
     history.replaceState(null, '', '#' + page);
     scrollTo({ top: 0, behavior: 'smooth' });
-    ({ dash: loadDash, bills: loadBills, bharti: loadBharti, prices: loadPrices, bill: ensureServices })[page]?.();
+    ({ dash: loadDash, bills: loadBills, bharti: loadBharti, services: loadServicesCMS, reviews: loadReviews, settings: loadSettings, bill: ensureServices })[page]?.();
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-page],[data-go]'); if (b) { if (b.dataset.go === 'bill') resetBill(); go(b.dataset.page || b.dataset.go); } });
 
@@ -53,7 +53,8 @@
         <div class="tile glass or"><small><i class="ti ti-calendar"></i>या महिन्याची कमाई</small><b>${rs(s.month_stats.earn)}</b></div>
         <div class="tile glass"><small><i class="ti ti-files"></i>या महिन्याची कामे</small><b>${s.month_stats.n}</b></div>
         <div class="tile glass rd"><small><i class="ti ti-alert-circle"></i>बाकी पेमेंट</small><b>${rs(s.pending.due)}</b></div>
-        <div class="tile glass"><small><i class="ti ti-hourglass"></i>पूर्ण न झालेली कामे</small><b>${s.work_pending}</b></div>`;
+        <div class="tile glass"><small><i class="ti ti-hourglass"></i>पूर्ण न झालेली कामे</small><b>${s.work_pending}</b></div>
+        <div class="tile glass or" data-go2="reviews" style="cursor:pointer"><small><i class="ti ti-star"></i>Reviews ${s.reviews && s.reviews.pending ? `(${s.reviews.pending} pending)` : ''}</small><b>${s.reviews && s.reviews.avg ? s.reviews.avg + ' ★' : '–'} <span style="font-size:.9rem;color:var(--muted)">${s.reviews ? s.reviews.n : 0}</span></b></div>`;
       const days = []; const base = new Date(s.today);
       for (let i = 13; i >= 0; i--) { const d = new Date(base); d.setDate(d.getDate() - i); days.push(d.toISOString().slice(0, 10)); }
       const map = Object.fromEntries(s.days.map((r) => [r.d, r.earn])), max = Math.max(1, ...days.map((d) => map[d] || 0));
@@ -61,6 +62,7 @@
       $('#recentTbl').innerHTML = billRows(s.recent, true);
     } catch (e) {}
   }
+  $('#tiles').addEventListener('click', (e) => { if (e.target.closest('[data-go2]')) go('reviews'); });
   const exportLink = () => { const f = $('#exFrom').value, t = $('#exTo').value; $('#exportBtn').href = `/api/admin/export?from=${f}&to=${t}`; };
   $('#exFrom').addEventListener('change', exportLink); $('#exTo').addEventListener('change', exportLink); exportLink();
 
@@ -171,7 +173,7 @@
     }
   });
   function waBillText(b) {
-    return `नमस्कार ${b.customer_name},\nVY E-Services ची पावती 🧾\n\nReceipt No: ${b.receipt_no}\nसेवा: ${b.service_name}${b.ref_no ? `\nApplication No: ${b.ref_no}` : ''}\nशासकीय फी: ${rs(b.govt_fee)}\nसेवा शुल्क: ${rs(b.service_charge)}${b.other_charge ? `\nइतर: ${rs(b.other_charge)}` : ''}${b.discount ? `\nसूट: − ${rs(b.discount)}` : ''}\nएकूण: ${rs(b.total)}\nभरले: ${rs(b.paid)}${b.total - b.paid > 0 ? `\nबाकी: ${rs(b.total - b.paid)}` : ' ✅'}\nकाम: ${WORK[b.work_status]}\n\nस्टेटस बघा: ${location.origin}/#status\nधन्यवाद 🙏`;
+    return `नमस्कार ${b.customer_name},\nVY E-Services ची पावती 🧾\n\nReceipt No: ${b.receipt_no}\nसेवा: ${b.service_name}${b.ref_no ? `\nApplication No: ${b.ref_no}` : ''}\nशासकीय फी: ${rs(b.govt_fee)}\nसेवा शुल्क: ${rs(b.service_charge)}${b.other_charge ? `\nइतर: ${rs(b.other_charge)}` : ''}${b.discount ? `\nसूट: − ${rs(b.discount)}` : ''}\nएकूण: ${rs(b.total)}\nभरले: ${rs(b.paid)}${b.total - b.paid > 0 ? `\nबाकी: ${rs(b.total - b.paid)}` : ' ✅'}\nकाम: ${WORK[b.work_status]}\n\nस्टेटस बघा: ${location.origin}/#status${b.work_status === 'done' ? `\n\n⭐ आमच्या सेवेबद्दल review द्या: ${location.origin}/?review=1` : ''}\nधन्यवाद 🙏`;
   }
 
   // ---------- Recruitment + Banner ----------
@@ -190,7 +192,7 @@
   });
   $('#bnCap').addEventListener('click', async () => { try { await navigator.clipboard.writeText(bannerCaption(bhData(), bnLang)); toast('Caption copy झाले ✅'); } catch (e) { toast('Copy झाले नाही'); } });
 
-  function clearBh() { BH_EDIT = null; BF.reset(); BF.elements.active.checked = true; $('#bhFormTitle').textContent = 'नवीन भरती'; $('#bhErr').textContent = ''; redraw(); }
+  function clearBh() { BH_EDIT = null; BF.reset(); BF.elements.active.checked = true; $('#bhFormTitle').textContent = 'नवीन भरती'; $('#bhErr').textContent = ''; $('#bhImgPrev').hidden = true; redraw(); }
   $('#bhClear').addEventListener('click', clearBh);
   $('#bhNew').addEventListener('click', () => { clearBh(); BF.elements.title_mr.focus(); });
   async function loadBharti() {
@@ -208,7 +210,7 @@
     if (e.target.closest('[data-edit]')) {
       BH_EDIT = b.id; $('#bhFormTitle').textContent = 'Edit: ' + b.title_mr;
       Object.keys(b).forEach((k) => { const el = BF.elements[k]; if (el && el.type !== 'checkbox') el.value = b[k] ?? ''; });
-      BF.elements.active.checked = !!b.active; redraw(); BF.scrollIntoView({ behavior: 'smooth' });
+      BF.elements.active.checked = !!b.active; showBhImg(); redraw(); BF.scrollIntoView({ behavior: 'smooth' });
     }
     if (e.target.closest('[data-del]') && confirm('ही भरती delete करायची?')) { await api('admin/bharti/' + b.id, { method: 'DELETE' }); toast('Delete झाले'); loadBharti(); }
   });
@@ -229,25 +231,177 @@
     } catch (err) { $('#bhErr').textContent = 'Save झाले नाही: ' + err.message; }
   });
 
-  // ---------- Price list ----------
-  function priceRow(s = {}) {
-    return `<tr><td><input data-k="key" value="${esc(s.key || '')}" placeholder="key" style="width:110px"></td>
-      <td><input data-k="name_mr" value="${esc(s.name_mr || '')}" placeholder="मराठी नाव"></td>
-      <td><input data-k="name_hi" value="${esc(s.name_hi || '')}" placeholder="हिंदी"></td>
-      <td><input data-k="name_en" value="${esc(s.name_en || '')}" placeholder="English"></td>
-      <td><input data-k="govt_fee" type="number" min="0" value="${s.govt_fee ?? 0}" style="width:110px;text-align:right"></td>
-      <td><input data-k="service_charge" type="number" min="0" value="${s.service_charge ?? 0}" style="width:110px;text-align:right"></td>
-      <td><div class="acts"><button class="del" data-rm title="काढा"><i class="ti ti-x"></i></button></div></td></tr>`;
+  // ---------- Services CMS (website cards + prices) ----------
+  const ICONS = ['ti-briefcase', 'ti-id', 'ti-id-badge', 'ti-building-factory-2', 'ti-school', 'ti-chart-bar', 'ti-car', 'ti-users', 'ti-signature', 'ti-code',
+    'ti-device-mobile', 'ti-dots', 'ti-file-text', 'ti-certificate', 'ti-license', 'ti-home', 'ti-cash', 'ti-building-bank', 'ti-receipt', 'ti-wallet',
+    'ti-credit-card', 'ti-plane', 'ti-train', 'ti-bus', 'ti-ticket', 'ti-bolt', 'ti-droplet', 'ti-flame', 'ti-shield-check', 'ti-stethoscope',
+    'ti-ambulance', 'ti-baby-carriage', 'ti-user-plus', 'ti-fingerprint', 'ti-printer', 'ti-photo', 'ti-scan', 'ti-world', 'ti-book', 'ti-pencil',
+    'ti-gavel', 'ti-tractor', 'ti-plant', 'ti-map-pin', 'ti-calendar', 'ti-heart-handshake', 'ti-building-store', 'ti-truck', 'ti-gas-station', 'ti-star'];
+  const COLORS = ['#FF7A00,#FF4D00', '#163C8C,#0A2463', '#12A150,#0B7A3B', '#6D4AFF,#4A2BD6', '#1E6BFF,#0A4BD6', '#E5484D,#B5121B',
+    '#0E9F6E,#047857', '#5B3FD9,#3E25B0', '#F59E0B,#D97706', '#DB2777,#9D174D', '#0891B2,#0E7490', '#475569,#1E293B'];
+  let SV = [];
+  const grad = (c) => `linear-gradient(135deg,${(c || COLORS[0]).split(',').join(',')})`;
+  function svcCard(s, i) {
+    return `<div class="se glass ${s.show_web ? '' : 'off'}" data-i="${i}">
+      <div class="ic" style="background:${grad(s.color)}"><i class="ti ${esc(s.icon || 'ti-file-text')}"></i></div>
+      <div>
+        <div class="fl">
+          <label>नाव (मराठी) *<input data-k="name_mr" value="${esc(s.name_mr)}"></label>
+          <label>हिंदी<input data-k="name_hi" value="${esc(s.name_hi)}"></label>
+          <label>English<input data-k="name_en" value="${esc(s.name_en)}"></label>
+          <label>छोटी माहिती (optional)<input data-k="desc_mr" value="${esc(s.desc_mr)}" placeholder="उदा. 7 दिवसात"></label>
+          <label>शासकीय फी ₹<input data-k="govt_fee" type="number" min="0" value="${s.govt_fee ?? 0}"></label>
+          <label>सेवा शुल्क ₹<input data-k="service_charge" type="number" min="0" value="${s.service_charge ?? 0}"></label>
+          <label>Icon<select data-k="icon">${ICONS.map((ic) => `<option ${ic === s.icon ? 'selected' : ''}>${ic}</option>`).join('')}</select></label>
+          <label>Key (बदलू नका)<input data-k="key" value="${esc(s.key)}"></label>
+        </div>
+        <div class="row2">
+          <div class="sw">${COLORS.map((c) => `<button type="button" data-color="${c}" class="${c === s.color ? 'on' : ''}" style="background:${grad(c)}" aria-label="colour"></button>`).join('')}</div>
+          <label class="tog"><span class="switch"><input type="checkbox" data-k="show_web" ${s.show_web ? 'checked' : ''}><span></span></span>Website वर दाखवा</label>
+          <label class="tog"><span class="switch"><input type="checkbox" data-k="show_price" ${s.show_price ? 'checked' : ''}><span></span></span>सेवा शुल्क दाखवा</label>
+        </div>
+      </div>
+      <div class="side acts"><button data-mv="-1" title="वर"><i class="ti ti-arrow-up"></i></button><button data-mv="1" title="खाली"><i class="ti ti-arrow-down"></i></button><button class="del" data-rm title="काढा"><i class="ti ti-trash"></i></button></div>
+    </div>`;
   }
-  async function loadPrices() {
+  function renderSvc() { $('#svcList').innerHTML = SV.map(svcCard).join(''); }
+  function readSvc() {
+    $$('#svcList .se').forEach((el) => {
+      const s = SV[+el.dataset.i];
+      $$('[data-k]', el).forEach((inp) => { s[inp.dataset.k] = inp.type === 'checkbox' ? (inp.checked ? 1 : 0) : inp.value; });
+    });
+  }
+  async function loadServicesCMS() {
     await ensureServices(true);
-    $('#priceTbl').innerHTML = `<thead><tr><th>Key</th><th>नाव (मराठी)</th><th>हिंदी</th><th>English</th><th class="r">शासकीय फी ₹</th><th class="r">सेवा शुल्क ₹</th><th></th></tr></thead><tbody>${SERVICES.map(priceRow).join('')}</tbody>`;
+    SV = SERVICES.map((s) => ({ ...s, icon: s.icon || 'ti-file-text', color: s.color || COLORS[0], show_web: s.show_web ?? 1, show_price: s.show_price ?? 0 }));
+    renderSvc();
   }
-  $('#pAdd').addEventListener('click', () => $('#priceTbl tbody').insertAdjacentHTML('beforeend', priceRow({ key: 'svc' + Date.now().toString().slice(-4) })));
-  $('#priceTbl').addEventListener('click', (e) => { if (e.target.closest('[data-rm]')) e.target.closest('tr').remove(); });
-  $('#pSave').addEventListener('click', async () => {
-    const items = $$('#priceTbl tbody tr').map((tr) => Object.fromEntries($$('input', tr).map((i) => [i.dataset.k, i.value])));
-    try { await api('admin/services', { method: 'PUT', body: { items } }); toast('Price list save झाली ✅'); loadPrices(); } catch (e) { toast('Save झाले नाही'); }
+  $('#svcList').addEventListener('input', (e) => {
+    const card = e.target.closest('.se'); if (!card) return;
+    if (e.target.dataset.k === 'icon') card.querySelector('.ic i').className = 'ti ' + e.target.value;
+    if (e.target.dataset.k === 'show_web') card.classList.toggle('off', !e.target.checked);
+  });
+  $('#svcList').addEventListener('click', (e) => {
+    const card = e.target.closest('.se'); if (!card) return;
+    const i = +card.dataset.i;
+    const c = e.target.closest('[data-color]');
+    if (c) { readSvc(); SV[i].color = c.dataset.color; renderSvc(); return; }
+    const mv = e.target.closest('[data-mv]');
+    if (mv) { readSvc(); const j = i + +mv.dataset.mv; if (j >= 0 && j < SV.length) { [SV[i], SV[j]] = [SV[j], SV[i]]; renderSvc(); } return; }
+    if (e.target.closest('[data-rm]') && confirm(`"${SV[i].name_mr}" ही सेवा काढायची?`)) { readSvc(); SV.splice(i, 1); renderSvc(); }
+  });
+  $('#sAdd').addEventListener('click', () => {
+    readSvc();
+    SV.push({ key: 'svc' + Date.now().toString(36).slice(-5), name_mr: '', icon: 'ti-file-text', color: COLORS[SV.length % COLORS.length], show_web: 1, show_price: 0, govt_fee: 0, service_charge: 0 });
+    renderSvc(); $('#svcList .se:last-child input').focus();
+  });
+  $('#sSave').addEventListener('click', async () => {
+    readSvc();
+    if (SV.some((s) => !String(s.name_mr || '').trim())) return toast('प्रत्येक सेवेला मराठी नाव हवे');
+    try { await api('admin/services', { method: 'PUT', body: { items: SV } }); toast('सेवा save झाल्या, website वर live ✅'); loadServicesCMS(); } catch (e) { toast('Save झाले नाही'); }
+  });
+
+  // ---------- Settings ----------
+  const SF = $('#stForm');
+  function applySettings(st) {
+    if (st.phone) VY.phone = st.phone; if (st.whatsapp) VY.whatsapp = st.whatsapp; if (st.email) VY.email = st.email;
+    VY.upiId = st.upi_id || VY.upiId; VY.googleReviewLink = st.google_review_link || VY.googleReviewLink;
+  }
+  async function loadSettings() {
+    try {
+      const { settings } = await api('admin/settings');
+      Object.entries(settings).forEach(([k, v]) => { const el = SF.elements[k]; if (!el) return; if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v; });
+      applySettings(settings);
+    } catch (e) {}
+    loadFaqs();
+  }
+  $('#stSave').addEventListener('click', async () => {
+    const d = {};
+    [...SF.elements].forEach((el) => { if (el.name) d[el.name] = el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value; });
+    try { await api('admin/settings', { method: 'PUT', body: d }); toast('Settings save झाल्या ✅'); loadSettings(); } catch (e) { toast('Save झाले नाही'); }
+  });
+
+  // ---------- FAQ ----------
+  let FQ = [];
+  function fqCard(f, i) {
+    return `<div class="fq" data-i="${i}"><div class="fl">
+        <input data-k="q_mr" value="${esc(f.q_mr)}" placeholder="प्रश्न (मराठी) *">
+        <textarea data-k="a_mr" placeholder="उत्तर (मराठी) *">${esc(f.a_mr)}</textarea>
+        <details ${f.q_hi || f.q_en ? '' : ''}><summary>हिंदी / English (optional)</summary>
+          <div class="fl" style="margin-top:6px">
+            <input data-k="q_hi" value="${esc(f.q_hi)}" placeholder="प्रश्न (हिंदी)"><textarea data-k="a_hi" placeholder="उत्तर (हिंदी)">${esc(f.a_hi)}</textarea>
+            <input data-k="q_en" value="${esc(f.q_en)}" placeholder="Question (English)"><textarea data-k="a_en" placeholder="Answer (English)">${esc(f.a_en)}</textarea>
+          </div></details></div>
+      <div class="acts" style="flex-direction:column"><button data-mv="-1"><i class="ti ti-arrow-up"></i></button><button data-mv="1"><i class="ti ti-arrow-down"></i></button><button class="del" data-rm><i class="ti ti-trash"></i></button></div></div>`;
+  }
+  const renderFq = () => { $('#fqList').innerHTML = FQ.length ? FQ.map(fqCard).join('') : '<div style="color:var(--muted)">अजून प्रश्न नाहीत</div>'; };
+  const readFq = () => $$('#fqList .fq').forEach((el) => { const f = FQ[+el.dataset.i]; $$('[data-k]', el).forEach((inp) => (f[inp.dataset.k] = inp.value)); });
+  async function loadFaqs() { try { FQ = (await api('admin/faqs')).items; renderFq(); } catch (e) {} }
+  $('#fqList').addEventListener('click', (e) => {
+    const card = e.target.closest('.fq'); if (!card) return; const i = +card.dataset.i;
+    const mv = e.target.closest('[data-mv]');
+    if (mv) { readFq(); const j = i + +mv.dataset.mv; if (j >= 0 && j < FQ.length) { [FQ[i], FQ[j]] = [FQ[j], FQ[i]]; renderFq(); } }
+    if (e.target.closest('[data-rm]') && confirm('हा प्रश्न काढायचा?')) { readFq(); FQ.splice(i, 1); renderFq(); }
+  });
+  $('#fqAdd').addEventListener('click', () => { readFq(); FQ.push({ q_mr: '', a_mr: '' }); renderFq(); $('#fqList .fq:last-child input').focus(); });
+  $('#fqSave').addEventListener('click', async () => {
+    readFq();
+    if (FQ.some((f) => !f.q_mr.trim() || !f.a_mr.trim())) return toast('प्रत्येक प्रश्नाला मराठी प्रश्न आणि उत्तर हवे');
+    try { await api('admin/faqs', { method: 'PUT', body: { items: FQ } }); toast('FAQ save झाले ✅'); loadFaqs(); } catch (e) { toast('Save झाले नाही'); }
+  });
+
+  // ---------- Reviews ----------
+  let RV = [];
+  const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+  const RVS = { approved: 'Website वर', pending: 'Pending', hidden: 'लपवलेले' };
+  async function loadReviews() {
+    try { RV = (await api('admin/reviews')).items; } catch (e) { return; }
+    const ok = RV.filter((r) => r.status === 'approved'), avg = ok.length ? (ok.reduce((a, r) => a + r.rating, 0) / ok.length).toFixed(1) : '–';
+    $('#rvTiles').innerHTML = `<div class="tile glass or"><small><i class="ti ti-star"></i>सरासरी rating</small><b>${avg}</b></div>
+      <div class="tile glass gr"><small><i class="ti ti-message-star"></i>Website वर</small><b>${ok.length}</b></div>
+      <div class="tile glass rd"><small><i class="ti ti-hourglass"></i>Pending</small><b>${RV.filter((r) => r.status === 'pending').length}</b></div>`;
+    renderRv();
+  }
+  function renderRv() {
+    const f = $('#rvFilter').value, list = RV.filter((r) => !f || r.status === f);
+    $('#rvList').innerHTML = list.length ? list.map((r) => `<div class="rv glass" data-id="${r.id}">
+        <div><span class="st">${stars(r.rating)}</span> <b>${esc(r.name)}</b>
+          ${r.comment ? `<p>${esc(r.comment)}</p>` : ''}
+          <small>${r.tool ? 'Tool: ' + esc(r.tool) + ' · ' : ''}${dmy(String(r.created_at).slice(0, 10))}</small></div>
+        <div class="ctl"><select class="sel-status" data-st>${Object.entries(RVS).map(([k, v]) => `<option value="${k}" ${k === r.status ? 'selected' : ''}>${v}</option>`).join('')}</select>
+          <div class="acts"><button class="del" data-rm title="Delete"><i class="ti ti-trash"></i></button></div></div>
+      </div>`).join('') : '<div class="panel glass" style="color:var(--muted)">अजून reviews नाहीत</div>';
+  }
+  $('#rvFilter').addEventListener('change', renderRv);
+  $('#rvList').addEventListener('change', async (e) => {
+    if (!e.target.matches('[data-st]')) return;
+    const id = e.target.closest('.rv').dataset.id;
+    try { await api('admin/reviews/' + id, { method: 'PUT', body: { status: e.target.value } }); toast('बदल झाला ✅'); loadReviews(); } catch (err) { toast('बदल झाला नाही'); }
+  });
+  $('#rvList').addEventListener('click', async (e) => {
+    if (!e.target.closest('[data-rm]') || !confirm('हा review कायमचा delete करायचा?')) return;
+    try { await api('admin/reviews/' + e.target.closest('.rv').dataset.id, { method: 'DELETE' }); toast('Delete झाले'); loadReviews(); } catch (err) {}
+  });
+
+  // ---------- Banner photo upload (compressed in the browser, stored in D1) ----------
+  function showBhImg() { const v = BF.elements.image.value.trim(), im = $('#bhImgPrev'); im.hidden = !v; if (v) im.src = v.startsWith('/') || v.startsWith('http') ? v : '../' + v; }
+  BF.elements.image.addEventListener('input', showBhImg);
+  $('#bhImgFile').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f || !f.type.startsWith('image/')) return;
+    toast('Photo upload होत आहे…');
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
+      let k = Math.min(1, 1200 / Math.max(img.width, img.height)), q = 0.82, data;
+      for (let tries = 0; tries < 8; tries++) {
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        data = c.toDataURL('image/jpeg', q);
+        if (data.length * 0.75 < 350 * 1024) break;
+        q -= 0.08; if (q < 0.5) { q = 0.7; k *= 0.8; }
+      }
+      const r = await api('admin/media', { method: 'POST', body: { data } });
+      BF.elements.image.value = r.url; showBhImg(); redraw(); toast('Photo upload झाला ✅ आता Save करा');
+    } catch (err) { toast('Upload झाले नाही'); }
   });
 
   resetBill();

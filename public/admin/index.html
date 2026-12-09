@@ -40,7 +40,9 @@
           <button data-page="bill"><i class="ti ti-file-plus"></i>नवीन बिल</button>
           <button data-page="bills"><i class="ti ti-receipt"></i>बिल्स / कामे</button>
           <button data-page="bharti"><i class="ti ti-speakerphone"></i>भरती + Banner</button>
-          <button data-page="prices"><i class="ti ti-currency-rupee"></i>Price List</button>
+          <button data-page="services"><i class="ti ti-apps"></i>सेवा</button>
+          <button data-page="reviews"><i class="ti ti-message-star"></i>Reviews</button>
+          <button data-page="settings"><i class="ti ti-settings"></i>Settings</button>
         </nav>
         <span class="sp"></span>
         <a class="icon-btn" href="../index.html" target="_blank" title="Website"><i class="ti ti-world"></i></a>
@@ -151,7 +153,9 @@
                 <div class="f"><label>कागदपत्रे (हिंदी)</label><textarea class="input" name="docs_hi"></textarea></div>
                 <div class="f"><label>Documents (English)</label><textarea class="input" name="docs_en"></textarea></div>
                 <div class="f full"><label>अधिकृत वेबसाईट लिंक</label><input class="input" name="official_link" placeholder="https://..."></div>
-                <div class="f full"><label>Image path (optional)</label><input class="input" name="image" placeholder="images/banners/xyz.jpg"><span class="hint">Image नसेल तरी चालेल, website वर design केलेला card आपोआप दिसतो.</span></div>
+                <div class="f full"><label>Banner photo (optional)</label>
+                  <div class="img-up"><img id="bhImgPrev" alt="" hidden><div class="grow"><input class="input" name="image" placeholder="Photo upload करा किंवा path टाका"><span class="hint">Photo नसेल तरी website वर design केलेला card आपोआप दिसतो.</span></div>
+                  <label class="btn btn-navy btn-sm" style="flex:none"><i class="ti ti-photo-up"></i>Upload<input type="file" id="bhImgFile" accept="image/*" hidden></label></div></div>
                 <div class="f"><label style="display:flex;gap:10px;align-items:center"><span class="switch"><input type="checkbox" name="active" checked><span></span></span>Website वर दाखवा</label></div>
               </div>
               <div class="err" id="bhErr"></div>
@@ -177,12 +181,57 @@
         </div>
       </section>
 
-      <!-- ===== Price list ===== -->
-      <section class="page" id="p-prices">
-        <h2>Price List (सेवा आणि charges) <span class="sp"></span><button class="btn btn-ghost btn-sm" id="pAdd"><i class="ti ti-plus"></i>सेवा जोडा</button><button class="btn btn-primary btn-sm" id="pSave"><i class="ti ti-device-floppy"></i>Save</button></h2>
+      <!-- ===== Services (website cards + prices) ===== -->
+      <section class="page" id="p-services">
+        <h2>सेवा (Website + Price) <span class="sp"></span><button class="btn btn-ghost btn-sm" id="sAdd"><i class="ti ti-plus"></i>नवीन सेवा</button><button class="btn btn-primary btn-sm" id="sSave"><i class="ti ti-device-floppy"></i>Save</button></h2>
+        <p class="hint-line">इथे बदल केला की website वरचे सेवा cards आणि bill मधले charges दोन्ही बदलतात. "Website वर दाखवा" बंद केलं की card लपतो, पण bill साठी सेवा तशीच राहते.</p>
+        <div id="svcList" class="svc-edit-list"></div>
+      </section>
+
+      <!-- ===== Reviews ===== -->
+      <section class="page" id="p-reviews">
+        <h2>ग्राहकांचे Reviews <span class="sp"></span>
+          <select class="input" id="rvFilter" style="flex:0 1 170px;min-width:0"><option value="">सर्व</option><option value="approved">Website वर</option><option value="pending">Pending</option><option value="hidden">लपवलेले</option></select>
+        </h2>
+        <div class="tiles" id="rvTiles"></div>
+        <div id="rvList" class="rv-list"></div>
+      </section>
+
+      <!-- ===== Settings + FAQ ===== -->
+      <section class="page" id="p-settings">
+        <h2>Settings <span class="sp"></span><button class="btn btn-primary btn-sm" id="stSave"><i class="ti ti-device-floppy"></i>Save Settings</button></h2>
+        <form class="panel glass" id="stForm" novalidate>
+          <b class="sec-t"><i class="ti ti-phone"></i> संपर्क</b>
+          <div class="fgrid">
+            <div class="f"><label>Call नंबर</label><input class="input" name="phone" inputmode="numeric" maxlength="10"></div>
+            <div class="f"><label>WhatsApp (91 + नंबर)</label><input class="input" name="whatsapp" inputmode="numeric"></div>
+            <div class="f"><label>Email</label><input class="input" name="email" type="email"></div>
+          </div>
+          <b class="sec-t"><i class="ti ti-qrcode"></i> पेमेंट आणि Review</b>
+          <div class="fgrid">
+            <div class="f"><label>UPI ID</label><input class="input" name="upi_id" placeholder="name@okicici"><span class="hint">पावतीवर बाकी रकमेचा UPI QR येतो</span></div>
+            <div class="f"><label>Google Review link</label><input class="input" name="google_review_link" placeholder="https://g.page/r/..."><span class="hint">पावतीवर review QR येतो</span></div>
+          </div>
+          <b class="sec-t"><i class="ti ti-clock"></i> कामाची वेळ ("आता Online")</b>
+          <div class="fgrid">
+            <div class="f"><label>सुरुवात (0-24)</label><input class="input" name="work_start" type="number" min="0" max="24"></div>
+            <div class="f"><label>शेवट (0-24)</label><input class="input" name="work_end" type="number" min="0" max="24"></div>
+          </div>
+          <b class="sec-t"><i class="ti ti-speakerphone"></i> घोषणा (ticker आणि marquee मध्ये दिसते)</b>
+          <div class="fgrid">
+            <div class="f full"><label>मराठी</label><input class="input" name="announce_mr" placeholder="उदा. 🎉 PAN कार्ड आता फक्त ₹150"></div>
+            <div class="f"><label>हिंदी</label><input class="input" name="announce_hi"></div>
+            <div class="f"><label>English</label><input class="input" name="announce_en"></div>
+          </div>
+          <b class="sec-t"><i class="ti ti-adjustments"></i> पर्याय</b>
+          <div class="fgrid">
+            <label class="tog"><span class="switch"><input type="checkbox" name="popup_on"><span></span></span>Welcome pop-up दाखवा</label>
+            <label class="tog"><span class="switch"><input type="checkbox" name="reviews_auto"><span></span></span>Reviews थेट website वर (बंद = आधी तुम्ही approve करा)</label>
+          </div>
+        </form>
         <div class="panel glass">
-          <p style="color:var(--muted);margin-bottom:10px">बिल बनवताना सेवा निवडली की हे charges आपोआप भरतात (नंतर बिलमध्ये बदलता येतात).</p>
-          <div class="table-wrap"><table class="tbl price-tbl" id="priceTbl"></table></div>
+          <h2 style="font-size:1.15rem">FAQ (नेहमीचे प्रश्न) <span class="sp"></span><button class="btn btn-ghost btn-sm" id="fqAdd"><i class="ti ti-plus"></i>प्रश्न जोडा</button><button class="btn btn-primary btn-sm" id="fqSave"><i class="ti ti-device-floppy"></i>Save FAQ</button></h2>
+          <div id="fqList" class="fq-list"></div>
         </div>
       </section>
     </main>
@@ -192,7 +241,9 @@
       <button data-page="bill"><i class="ti ti-file-plus"></i>नवीन बिल</button>
       <button data-page="bills"><i class="ti ti-receipt"></i>बिल्स</button>
       <button data-page="bharti"><i class="ti ti-speakerphone"></i>भरती</button>
-      <button data-page="prices"><i class="ti ti-currency-rupee"></i>Price</button>
+      <button data-page="services"><i class="ti ti-apps"></i>सेवा</button>
+      <button data-page="reviews"><i class="ti ti-message-star"></i>Reviews</button>
+      <button data-page="settings"><i class="ti ti-settings"></i>Settings</button>
     </nav>
   </div>
 

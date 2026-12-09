@@ -7,8 +7,10 @@ Website and admin panel for **VY E-Services**, an online e-seva service (governm
 ## Features
 
 - **Website:** glass UI, 3 languages, live recruitment cards (countdown, document checklist → WhatsApp), services, work-status tracking, welcome popup, mobile tab bar
-- **11 free tools** (all client-side, nothing is uploaded): photo/signature resize to KB, signature cleaner, name & date on photo, images → PDF, merge PDF, compress PDF, age calculator, percentage/CGPA, EMI, day counter, QR code
-- **Admin panel** (`/admin/`, password protected): dashboard, bills/receipts with government fee and service charge shown separately, work status, recruitment manager with an automatic banner maker (post + status sizes), price list, CSV export
+- **21 free tools** (all client-side, nothing is uploaded): photo/signature resize to KB, signature cleaner, passport photo sheet (4×6 / A4), name & date on photo, images → PDF, compress PDF, merge PDF, split PDF pages, PDF → JPG, image compress/convert, age calculator, percentage/CGPA, amount & date in words, land area (guntha/acre/hectare), typing speed test, word counter, interest/FD, GST, EMI, day counter, QR code
+- **Admin panel** (`/admin/`, password protected): dashboard, bills/receipts with government fee and service charge shown separately, work status, recruitment manager with photo upload and an automatic banner maker (post + status sizes), CSV export
+- **Content from the admin panel (no code changes needed):** services (name, icon, colour, description, fees, show/hide), contact details, UPI ID, working hours, announcements, welcome popup on/off, FAQs
+- **Reviews:** visitors are asked for a review after using a tool; reviews appear on the website with the reviewer's name (auto-publish or manual approval, rate-limited, links blocked) and can be hidden or deleted from the admin panel
 
 ## Project structure
 
@@ -29,7 +31,8 @@ vy-eservices/
 ├── src/worker.js            # Worker entry: serves public/ and routes /api/*
 ├── functions/api/           # API handlers
 ├── lib/                     # Shared helpers (auth, validation, billing)
-├── schema.sql               # D1 tables + seed data
+├── schema.sql               # D1 tables + seed data (new databases)
+├── migrations/              # One-time upgrades for existing databases
 └── wrangler.toml            # Cloudflare config
 ```
 
@@ -55,6 +58,15 @@ npx wrangler secret put SESSION_SECRET   # 32+ random characters
 
 Site: `https://vy-eservices.<your-subdomain>.workers.dev` · Admin: `/admin/`
 
+## Upgrading an existing database
+
+If your database was created before the CMS version, run the migration **once**:
+
+```bash
+npm run migrate:remote     # live database
+npm run migrate:local      # local test database
+```
+
 ## Local development
 
 ```bash
@@ -65,12 +77,10 @@ npm run dev                              # http://localhost:8788
 
 ## Configuration (`public/js/config.js`)
 
+Contact details, UPI ID, review link and working hours are managed in **Admin → Settings**. `config.js` only holds fallback values and:
+
 | Key | Purpose |
 |---|---|
-| `phone`, `whatsapp`, `email` | Contact details |
-| `upiId` | Shows a UPI QR for the balance on receipts |
-| `googleReviewLink` | Shows a Google review QR on receipts |
-| `workHours` | Hours for the "Online now" badge |
 | `frames.count` | Number of hero animation frames in `public/frames/` |
 
 ## Security notes

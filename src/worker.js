@@ -13,6 +13,14 @@ import * as adminBillsId from '../functions/api/admin/bills/[id].js';
 import * as services from '../functions/api/admin/services.js';
 import * as stats from '../functions/api/admin/stats.js';
 import * as exportCsv from '../functions/api/admin/export.js';
+import * as site from '../functions/api/site.js';
+import * as reviews from '../functions/api/reviews.js';
+import * as mediaId from '../functions/api/media/[id].js';
+import * as settings from '../functions/api/admin/settings.js';
+import * as faqs from '../functions/api/admin/faqs.js';
+import * as adminReviews from '../functions/api/admin/reviews/index.js';
+import * as adminReviewsId from '../functions/api/admin/reviews/[id].js';
+import * as media from '../functions/api/admin/media.js';
 
 const ROUTES = [
   ['/api/bharti', bharti],
@@ -27,6 +35,14 @@ const ROUTES = [
   ['/api/admin/services', services],
   ['/api/admin/stats', stats],
   ['/api/admin/export', exportCsv],
+  ['/api/site', site],
+  ['/api/reviews', reviews],
+  [/^\/api\/media\/(\d+)$/, mediaId],
+  ['/api/admin/settings', settings],
+  ['/api/admin/faqs', faqs],
+  ['/api/admin/reviews', adminReviews],
+  [/^\/api\/admin\/reviews\/(\d+)$/, adminReviewsId],
+  ['/api/admin/media', media],
 ];
 
 const json404 = () => new Response(JSON.stringify({ ok: false, error: 'not_found' }), { status: 404, headers: { 'content-type': 'application/json' } });

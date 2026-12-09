@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>मोफत टूल्स: फोटो/सही Resize, PDF, वय, EMI, QR | VY E-Services</title>
+  <title>21 मोफत टूल्स: फोटो/सही Resize, पासपोर्ट फोटो, PDF, GST, EMI, QR | VY E-Services</title>
   <meta name="description" content="सरकारी फॉर्मसाठी मोफत टूल्स: फोटो 20-50KB, सही 10-20KB, सही स्वच्छ करा, फोटोवर नाव-तारीख, JPG to PDF, PDF merge, PDF compress, वय, टक्केवारी, EMI, QR code. VY E-Services">
   <meta name="theme-color" content="#0A2463">
   <link rel="icon" href="images/logo/favicon.png">
@@ -65,6 +65,24 @@
     .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--navy); margin: 14px 0 0; }
     .range-row { display: flex; align-items: center; gap: 10px; }
     .range-row input[type=range] { flex: 1; accent-color: var(--orange); }
+    .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+    .pj-grid a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; text-align: center; font-size: .8rem; font-weight: 700; color: var(--navy); padding-bottom: 6px; }
+    .pj-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; margin-bottom: 4px; }
+    .words-out { margin: 12px 0; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-weight: 700; color: var(--navy); min-height: 52px; line-height: 1.5; }
+    .flist.conv li { justify-content: space-between; }
+    .flist.conv li b { color: var(--navy); font-size: 1.05rem; }
+    .flist.conv li.cur { background: var(--orange-soft); border-color: rgba(255,122,0,.3); }
+    .ty-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+    .ty-bar select { width: auto; }
+    .ty-stats { display: flex; gap: 8px; margin-left: auto; }
+    .ty-stats span { text-align: center; padding: 6px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+    .ty-stats b { display: block; font-size: 1.3rem; color: var(--navy); line-height: 1.1; }
+    .ty-stats small { color: var(--muted); font-weight: 600; font-size: .72rem; }
+    .ty-text { padding: 16px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; line-height: 1.9; color: #8A96AD; user-select: none; max-height: 220px; overflow-y: auto; }
+    .ty-text .ok { color: var(--green); } .ty-text .bad { color: #fff; background: var(--red); border-radius: 3px; } .ty-text .cur { border-left: 2px solid var(--orange); animation: pulse 1s infinite; }
+    .ty-in { margin-top: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 1rem; width: 100%; }
+    .wc-res { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 640px) { .wc-res { grid-template-columns: repeat(3, 1fr); } .ty-stats { margin-left: 0; width: 100%; } .ty-stats span { flex: 1; } }
     .cta-box { margin-top: 26px; border-radius: var(--r); padding: 22px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
     .cta-box b { color: var(--navy); font-size: 1.2rem; }
     @media (max-width: 860px) { .tool { grid-template-columns: 1fr; padding: 18px; } .picker { grid-template-columns: repeat(3, 1fr); } .three { grid-template-columns: 1fr 1fr; } }
@@ -271,9 +289,161 @@
       <div><div class="preview" id="qrPrev"><span style="color:var(--muted)" data-i18n="rz.none"></span></div><a class="btn btn-navy wbtn" id="qrDl" hidden download="qr-code.png"><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
     </section>
 
+    <!-- 12. Passport photo sheet -->
+    <section class="tool glass" data-tool="photosheet" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.photosheet"></span></h2>
+        <p class="lead" data-i18n="ps.sub"></p>
+        <label class="drop"><i class="ti ti-user-square"></i><b data-i18n="rz.pick"></b><small data-i18n="tp.local"></small><input type="file" id="psFile" accept="image/*" hidden></label>
+        <div class="two">
+          <div class="field"><label data-i18n="ps.size"></label><select class="input" id="psSize"><option value="35x45">35 × 45 mm (India passport)</option><option value="51x51">51 × 51 mm (2 × 2 inch)</option><option value="30x40">30 × 40 mm</option><option value="25x35">25 × 35 mm (stamp)</option></select></div>
+          <div class="field"><label data-i18n="ps.paper"></label><select class="input" id="psPaper"><option value="4x6">4 × 6 inch</option><option value="a4">A4</option></select></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="psCut" checked style="width:18px;height:18px;accent-color:var(--orange)"><span data-i18n="ps.cut"></span></label>
+      </div>
+      <div><div class="preview" id="psPrev"><span style="color:var(--muted)" data-i18n="rz.none"></span></div><div class="meta" id="psMeta"></div><a class="btn btn-navy wbtn" id="psDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 13. Image compress / convert -->
+    <section class="tool glass" data-tool="imgcompress" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.imgcompress"></span></h2>
+        <p class="lead" data-i18n="ic.sub"></p>
+        <label class="drop"><i class="ti ti-photo-down"></i><b data-i18n="rz.pick"></b><small data-i18n="tp.local"></small><input type="file" id="icFile" accept="image/*" hidden></label>
+        <div class="three">
+          <div class="field"><label data-i18n="ic.fmt"></label><select class="input" id="icFmt"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select></div>
+          <div class="field"><label data-i18n="ic.maxkb"></label><input class="input" type="number" id="icKb" min="5" placeholder="100"></div>
+          <div class="field"><label data-i18n="ic.maxw"></label><input class="input" type="number" id="icW" min="50" placeholder="1600"></div>
+        </div>
+        <button class="btn btn-primary wbtn" id="icGo"><i class="ti ti-wand"></i><span data-i18n="ic.go"></span></button>
+      </div>
+      <div><div class="preview" id="icPrev"><span style="color:var(--muted)" data-i18n="rz.none"></span></div><div class="big-res two-c" id="icRes" hidden><div><b id="icB">–</b><small data-i18n="tp.before"></small></div><div class="hl"><b id="icA">–</b><small data-i18n="tp.after"></small></div></div><div class="meta" id="icMeta"></div><a class="btn btn-navy wbtn" id="icDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 14. PDF to JPG -->
+    <section class="tool glass" data-tool="pdf2img" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.pdf2img"></span></h2>
+        <p class="lead" data-i18n="pj.sub"></p>
+        <label class="drop"><i class="ti ti-file-upload"></i><b data-i18n="cp.pick"></b><small data-i18n="tp.local"></small><input type="file" id="pjFile" accept="application/pdf" hidden></label>
+        <div class="field"><label data-i18n="tp.quality"></label><select class="input" id="pjQ"><option value="2.2" data-i18n="tp.high"></option><option value="1.6" selected data-i18n="tp.med"></option><option value="1.1" data-i18n="tp.low"></option></select></div>
+        <button class="btn btn-primary wbtn" id="pjGo"><i class="ti ti-file-type-jpg"></i><span data-i18n="pj.go"></span></button>
+        <div class="prog" id="pjProg"><span></span></div>
+      </div>
+      <div><div class="meta" id="pjMeta"></div><div class="pj-grid" id="pjOut"></div></div>
+    </section>
+
+    <!-- 15. Split / extract PDF pages -->
+    <section class="tool glass" data-tool="split" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.split"></span></h2>
+        <p class="lead" data-i18n="sp.sub"></p>
+        <label class="drop"><i class="ti ti-file-upload"></i><b data-i18n="cp.pick"></b><small data-i18n="tp.local"></small><input type="file" id="spFile" accept="application/pdf" hidden></label>
+        <div class="field"><label data-i18n="sp.pages"></label><input class="input" id="spPages" placeholder="1-3, 5"></div>
+        <div class="field"><label data-i18n="sp.rot"></label><select class="input" id="spRot"><option value="0" data-i18n="sp.r0"></option><option value="90">90° ↻</option><option value="180">180°</option><option value="270">90° ↺</option></select></div>
+        <button class="btn btn-primary wbtn" id="spGo"><i class="ti ti-scissors"></i><span data-i18n="sp.go"></span></button>
+      </div>
+      <div><ul class="flist" id="spList"></ul><div class="meta" id="spMeta"></div><a class="btn btn-navy wbtn" id="spDl" hidden download><i class="ti ti-download"></i><span data-i18n="tp.dl"></span></a></div>
+    </section>
+
+    <!-- 16. GST -->
+    <section class="tool glass" data-tool="gst" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.gst"></span></h2>
+        <div class="field"><label data-i18n="gs.amt"></label><input class="input" type="number" id="gsA" value="1000" min="0"></div>
+        <div class="two">
+          <div class="field"><label data-i18n="gs.rate"></label><select class="input" id="gsR"><option>5</option><option>12</option><option selected>18</option><option>28</option><option>3</option><option>0.25</option></select></div>
+          <div class="field"><label data-i18n="gs.mode"></label><select class="input" id="gsM"><option value="add" data-i18n="gs.add"></option><option value="rm" data-i18n="gs.rm"></option></select></div>
+        </div>
+      </div>
+      <div>
+        <div class="big-res"><div><b id="gsBase">–</b><small data-i18n="gs.base"></small></div><div><b id="gsTax">–</b><small>GST</small></div><div class="hl"><b id="gsTot">–</b><small data-i18n="gs.total"></small></div></div>
+        <div class="meta" id="gsMeta"></div>
+      </div>
+    </section>
+
+    <!-- 17. Amount / date in words -->
+    <section class="tool glass" data-tool="words" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.words"></span></h2>
+        <div class="card-sec" style="margin-top:14px">
+          <div class="lbl" data-i18n="wd.amt"></div>
+          <div class="field"><input class="input" type="number" id="wdN" min="0" step="0.01" placeholder="12500"></div>
+          <p id="wdOut" class="words-out">–</p>
+          <button class="btn btn-ghost btn-sm" data-copy="#wdOut"><i class="ti ti-copy"></i><span data-i18n="wd.copy"></span></button>
+        </div>
+      </div>
+      <div>
+        <div class="card-sec" style="margin-top:14px">
+          <div class="lbl" data-i18n="wd.date"></div>
+          <div class="field"><input class="input" type="date" id="wdD"></div>
+          <p id="wdDOut" class="words-out">–</p>
+          <button class="btn btn-ghost btn-sm" data-copy="#wdDOut"><i class="ti ti-copy"></i><span data-i18n="wd.copy"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18. Land area converter -->
+    <section class="tool glass" data-tool="land" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.land"></span></h2>
+        <p class="lead" data-i18n="ld.sub"></p>
+        <div class="two">
+          <div class="field"><label data-i18n="ld.val"></label><input class="input" type="number" id="ldV" value="1" min="0" step="any"></div>
+          <div class="field"><label data-i18n="ld.unit"></label><select class="input" id="ldU"><option value="guntha" data-i18n="ld.guntha"></option><option value="acre" data-i18n="ld.acre"></option><option value="hectare" data-i18n="ld.hectare"></option><option value="are" data-i18n="ld.are"></option><option value="sqft" data-i18n="ld.sqft"></option><option value="sqm" data-i18n="ld.sqm"></option><option value="sqyd" data-i18n="ld.sqyd"></option></select></div>
+        </div>
+        <div class="big-res two-c"><div class="hl"><b id="ldAG">–</b><small data-i18n="ld.ag"></small></div><div><b id="ldHA">–</b><small data-i18n="ld.ha"></small></div></div>
+        <p class="disclaimer" style="margin-top:12px"><i class="ti ti-info-circle"></i><span data-i18n="ld.note"></span></p>
+      </div>
+      <div><ul class="flist conv" id="ldOut"></ul></div>
+    </section>
+
+    <!-- 19. Typing speed test -->
+    <section class="tool glass one" data-tool="typing" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.typing"></span></h2>
+        <p class="lead" data-i18n="ty.sub"></p>
+        <div class="ty-bar">
+          <select class="input" id="tyDur"><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
+          <button class="btn btn-ghost" id="tyNew"><i class="ti ti-refresh"></i><span data-i18n="ty.new"></span></button>
+          <div class="ty-stats"><span><b id="tyTime">1:00</b><small data-i18n="ty.time"></small></span><span><b id="tyWpm">0</b><small>WPM</small></span><span><b id="tyAcc">100%</b><small data-i18n="ty.acc"></small></span></div>
+        </div>
+        <div class="ty-text" id="tyText"></div>
+        <textarea class="input ty-in" id="tyIn" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-ph="ty.ph"></textarea>
+        <div class="big-res" id="tyRes" hidden><div class="hl"><b id="tyNet">–</b><small data-i18n="ty.net"></small></div><div><b id="tyGross">–</b><small data-i18n="ty.gross"></small></div><div><b id="tyErr">–</b><small data-i18n="ty.errs"></small></div></div>
+      </div>
+    </section>
+
+    <!-- 20. Word / character counter -->
+    <section class="tool glass one" data-tool="wordcount" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.wordcount"></span></h2>
+        <textarea class="input" id="wcIn" rows="8" style="margin-top:14px" data-i18n-ph="wc.ph"></textarea>
+        <div class="big-res wc-res"><div class="hl"><b id="wcW">0</b><small data-i18n="wc.words"></small></div><div><b id="wcC">0</b><small data-i18n="wc.chars"></small></div><div><b id="wcN">0</b><small data-i18n="wc.nospace"></small></div><div><b id="wcS">0</b><small data-i18n="wc.sent"></small></div><div><b id="wcL">0</b><small data-i18n="wc.lines"></small></div></div>
+        <div class="meta"><button class="btn btn-ghost btn-sm" id="wcCopy"><i class="ti ti-copy"></i><span data-i18n="wd.copy"></span></button><button class="btn btn-ghost btn-sm" id="wcClear"><i class="ti ti-trash"></i><span data-i18n="wc.clear"></span></button></div>
+      </div>
+    </section>
+
+    <!-- 21. Interest / FD -->
+    <section class="tool glass" data-tool="interest" hidden>
+      <div>
+        <h2><span class="ic"></span><span data-i18n="tl.interest"></span></h2>
+        <div class="field"><label data-i18n="in.p"></label><input class="input" type="number" id="inP" value="100000" min="0"></div>
+        <div class="two">
+          <div class="field"><label data-i18n="em.rate"></label><input class="input" type="number" step="0.05" id="inR" value="7" min="0"></div>
+          <div class="field"><label data-i18n="em.years"></label><input class="input" type="number" step="0.25" id="inT" value="5" min="0"></div>
+        </div>
+        <div class="field"><label data-i18n="in.type"></label><select class="input" id="inC"><option value="0" data-i18n="in.simple"></option><option value="4" selected data-i18n="in.q"></option><option value="12" data-i18n="in.m"></option><option value="2" data-i18n="in.h"></option><option value="1" data-i18n="in.y"></option></select></div>
+      </div>
+      <div>
+        <div class="big-res"><div><b id="inPr">–</b><small data-i18n="in.p"></small></div><div><b id="inI">–</b><small data-i18n="em.int"></small></div><div class="hl"><b id="inM">–</b><small data-i18n="in.mat"></small></div></div>
+        <div class="card-sec" style="margin-top:12px"><div style="display:flex;height:14px;border-radius:8px;overflow:hidden"><span id="inBarP" style="background:var(--navy-2)"></span><span id="inBarI" style="background:var(--orange)"></span></div></div>
+      </div>
+    </section>
+
     <div class="cta-box glass">
       <div><b data-i18n="tp.need"></b><div style="color:var(--muted)" data-i18n="tp.needd"></div></div>
-      <a class="btn btn-wa" id="ctaWa" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="hero.cta1"></span></a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="ctaRv"><i class="ti ti-star"></i><span data-i18n="rv.give"></span></button><a class="btn btn-wa" id="ctaWa" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="hero.cta1"></span></a></div>
     </div>
   </main>
 
@@ -283,6 +453,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/review.js"></script>
   <script src="js/vendor/qrcode.js"></script>
   <script src="js/tools.js"></script>
 </body>

@@ -10,8 +10,8 @@
     clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  // ---------- Services list (icon + colour) ----------
-  const SERVICES = [
+  // ---------- Services list (defaults; replaced by Admin > Services when the API responds) ----------
+  let SERVICES = [
     { key: 'bharti', icon: 'ti-briefcase', c: '#FF7A00,#FF4D00' },
     { key: 'pan', icon: 'ti-id', c: '#163C8C,#0A2463' },
     { key: 'udyam', icon: 'ti-building-factory-2', c: '#12A150,#0B7A3B' },
@@ -24,6 +24,23 @@
     { key: 'recharge', icon: 'ti-device-mobile', c: '#2563EB,#1D4ED8' },
     { key: 'other', icon: 'ti-dots', c: '#FF7A00,#FF4D00' },
   ];
+  const svcName = (s) => (s.name_mr ? pick(s, 'name') : t('svc.' + s.key));
+  const svcDesc = (s) => (s.desc_mr ? pick(s, 'desc') : '');
+
+  // ---------- Site data from the admin panel (settings, services, FAQs, reviews) ----------
+  let SITE = null;
+  async function loadSite() {
+    try {
+      const r = await fetch('/api/site'); if (!r.ok) throw 0;
+      SITE = await r.json(); if (!SITE.ok) throw 0;
+    } catch (e) { SITE = null; return; }
+    const st = SITE.settings || {};
+    if (st.phone) VY.phone = st.phone; if (st.whatsapp) VY.whatsapp = st.whatsapp; if (st.email) VY.email = st.email;
+    if (st.work_start !== '' && st.work_end !== '' && st.work_start != null) VY.workHours = { start: +st.work_start, end: +st.work_end };
+    if (SITE.services && SITE.services.length) SERVICES = SITE.services.map((x) => ({ ...x, c: x.color || '#FF7A00,#FF4D00', icon: x.icon || 'ti-file-text' }));
+    renderAll();
+  }
+  const announce = () => (SITE && SITE.settings ? (SITE.settings['announce_' + getLang()] || SITE.settings.announce_mr || '').trim() : '');
 
   // ---------- Contact links ----------
   function setupContact() {
@@ -56,17 +73,19 @@
   function renderServices() {
     const q = ($('#q').value || '').trim().toLowerCase();
     const grid = $('#svcGrid');
-    const list = SERVICES.filter((s) => !q || t('svc.' + s.key).toLowerCase().includes(q) || s.key.includes(q));
+    const list = SERVICES.filter((s) => !q || (svcName(s) + ' ' + svcDesc(s)).toLowerCase().includes(q) || s.key.includes(q));
     grid.innerHTML = list.map((s) => `
-      <button class="svc glass tilt spot" data-svc="${s.key}">
-        <span class="ic" style="background:linear-gradient(135deg,${s.c})"><i class="ti ${s.icon}"></i></span>
-        <b>${esc(t('svc.' + s.key))}</b>
-        <small><i class="ti ti-brand-whatsapp"></i>WhatsApp</small>
+      <button class="svc glass tilt spot" data-svc="${esc(s.key)}">
+        <span class="ic" style="background:linear-gradient(135deg,${esc(s.c)})"><i class="ti ${esc(s.icon)}"></i></span>
+        <b>${esc(svcName(s))}</b>
+        ${svcDesc(s) ? `<span class="svc-d">${esc(svcDesc(s))}</span>` : ''}
+        <span class="svc-f">${s.service_charge != null && s.service_charge > 0 ? `<em>${esc(t('svc.fee', { n: Math.round(s.service_charge) }))}</em>` : ''}<small><i class="ti ti-brand-whatsapp"></i>WhatsApp</small></span>
       </button>`).join('');
   }
   $('#svcGrid').addEventListener('click', (e) => {
     const b = e.target.closest('[data-svc]'); if (!b) return;
-    window.open(wa(t('wa.service', { s: t('svc.' + b.dataset.svc) })), '_blank', 'noopener');
+    const sv = SERVICES.find((x) => x.key === b.dataset.svc);
+    window.open(wa(t('wa.service', { s: sv ? svcName(sv) : b.dataset.svc })), '_blank', 'noopener');
   });
 
   // ---------- Recruitments ----------
@@ -130,10 +149,10 @@
 
     // Ticker: only open recruitments
     const live = BH.filter((r) => { const n = daysLeft(r.last_date); return n === null || n >= 0; });
-    const tk = $('#ticker');
-    if (live.length) {
+    const tk = $('#ticker'), ann = announce();
+    if (live.length || ann) {
       tk.hidden = false;
-      const items = live.map((r) => `<a href="#bh-${r.id}">🔴 ${esc(pick(r, 'title'))}${r.last_date ? ' · ' + t('bh.lastdate') + ': ' + esc(fmtDate(r.last_date)) : ''}</a>`).join('');
+      const items = (ann ? `<span>📢 ${esc(ann)}</span>` : '') + live.map((r) => `<a href="#bh-${r.id}">🔴 ${esc(pick(r, 'title'))}${r.last_date ? ' · ' + t('bh.lastdate') + ': ' + esc(fmtDate(r.last_date)) : ''}</a>`).join('');
       $('#tickerMove').innerHTML = items + items;
     } else {
       tk.hidden = true;
@@ -266,11 +285,39 @@
 
   // ---------- Marquee + home tools ----------
   function renderMarquee() {
-    const items = SERVICES.map((s) => `<span class="mi"><i class="ti ${s.icon}"></i>${esc(t('svc.' + s.key))}</span>`).join('');
-    $('#marquee').innerHTML = items + items;
+    const fill = (id, html) => { const el = $(id); if (el) el.innerHTML = html + html; };
+    fill('#mq1', SERVICES.map((s) => `<span class="mi"><i class="ti ${esc(s.icon)}"></i>${esc(svcName(s))}</span>`).join(''));
+    fill('#mq2', TOOLS.map((x) => `<a class="mi tool" href="tools.html#${x.id}"><i class="ti ${x.icon}"></i>${esc(t('tl.' + x.id))}</a>`).join(''));
+    const rating = SITE && SITE.rating && SITE.rating.count ? `<span class="mi star">★ ${SITE.rating.avg} · ${esc(t('rv.count', { n: SITE.rating.count }))}</span>` : '';
+    const ann = announce() ? `<span class="mi ann">📢 ${esc(announce())}</span>` : '';
+    const quotes = (SITE && SITE.reviews ? SITE.reviews.filter((r) => r.comment).slice(0, 6) : []).map((r) => `<span class="mi quote">“${esc(r.comment.slice(0, 70))}${r.comment.length > 70 ? '…' : ''}” <b>– ${esc(r.name)}</b></span>`).join('');
+    fill('#mq3', ann + rating + ['mq.t1', 'mq.t2', 'mq.t3', 'mq.t4', 'mq.t5', 'mq.t6'].map((k) => `<span class="mi trust"><i class="ti ti-circle-check"></i>${esc(t(k))}</span>`).join('') + quotes);
   }
+
+  // ---------- Reviews + FAQ (from the admin panel) ----------
+  function renderReviews() {
+    const grid = $('#rvGrid'); if (!grid) return;
+    const list = SITE && SITE.reviews ? SITE.reviews : [], rt = SITE && SITE.rating ? SITE.rating : { count: 0 };
+    $('#rvAvg').textContent = rt.count ? rt.avg : '–';
+    $('#rvCount').textContent = rt.count ? t('rv.count', { n: rt.count }) : '';
+    const full = Math.round(rt.avg || 0); $('#rvStars').innerHTML = '★'.repeat(full) + `<i>${'★'.repeat(5 - full)}</i>`;
+    grid.innerHTML = list.length ? list.slice(0, 9).map((r) => VYReview.card({ ...r, toolLabel: r.tool && I18N.mr['tl.' + r.tool] ? t('tl.' + r.tool) : r.tool })).join('') : `<div class="empty glass">${t('rv.empty')}</div>`;
+  }
+  function renderFaqs() {
+    if (!SITE || !SITE.faqs || !SITE.faqs.length) return;
+    $('#faqBox').innerHTML = SITE.faqs.map((f) => `<details><summary>${esc(pick(f, 'q'))}</summary><p>${esc(pick(f, 'a'))}</p></details>`).join('');
+  }
+  $('#rvOpen').addEventListener('click', () => VYReview.open({ tool: '', onDone: (r) => {
+    if (r.status !== 'approved') return;
+    SITE = SITE || { reviews: [], rating: { count: 0, avg: 0 } };
+    SITE.reviews = [{ ...r, created_at: new Date().toISOString() }, ...(SITE.reviews || [])];
+    const c = SITE.rating.count || 0; SITE.rating = { count: c + 1, avg: Math.round((((SITE.rating.avg || 0) * c + r.rating) / (c + 1)) * 10) / 10 };
+    renderReviews(); renderMarquee();
+  } }));
+  function renderAll() { setupContact(); onlineStatus(); renderServices(); renderBharti(); renderMarquee(); renderReviews(); renderFaqs(); }
+
   function renderTools() {
-    $('#tlGrid').innerHTML = TOOLS.map((x, i) => `
+    $('#tlGrid').innerHTML = TOOLS.slice(0, 8).map((x, i) => `
       <a class="tl glass tilt spot reveal in" href="tools.html#${x.id}">
         <span class="ic" style="background:linear-gradient(135deg,${x.c})"><i class="ti ${x.icon}"></i></span>
         <span><b>${esc(t('tl.' + x.id))}</b><small>${esc(t('tl.' + x.id + '.d'))}</small></span>
@@ -328,6 +375,7 @@
   function popup() {
     try { if (sessionStorage.getItem('vy_pop')) return; sessionStorage.setItem('vy_pop', '1'); } catch (e) {}
     if (location.hash && location.hash !== '#home') return;
+    if (SITE && SITE.settings && SITE.settings.popup_on === '0') return;
     fillPopup(); wel.classList.add('open');
     const m = wel.querySelector('.modal'), cols = ['#FF7A00', '#FFD21F', '#163C8C', '#12A150', '#FF4D00'];
     for (let i = 0; i < 16; i++) { const sp = document.createElement('i'); sp.className = 'sparkle'; sp.style.left = Math.random() * 100 + '%'; sp.style.top = '-10px'; sp.style.background = cols[i % cols.length]; sp.style.animationDelay = Math.random() * 2.5 + 's'; m.prepend(sp); }
@@ -349,9 +397,15 @@
 
   // ---------- Language ----------
   $$('[data-lang-btn]').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.langBtn)));
-  document.addEventListener('langchange', () => { document.body.classList.add('lang-fade'); setTimeout(() => document.body.classList.remove('lang-fade'), 220); setupContact(); onlineStatus(); renderServices(); renderBharti(); renderMarquee(); renderTools(); startRot(); if (wel.classList.contains('open')) fillPopup(); });
+  document.addEventListener('langchange', () => { document.body.classList.add('lang-fade'); setTimeout(() => document.body.classList.remove('lang-fade'), 220); renderAll(); renderTools(); startRot(); if (wel.classList.contains('open')) fillPopup(); });
 
+  // ?review=1 opens the review form directly (link sent to customers on WhatsApp)
+  if (new URLSearchParams(location.search).has('review')) {
+    try { sessionStorage.setItem('vy_pop', '1'); } catch (e) {}
+    setTimeout(() => { document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' }); $('#rvOpen').click(); }, 1800);
+  }
   applyLang();
+  loadSite();
   loadBharti();
   setupFrames();
   setInterval(onlineStatus, 60000);
