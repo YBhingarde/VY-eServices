@@ -68,7 +68,7 @@
           <a class="btn btn-ghost" href="#services"><i class="ti ti-apps"></i><span data-i18n="hero.cta2">सेवा बघा</span></a>
         </div>
         <div class="stats">
-          <div class="stat glass"><b data-count="11" data-suffix="+">0</b><small data-i18n="st.services"></small></div>
+          <div class="stat glass"><b id="stSvc" data-count="11" data-suffix="+">0</b><small data-i18n="st.services"></small></div>
           <div class="stat glass"><b data-count="21" data-suffix="">0</b><small data-i18n="st.tools"></small></div>
           <div class="stat glass"><b data-count="3" data-suffix="">0</b><small data-i18n="st.langs"></small></div>
           <div class="stat glass"><b data-count="100" data-suffix="%">0</b><small data-i18n="st.online"></small></div>
@@ -109,10 +109,8 @@
 
     <!-- ===== Marquee + Search ===== -->
     <div class="container reveal">
-      <div class="mq" id="mq" aria-label="Services, tools and highlights">
-        <div class="mq-row"><div class="mq-track" id="mq1"></div></div>
-        <div class="mq-row rev"><div class="mq-track" id="mq2"></div></div>
-        <div class="mq-row slow"><div class="mq-track" id="mq3"></div></div>
+      <div class="mq" id="mq" aria-label="Highlights">
+        <div class="mq-row"><div class="mq-track" id="mq3"></div></div>
       </div>
       <label class="search glass" for="q" style="margin-top:16px"><i class="ti ti-search"></i><input id="q" type="search" data-i18n-ph="search.ph" placeholder="शोधा…" autocomplete="off"></label>
     </div>
@@ -137,16 +135,28 @@
     <!-- ===== Services ===== -->
     <section class="container block" id="services">
       <div class="sec-head reveal"><div><span class="eyebrow" data-i18n="nav.services"></span><h2 data-i18n="services.title">आमच्या सेवा</h2><p data-i18n="services.sub"></p></div></div>
-      <div class="grid svc-grid" id="svcGrid"></div>
+      <div class="svc-stage reveal" id="svcStage"><span class="st-light"></span><div class="svc-rows" id="svcRows"></div></div>
+      <div class="grid svc-grid" id="svcGrid" hidden></div>
     </section>
 
     <!-- ===== Tools ===== -->
     <section class="container block" id="tools">
-      <div class="sec-head reveal">
-        <div><span class="eyebrow" data-i18n="nav.tools"></span><h2 data-i18n="tools.title"></h2><p data-i18n="tools.sub"></p></div>
-        <a class="btn btn-navy btn-sm" href="tools.html"><i class="ti ti-tools"></i><span data-i18n="tools.all"></span></a>
+      <div class="sec-head reveal"><div><span class="eyebrow" data-i18n="nav.tools"></span><h2 data-i18n="tools.title"></h2><p data-i18n="tools.sub"></p></div></div>
+      <!-- Tool wall: info on the left, all tools moving in tilted columns on the right -->
+      <div class="tw reveal" id="toolWall">
+        <div class="tw-info">
+          <div class="tw-count"><b class="tw-num" id="twNum" data-count="21" data-suffix="">0</b><span><strong data-i18n="tw.free"></strong><small data-i18n="tw.no"></small></span></div>
+          <div class="tw-cats" id="twCats" role="group"></div>
+          <ul class="tw-pts">
+            <li><i class="ti ti-shield-lock"></i><span data-i18n="tw.p1"></span></li>
+            <li><i class="ti ti-device-mobile"></i><span data-i18n="tw.p2"></span></li>
+          </ul>
+          <div class="tw-pop"><small data-i18n="tw.pop"></small><span id="twPop"></span></div>
+          <a class="btn btn-primary tw-cta" href="tools.html"><span class="tw-cta-t"></span><i class="ti ti-arrow-right"></i></a>
+        </div>
+        <div class="tw-wall" id="twWall"><div class="tw-tilt" id="twTilt"></div></div>
+        <a class="btn btn-primary tw-cta tw-cta-m" href="tools.html"><span class="tw-cta-t"></span><i class="ti ti-arrow-right"></i></a>
       </div>
-      <div class="grid tl-grid" id="tlGrid"></div>
     </section>
 
     <!-- ===== Steps ===== -->
@@ -201,12 +211,16 @@
 
     <!-- ===== Reviews ===== -->
     <section class="container block" id="reviews">
-      <div class="sec-head reveal">
-        <div><span class="eyebrow">Reviews</span><h2 data-i18n="rv.title">ग्राहकांचे अभिप्राय</h2><p data-i18n="rv.sub"></p></div>
-        <div class="rv-sum"><span class="rv-big" id="rvAvg">–</span><span><span class="rv-st" id="rvStars">★★★★★</span><small id="rvCount"></small></span>
-          <button class="btn btn-primary btn-sm" id="rvOpen"><i class="ti ti-star"></i><span data-i18n="rv.give"></span></button></div>
+      <div class="sec-head reveal"><div><span class="eyebrow">Reviews</span><h2 data-i18n="rv.title">ग्राहकांचे अभिप्राय</h2><p data-i18n="rv.sub"></p></div></div>
+      <div class="rv-wrap reveal">
+        <aside class="rv-score">
+          <div class="rv-score-top"><span class="rv-big" id="rvAvg">–</span><span><span class="rv-st" id="rvStars">★★★★★</span><small id="rvCount"></small></span></div>
+          <div class="rv-bars" id="rvBars"></div>
+          <button class="btn btn-primary" id="rvOpen"><i class="ti ti-star"></i><span data-i18n="rv.give"></span></button>
+          <a class="rv-g" id="rvGoogle" target="_blank" rel="noopener" hidden><i class="ti ti-brand-google"></i><span data-i18n="rv.google"></span></a>
+        </aside>
+        <div class="rv-stage" id="rvStage"><span class="st-light"></span><div class="rv-rows" id="rvRows"></div></div>
       </div>
-      <div class="rv-grid" id="rvGrid"></div>
     </section>
 
     <!-- ===== FAQ ===== -->

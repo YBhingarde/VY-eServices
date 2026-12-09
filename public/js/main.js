@@ -69,24 +69,67 @@
   // Disable blur on low-end phones (performance)
   if ((navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)) document.body.classList.add('lite');
 
+  // ---------- Endless marquee rows (services + reviews) ----------
+  // Items are repeated until a row has at least `min` cards, then the whole set is doubled so
+  // translateX(-50%) loops seamlessly. Repeated copies get the "dup" flag (hidden from screen readers
+  // and hidden when the visitor prefers reduced motion).
+  function splitRows(list, rows) { const out = Array.from({ length: rows }, () => []); list.forEach((x, i) => out[i % rows].push(x)); return out; }
+  function mqRow(list, build, { min = 8, rev = false, sec = 4 } = {}) {
+    let set = list.slice(); while (set.length < min) set = set.concat(list);
+    const half = (dupAll) => set.map((x, i) => build(x, dupAll || i >= list.length)).join('');
+    return `<div class="mrow${rev ? ' rev' : ''}"><div class="mtrack" style="--d:${Math.round(set.length * sec)}s">${half(false)}${half(true)}</div></div>`;
+  }
+
   // ---------- Render services ----------
+  const svcFee = (s) => (s.service_charge != null && s.service_charge > 0 ? esc(t('svc.fee', { n: Math.round(s.service_charge) })) : '');
+  const svcCard = (s, dup) => `
+      <button class="sv2${dup ? ' dup' : ''}" data-svc="${esc(s.key)}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''} style="--gc:${esc(String(s.c).split(',')[0])}">
+        <span class="ic" style="background:linear-gradient(135deg,${esc(s.c)})"><i class="ti ${esc(s.icon)}"></i></span>
+        <i class="ti ti-arrow-up-right go"></i>
+        <b>${esc(svcName(s))}</b>
+        ${svcDesc(s) ? `<span class="d">${esc(svcDesc(s))}</span>` : ''}
+        <span class="f">${svcFee(s) ? `<em>${svcFee(s)}</em>` : '<span></span>'}<small><i class="ti ti-brand-whatsapp"></i>WhatsApp</small></span>
+      </button>`;
   function renderServices() {
     const q = ($('#q').value || '').trim().toLowerCase();
-    const grid = $('#svcGrid');
-    const list = SERVICES.filter((s) => !q || (svcName(s) + ' ' + svcDesc(s)).toLowerCase().includes(q) || s.key.includes(q));
-    grid.innerHTML = list.map((s) => `
+    const grid = $('#svcGrid'), stage = $('#svcStage');
+    if (q) {
+      // While searching: a plain grid of the matching services (no motion)
+      const list = SERVICES.filter((s) => (svcName(s) + ' ' + svcDesc(s)).toLowerCase().includes(q) || s.key.includes(q));
+      stage.hidden = true; grid.hidden = false;
+      grid.innerHTML = list.map((s) => `
       <button class="svc glass tilt spot" data-svc="${esc(s.key)}">
         <span class="ic" style="background:linear-gradient(135deg,${esc(s.c)})"><i class="ti ${esc(s.icon)}"></i></span>
         <b>${esc(svcName(s))}</b>
         ${svcDesc(s) ? `<span class="svc-d">${esc(svcDesc(s))}</span>` : ''}
-        <span class="svc-f">${s.service_charge != null && s.service_charge > 0 ? `<em>${esc(t('svc.fee', { n: Math.round(s.service_charge) }))}</em>` : ''}<small><i class="ti ti-brand-whatsapp"></i>WhatsApp</small></span>
+        <span class="svc-f">${svcFee(s) ? `<em>${svcFee(s)}</em>` : ''}<small><i class="ti ti-brand-whatsapp"></i>WhatsApp</small></span>
       </button>`).join('');
+      return;
+    }
+    grid.hidden = true; stage.hidden = false;
+    const st = $('#stSvc'); if (st) { st.dataset.count = SERVICES.length; if (st.textContent !== '0') st.textContent = SERVICES.length + '+'; }
+    const n = SERVICES.length, rows = n >= 15 ? 3 : n >= 5 ? 2 : 1;
+    $('#svcRows').innerHTML = splitRows(SERVICES, rows).map((r, i) => mqRow(r, svcCard, { min: 8, rev: i % 2 === 1, sec: i % 2 ? 4.6 : 4 })).join('');
   }
-  $('#svcGrid').addEventListener('click', (e) => {
+  $('#services').addEventListener('click', (e) => {
     const b = e.target.closest('[data-svc]'); if (!b) return;
     const sv = SERVICES.find((x) => x.key === b.dataset.svc);
     window.open(wa(t('wa.service', { s: sv ? svcName(sv) : b.dataset.svc })), '_blank', 'noopener');
   });
+
+  // Touch: holding a finger on a row pauses it (mouse hover already pauses via CSS)
+  document.addEventListener('pointerdown', (e) => {
+    const r = e.target.closest('.mrow'); if (!r || e.pointerType === 'mouse') return;
+    clearTimeout(r._t); r.classList.add('hold');
+  });
+  const release = () => $$('.mrow.hold').forEach((r) => { clearTimeout(r._t); r._t = setTimeout(() => r.classList.remove('hold'), 1500); });
+  document.addEventListener('pointerup', release); document.addEventListener('pointercancel', release);
+
+  // Soft light that follows the mouse over the dark/glass stages
+  $$('.svc-stage, .rv-stage').forEach((st) => st.addEventListener('pointermove', (e) => {
+    const b = st.getBoundingClientRect();
+    st.style.setProperty('--sx', e.clientX - b.left + 'px'); st.style.setProperty('--sy', e.clientY - b.top + 'px');
+  }));
 
   // ---------- Recruitments ----------
   let BH = [], CAT = 'all', LOADED = false, LIVE = [];
@@ -277,8 +320,9 @@
   // ---------- Count-up numbers ----------
   const co = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (!en.isIntersecting) return; co.unobserve(en.target);
-    const el = en.target, to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
-    const step = (now) => { const p = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(step); };
+    const el = en.target, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+    // data-count is read every frame so a number updated from the admin data (e.g. services) still lands right
+    const step = (now) => { const p = Math.min(1, (now - t0) / dur), v = Math.round(+el.dataset.count * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }), { threshold: .5 });
   $$('[data-count]').forEach((el) => co.observe(el));
@@ -286,8 +330,6 @@
   // ---------- Marquee + home tools ----------
   function renderMarquee() {
     const fill = (id, html) => { const el = $(id); if (el) el.innerHTML = html + html; };
-    fill('#mq1', SERVICES.map((s) => `<span class="mi"><i class="ti ${esc(s.icon)}"></i>${esc(svcName(s))}</span>`).join(''));
-    fill('#mq2', TOOLS.map((x) => `<a class="mi tool" href="tools.html#${x.id}"><i class="ti ${x.icon}"></i>${esc(t('tl.' + x.id))}</a>`).join(''));
     const rating = SITE && SITE.rating && SITE.rating.count ? `<span class="mi star">★ ${SITE.rating.avg} · ${esc(t('rv.count', { n: SITE.rating.count }))}</span>` : '';
     const ann = announce() ? `<span class="mi ann">📢 ${esc(announce())}</span>` : '';
     const quotes = (SITE && SITE.reviews ? SITE.reviews.filter((r) => r.comment).slice(0, 6) : []).map((r) => `<span class="mi quote">“${esc(r.comment.slice(0, 70))}${r.comment.length > 70 ? '…' : ''}” <b>– ${esc(r.name)}</b></span>`).join('');
@@ -296,34 +338,90 @@
 
   // ---------- Reviews + FAQ (from the admin panel) ----------
   function renderReviews() {
-    const grid = $('#rvGrid'); if (!grid) return;
+    const rows = $('#rvRows'); if (!rows) return;
     const list = SITE && SITE.reviews ? SITE.reviews : [], rt = SITE && SITE.rating ? SITE.rating : { count: 0 };
     $('#rvAvg').textContent = rt.count ? rt.avg : '–';
     $('#rvCount').textContent = rt.count ? t('rv.count', { n: rt.count }) : '';
     const full = Math.round(rt.avg || 0); $('#rvStars').innerHTML = '★'.repeat(full) + `<i>${'★'.repeat(5 - full)}</i>`;
-    grid.innerHTML = list.length ? list.slice(0, 9).map((r) => VYReview.card({ ...r, toolLabel: r.tool && I18N.mr['tl.' + r.tool] ? t('tl.' + r.tool) : r.tool })).join('') : `<div class="empty glass">${t('rv.empty')}</div>`;
+    // Rating breakdown bars (5★ … 1★)
+    const dist = rt.dist || {}, tot = rt.count || 0;
+    $('#rvBars').innerHTML = [5, 4, 3, 2, 1].map((s) => { const n = +dist[s] || 0;
+      return `<div class="rv-bar"><span>${s}★</span><span class="tr"><i style="--w:${tot ? Math.round((n / tot) * 100) : 0}%"></i></span><b>${n}</b></div>`; }).join('');
+    const g = SITE && SITE.settings ? SITE.settings.google_review_link : '';
+    const gl = $('#rvGoogle'); gl.hidden = !/^https?:\/\//i.test(g || ''); if (!gl.hidden) gl.href = g;
+    // Cards: 0 = invite, 1-2 = still cards, 3-7 = one moving row, 8+ = two rows in opposite directions
+    const cards = list.map((r) => ({ ...r, toolLabel: r.tool && I18N.mr['tl.' + r.tool] ? t('tl.' + r.tool) : r.tool }));
+    const stage = $('#rvStage'); stage.classList.toggle('few', cards.length < 3);
+    if (!cards.length) rows.innerHTML = `<div class="rv-empty"><span class="rv-e-ic"><i class="ti ti-message-star"></i></span><b>${esc(t('rv.empty'))}</b><button class="btn btn-primary btn-sm" data-rv-open><i class="ti ti-star"></i>${esc(t('rv.give'))}</button></div>`;
+    else if (cards.length < 3) rows.innerHTML = `<div class="rv-static">${cards.map((c) => VYReview.card(c)).join('')}</div>`;
+    else rows.innerHTML = splitRows(cards, cards.length >= 8 ? 2 : 1).map((r, i) => mqRow(r, VYReview.card, { min: 6, rev: i % 2 === 1, sec: i % 2 ? 7.5 : 7 })).join('');
   }
+  // Animate the rating bars once the review block scrolls into view
+  const barIO = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('go'); barIO.unobserve(en.target); } }), { threshold: .3 });
+  barIO.observe($('#rvBars'));
   function renderFaqs() {
     if (!SITE || !SITE.faqs || !SITE.faqs.length) return;
     $('#faqBox').innerHTML = SITE.faqs.map((f) => `<details><summary>${esc(pick(f, 'q'))}</summary><p>${esc(pick(f, 'a'))}</p></details>`).join('');
   }
-  $('#rvOpen').addEventListener('click', () => VYReview.open({ tool: '', onDone: (r) => {
-    if (r.status !== 'approved') return;
-    SITE = SITE || { reviews: [], rating: { count: 0, avg: 0 } };
-    SITE.reviews = [{ ...r, created_at: new Date().toISOString() }, ...(SITE.reviews || [])];
-    const c = SITE.rating.count || 0; SITE.rating = { count: c + 1, avg: Math.round((((SITE.rating.avg || 0) * c + r.rating) / (c + 1)) * 10) / 10 };
-    renderReviews(); renderMarquee();
-  } }));
+  function openSiteReview() {
+    VYReview.open({ tool: '', onDone: (r) => {
+      if (r.status !== 'approved') return;
+      SITE = SITE || { reviews: [], rating: { count: 0, avg: 0 } };
+      SITE.reviews = [{ ...r, created_at: new Date().toISOString() }, ...(SITE.reviews || [])];
+      const c = SITE.rating.count || 0, dist = { ...(SITE.rating.dist || {}) };
+      dist[r.rating] = (+dist[r.rating] || 0) + 1;
+      SITE.rating = { count: c + 1, avg: Math.round((((SITE.rating.avg || 0) * c + r.rating) / (c + 1)) * 10) / 10, dist };
+      renderReviews(); renderMarquee();
+    } });
+  }
+  $('#rvOpen').addEventListener('click', openSiteReview);
+  $('#rvRows').addEventListener('click', (e) => { if (e.target.closest('[data-rv-open]')) openSiteReview(); });
   function renderAll() { setupContact(); onlineStatus(); renderServices(); renderBharti(); renderMarquee(); renderReviews(); renderFaqs(); }
 
-  function renderTools() {
-    $('#tlGrid').innerHTML = TOOLS.slice(0, 8).map((x, i) => `
-      <a class="tl glass tilt spot reveal in" href="tools.html#${x.id}">
-        <span class="ic" style="background:linear-gradient(135deg,${x.c})"><i class="ti ${x.icon}"></i></span>
-        <span><b>${esc(t('tl.' + x.id))}</b><small>${esc(t('tl.' + x.id + '.d'))}</small></span>
-        <i class="ti ti-arrow-up-right go"></i>
-      </a>`).join('');
+  // ---------- Tool wall: every tool in moving, tilted columns + category highlight ----------
+  const TW_CATS = { all: 'ti-apps', photo: 'ti-photo', pdf: 'ti-file-type-pdf', calc: 'ti-calculator', text: 'ti-keyboard' };
+  const twNarrow = matchMedia('(max-width: 640px)');
+  let twCat = 'all', twUser = false, twTimer = null, twSeen = false;
+  function setTwCat(c) {
+    twCat = c; $('#twTilt').dataset.cat = c;
+    $$('#twCats button').forEach((b) => { const on = b.dataset.twc === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   }
+  function renderTools() {
+    const n = TOOLS.length;
+    $$('.tw-cta-t').forEach((el) => { el.textContent = t('tw.cta', { n }); });
+    $('#twPop').innerHTML = ['resize', 'photosheet', 'merge'].map((id) => { const x = TOOLS.find((y) => y.id === id);
+      return x ? `<a href="tools.html#${id}"><i class="ti ${x.icon}"></i>${esc(t('tl.' + id))}</a>` : ''; }).join('');
+    $('#twCats').innerHTML = Object.keys(TW_CATS).map((c) => `<button type="button" data-twc="${c}" aria-pressed="false">
+      <i class="ti ${TW_CATS[c]}"></i>${esc(t('tw.c.' + c))}<em>${c === 'all' ? n : TOOLS.filter((x) => x.cat === c).length}</em></button>`).join('');
+    const tile = (x, dup) => `<a class="tw-t${dup ? ' dup' : ''}" data-cat="${x.cat}" href="tools.html#${x.id}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}>
+        <span class="ic" style="background:linear-gradient(135deg,${x.c})"><i class="ti ${x.icon}"></i></span>
+        <span class="tx"><b>${esc(t('tl.' + x.id))}</b><small>${esc(t('tl.' + x.id + '.d'))}</small></span></a>`;
+    // Each column holds its tools twice so translateY(-50%) loops without a jump
+    $('#twTilt').innerHTML = splitRows(TOOLS, twNarrow.matches ? 2 : 3).map((col, i) =>
+      `<div class="tw-col${i % 2 ? ' up' : ''}" style="--d:${Math.round(col.length * 4.5 + i * 4)}s">${col.map((x) => tile(x, false)).join('')}${col.map((x) => tile(x, true)).join('')}</div>`).join('');
+    setTwCat(twCat);
+  }
+  twNarrow.addEventListener('change', renderTools);
+
+  // While the wall is on screen, step through the categories on its own until the visitor picks one
+  const TW_ORDER = ['all', 'photo', 'pdf', 'calc', 'text'];
+  function twTick() {
+    clearTimeout(twTimer); if (twUser || !twSeen) return;
+    twTimer = setTimeout(() => { setTwCat(TW_ORDER[(TW_ORDER.indexOf(twCat) + 1) % TW_ORDER.length]); twTick(); }, twCat === 'all' ? 3600 : 2400);
+  }
+  new IntersectionObserver(([en]) => { twSeen = en.isIntersecting; twTick(); }, { threshold: .35 }).observe($('#toolWall'));
+  const twPick = (e) => { const b = e.target.closest('[data-twc]'); if (!b) return; twUser = true; clearTimeout(twTimer); setTwCat(b.dataset.twc); };
+  $('#twCats').addEventListener('click', twPick);
+  $('#twCats').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') twPick(e); });
+
+  // Mouse: the tilted wall leans a little towards the pointer
+  $('#twWall').addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const b = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--tx', ((e.clientX - b.left) / b.width - .5).toFixed(3));
+    e.currentTarget.style.setProperty('--ty', ((e.clientY - b.top) / b.height - .5).toFixed(3));
+  });
+  $('#twWall').addEventListener('pointerleave', (e) => { e.currentTarget.style.setProperty('--tx', 0); e.currentTarget.style.setProperty('--ty', 0); });
 
   // ---------- Hero parallax: layers move at different speeds with the mouse ----------
   const art = $('#heroArt'), layers = $$('#heroArt [data-depth]');
@@ -405,6 +503,7 @@
     setTimeout(() => { document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' }); $('#rvOpen').click(); }, 1800);
   }
   applyLang();
+  if (!$('#twTilt').children.length) renderTools();
   loadSite();
   loadBharti();
   setupFrames();

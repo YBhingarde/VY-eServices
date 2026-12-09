@@ -5,7 +5,7 @@ Object.assign(I18N.mr, {
   'rv.rate': 'Rating निवडा', 'rv.name': 'तुमचे नाव', 'rv.comment': 'तुमचा अनुभव (optional)', 'rv.submit': 'Review पाठवा', 'rv.later': 'नंतर',
   'rv.thanks': 'धन्यवाद! 🙏 तुमचा review website वर दिसू लागला आहे.', 'rv.thanksPending': 'धन्यवाद! 🙏 तपासणीनंतर तुमचा review website वर दिसेल.',
   'rv.err': 'Review पाठवता आला नाही. नंतर पुन्हा प्रयत्न करा.', 'rv.errRate': 'Rating आणि नाव टाका', 'rv.errMany': 'आज खूप reviews आले आहेत. उद्या पुन्हा प्रयत्न करा.', 'rv.errLink': 'Review मध्ये link टाकू नका',
-  'rv.tool': 'Tool',
+  'rv.tool': 'Tool', 'rv.google': 'Google वर review द्या',
 });
 Object.assign(I18N.hi, {
   'rv.title': 'ग्राहकों की राय', 'rv.sub': 'हमारी सेवाओं और मुफ़्त टूल्स के बारे में लोग क्या कहते हैं.', 'rv.give': 'Review दें', 'rv.empty': 'अभी कोई review नहीं. पहला review आप दें!',
@@ -13,7 +13,7 @@ Object.assign(I18N.hi, {
   'rv.rate': 'Rating चुनें', 'rv.name': 'आपका नाम', 'rv.comment': 'आपका अनुभव (optional)', 'rv.submit': 'Review भेजें', 'rv.later': 'बाद में',
   'rv.thanks': 'धन्यवाद! 🙏 आपका review वेबसाइट पर दिखने लगा है.', 'rv.thanksPending': 'धन्यवाद! 🙏 जाँच के बाद आपका review वेबसाइट पर दिखेगा.',
   'rv.err': 'Review नहीं भेजा जा सका. बाद में फिर कोशिश करें.', 'rv.errRate': 'Rating और नाम डालें', 'rv.errMany': 'आज बहुत reviews आ चुके हैं. कल फिर कोशिश करें.', 'rv.errLink': 'Review में link न डालें',
-  'rv.tool': 'Tool',
+  'rv.tool': 'Tool', 'rv.google': 'Google पर review दें',
 });
 Object.assign(I18N.en, {
   'rv.title': 'Customer reviews', 'rv.sub': 'What people say about our services and free tools.', 'rv.give': 'Write a review', 'rv.empty': 'No reviews yet. Be the first!',
@@ -21,7 +21,7 @@ Object.assign(I18N.en, {
   'rv.rate': 'Choose a rating', 'rv.name': 'Your name', 'rv.comment': 'Your experience (optional)', 'rv.submit': 'Send review', 'rv.later': 'Later',
   'rv.thanks': 'Thank you! 🙏 Your review is now live on the website.', 'rv.thanksPending': 'Thank you! 🙏 Your review will appear after a quick check.',
   'rv.err': 'Could not send the review. Please try again later.', 'rv.errRate': 'Add a rating and your name', 'rv.errMany': 'Too many reviews today. Please try again tomorrow.', 'rv.errLink': 'Please don\'t add links',
-  'rv.tool': 'Tool',
+  'rv.tool': 'Tool', 'rv.google': 'Review us on Google',
 });
 
 window.VYReview = (function () {
@@ -95,13 +95,16 @@ window.VYReview = (function () {
     setTimeout(() => open({ tool: toolName }), delay);
   }
 
-  function card(r) {
+  // One review card. dup = a repeated copy inside a marquee (hidden from screen readers)
+  function card(r, dup) {
     const d = String(r.created_at || '').slice(0, 10).split('-').reverse().join('/');
-    return `<article class="rv-card glass">
-      <div class="rv-top"><span class="rv-ava">${esc((r.name || '?').trim().charAt(0).toUpperCase())}</span>
-        <span><b>${esc(r.name)}</b><small>${d}</small></span><span class="rv-st">${'★'.repeat(r.rating)}<i>${'★'.repeat(5 - r.rating)}</i></span></div>
+    return `<article class="rv-card${dup ? ' dup' : ''}"${dup ? ' aria-hidden="true"' : ''}>
+      <i class="ti ti-quote rv-q"></i>
+      <span class="rv-st">${'★'.repeat(r.rating)}<i>${'★'.repeat(5 - r.rating)}</i></span>
       ${r.comment ? `<p>${esc(r.comment)}</p>` : ''}
-      ${r.tool ? `<span class="rv-tool"><i class="ti ti-tools"></i>${esc(r.toolLabel || r.tool)}</span>` : ''}
+      <div class="rv-top"><span class="rv-ava">${esc((r.name || '?').trim().charAt(0).toUpperCase())}</span>
+        <span><b>${esc(r.name)}</b><small>${d}</small></span>
+        ${r.tool ? `<span class="rv-tool"><i class="ti ti-tools"></i>${esc(r.toolLabel || r.tool)}</span>` : ''}</div>
     </article>`;
   }
 

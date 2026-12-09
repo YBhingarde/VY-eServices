@@ -32,11 +32,59 @@
   });
   $('#logout').addEventListener('click', async () => { await fetch('/api/logout', { method: 'POST' }); showLogin(); });
 
+  // ---------- Sidebar ----------
+  const body = document.body, mobile = matchMedia('(max-width: 760px)'), tip = $('#sideTip');
+  function hideTip() { tip.classList.remove('show'); }
+  // Slide the active highlight to the selected menu item
+  function moveInd() {
+    const b = $('#sideNav button.active'), ind = $('#sideInd'); if (!b) return;
+    ind.style.transform = `translateY(${b.offsetTop}px)`; ind.style.height = b.offsetHeight + 'px'; ind.style.opacity = 1;
+  }
+  function setMin(on, save) {
+    body.classList.toggle('side-min', on);
+    $('#sideTog').setAttribute('aria-expanded', String(!on));
+    $('#sideTog').setAttribute('aria-label', on ? 'Menu मोठा करा' : 'Menu लहान करा');
+    if (save) { try { localStorage.setItem('vy_side_min', on ? '1' : '0'); } catch (e) {} }
+    hideTip();
+  }
+  let savedMin = null; try { savedMin = localStorage.getItem('vy_side_min'); } catch (e) {}
+  setMin(savedMin ? savedMin === '1' : innerWidth < 1100, false);
+  $('#sideTog').addEventListener('click', () => setMin(!body.classList.contains('side-min'), true));
+  // Ctrl + B also folds the menu (desktop)
+  addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b' && !mobile.matches) { e.preventDefault(); $('#sideTog').click(); } });
+  $('#side').addEventListener('transitionend', (e) => { if (e.propertyName === 'width') moveInd(); });
+  addEventListener('resize', moveInd);
+
+  // Mobile drawer
+  const openSide = (on) => { body.classList.toggle('side-open', on); if (on) hideTip(); };
+  $('#sideOpen').addEventListener('click', () => openSide(true));
+  $('#sideDim').addEventListener('click', () => openSide(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') openSide(false); });
+  mobile.addEventListener('change', () => { openSide(false); requestAnimationFrame(moveInd); });
+
+  // Folded menu: show the item name in a small label on hover
+  $('#side').addEventListener('pointerover', (e) => {
+    const el = e.target.closest('[data-tip]');
+    if (!el || !body.classList.contains('side-min') || mobile.matches) return hideTip();
+    const r = el.getBoundingClientRect();
+    tip.textContent = el.dataset.tip; tip.style.top = r.top + r.height / 2 + 'px'; tip.style.left = r.right + 14 + 'px'; tip.classList.add('show');
+  });
+  $('#side').addEventListener('pointerleave', hideTip);
+
+  // Small count bubbles: unfinished work and reviews waiting for approval
+  function setBadges(s) {
+    const put = (id, n) => { const el = $(id); el.hidden = !n; el.textContent = n > 99 ? '99+' : n; };
+    put('#bdgWork', +s.work_pending || 0); put('#bdgRv', +(s.reviews && s.reviews.pending) || 0);
+  }
+  const refreshBadges = () => api('admin/stats').then(setBadges).catch(() => {});
+
   // ---------- Pages ----------
   function go(page) {
     if (!$('#p-' + page)) page = 'dash';
     $$('.page').forEach((p) => p.classList.toggle('active', p.id === 'p-' + page));
     $$('[data-page]').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
+    const cur = $(`#sideNav [data-page="${page}"] span`); $('#mTitle').textContent = cur ? cur.textContent : 'Admin';
+    requestAnimationFrame(moveInd); openSide(false); if (page !== 'dash') refreshBadges();
     history.replaceState(null, '', '#' + page);
     scrollTo({ top: 0, behavior: 'smooth' });
     ({ dash: loadDash, bills: loadBills, bharti: loadBharti, services: loadServicesCMS, reviews: loadReviews, settings: loadSettings, bill: ensureServices })[page]?.();
@@ -47,6 +95,7 @@
   async function loadDash() {
     try {
       const s = await api('admin/stats');
+      setBadges(s);
       $('#tiles').innerHTML = `
         <div class="tile glass"><small><i class="ti ti-file-text"></i>आजची कामे</small><b>${s.today_stats.n}</b></div>
         <div class="tile glass gr"><small><i class="ti ti-coin-rupee"></i>आजची कमाई</small><b>${rs(s.today_stats.earn)}</b></div>
@@ -250,6 +299,8 @@
           <label>हिंदी<input data-k="name_hi" value="${esc(s.name_hi)}"></label>
           <label>English<input data-k="name_en" value="${esc(s.name_en)}"></label>
           <label>छोटी माहिती (optional)<input data-k="desc_mr" value="${esc(s.desc_mr)}" placeholder="उदा. 7 दिवसात"></label>
+          <label>माहिती हिंदी<input data-k="desc_hi" value="${esc(s.desc_hi)}"></label>
+          <label>माहिती English<input data-k="desc_en" value="${esc(s.desc_en)}"></label>
           <label>शासकीय फी ₹<input data-k="govt_fee" type="number" min="0" value="${s.govt_fee ?? 0}"></label>
           <label>सेवा शुल्क ₹<input data-k="service_charge" type="number" min="0" value="${s.service_charge ?? 0}"></label>
           <label>Icon<select data-k="icon">${ICONS.map((ic) => `<option ${ic === s.icon ? 'selected' : ''}>${ic}</option>`).join('')}</select></label>
@@ -293,8 +344,9 @@
   $('#sAdd').addEventListener('click', () => {
     readSvc();
     SV.push({ key: 'svc' + Date.now().toString(36).slice(-5), name_mr: '', icon: 'ti-file-text', color: COLORS[SV.length % COLORS.length], show_web: 1, show_price: 0, govt_fee: 0, service_charge: 0 });
-    renderSvc(); $('#svcList .se:last-child input').focus();
+    renderSvc(); const last = $('#svcList .se:last-child'); last.scrollIntoView({ behavior: 'smooth', block: 'center' }); last.querySelector('input').focus();
   });
+  $('#sAdd2').addEventListener('click', () => $('#sAdd').click());
   $('#sSave').addEventListener('click', async () => {
     readSvc();
     if (SV.some((s) => !String(s.name_mr || '').trim())) return toast('प्रत्येक सेवेला मराठी नाव हवे');

@@ -31,26 +31,44 @@
 
   <!-- ===== App ===== -->
   <div id="app" hidden>
-    <header class="adm-top container">
-      <div class="bar glass">
-        <img src="../images/logo/vy-logo.png" alt="">
-        <span class="ttl">Admin</span>
-        <nav class="tabs" id="tabs">
-          <button data-page="dash" class="active"><i class="ti ti-layout-dashboard"></i>डॅशबोर्ड</button>
-          <button data-page="bill"><i class="ti ti-file-plus"></i>नवीन बिल</button>
-          <button data-page="bills"><i class="ti ti-receipt"></i>बिल्स / कामे</button>
-          <button data-page="bharti"><i class="ti ti-speakerphone"></i>भरती + Banner</button>
-          <button data-page="services"><i class="ti ti-apps"></i>सेवा</button>
-          <button data-page="reviews"><i class="ti ti-message-star"></i>Reviews</button>
-          <button data-page="settings"><i class="ti ti-settings"></i>Settings</button>
-        </nav>
-        <span class="sp"></span>
-        <a class="icon-btn" href="../index.html" target="_blank" title="Website"><i class="ti ti-world"></i></a>
-        <button class="icon-btn" id="logout" title="Logout"><i class="ti ti-logout"></i></button>
+    <!-- ===== Sidebar (collapsible on desktop, slide-in drawer on mobile) ===== -->
+    <aside class="sbar" id="side" aria-label="Admin menu">
+      <div class="side-head">
+        <a class="side-logo" href="#dash" data-page="dash" aria-label="Dashboard">
+          <img class="full" src="../images/logo/vy-logo.png" alt="VY E-Services">
+          <img class="mini" src="../images/logo/icon-192.png" alt="">
+        </a>
+        <button class="side-tog" id="sideTog" type="button" aria-label="Menu लहान करा" aria-expanded="true"><i class="ti ti-chevrons-left"></i></button>
       </div>
+      <nav class="side-nav" id="sideNav">
+        <span class="side-ind" id="sideInd" aria-hidden="true"></span>
+        <small class="side-sec"><span>कामकाज</span></small>
+        <button data-page="dash" class="active" data-tip="डॅशबोर्ड"><i class="ti ti-layout-dashboard"></i><span>डॅशबोर्ड</span></button>
+        <button data-page="bill" data-tip="नवीन बिल"><i class="ti ti-file-plus"></i><span>नवीन बिल</span></button>
+        <button data-page="bills" data-tip="बिल्स / कामे"><i class="ti ti-receipt"></i><span>बिल्स / कामे</span><em class="side-badge" id="bdgWork" hidden></em></button>
+        <small class="side-sec"><span>Website</span></small>
+        <button data-page="bharti" data-tip="भरती + Banner"><i class="ti ti-speakerphone"></i><span>भरती + Banner</span></button>
+        <button data-page="services" data-tip="सेवा"><i class="ti ti-apps"></i><span>सेवा</span></button>
+        <button data-page="reviews" data-tip="Reviews"><i class="ti ti-message-star"></i><span>Reviews</span><em class="side-badge" id="bdgRv" hidden></em></button>
+        <button data-page="settings" data-tip="Settings"><i class="ti ti-settings"></i><span>Settings</span></button>
+      </nav>
+      <div class="side-foot">
+        <a class="side-link" href="../index.html" target="_blank" rel="noopener" data-tip="Website बघा"><i class="ti ti-world"></i><span>Website बघा</span></a>
+        <button class="side-link out" id="logout" type="button" data-tip="Logout"><i class="ti ti-logout"></i><span>Logout</span></button>
+        <div class="side-user"><span class="ava">Y</span><span class="nm"><b>Yash Bhingarde</b><small>Admin</small></span></div>
+      </div>
+    </aside>
+    <div class="side-dim" id="sideDim"></div>
+    <div class="side-tip" id="sideTip" role="tooltip"></div>
+
+    <!-- Mobile top bar: opens the sidebar drawer -->
+    <header class="adm-mtop glass">
+      <button class="icon-btn" id="sideOpen" type="button" aria-label="Menu उघडा"><i class="ti ti-menu-2"></i></button>
+      <b id="mTitle">डॅशबोर्ड</b>
+      <button class="icon-btn" type="button" data-go="bill" aria-label="नवीन बिल"><i class="ti ti-plus"></i></button>
     </header>
 
-    <main class="container">
+    <main class="adm-main">
       <!-- ===== Dashboard ===== -->
       <section class="page active" id="p-dash">
         <h2>नमस्कार 👋 <span class="sp"></span><button class="btn btn-primary btn-sm" data-go="bill"><i class="ti ti-plus"></i>नवीन बिल</button></h2>
@@ -186,6 +204,7 @@
         <h2>सेवा (Website + Price) <span class="sp"></span><button class="btn btn-ghost btn-sm" id="sAdd"><i class="ti ti-plus"></i>नवीन सेवा</button><button class="btn btn-primary btn-sm" id="sSave"><i class="ti ti-device-floppy"></i>Save</button></h2>
         <p class="hint-line">इथे बदल केला की website वरचे सेवा cards आणि bill मधले charges दोन्ही बदलतात. "Website वर दाखवा" बंद केलं की card लपतो, पण bill साठी सेवा तशीच राहते.</p>
         <div id="svcList" class="svc-edit-list"></div>
+        <button class="btn btn-ghost svc-add-more" type="button" id="sAdd2"><i class="ti ti-plus"></i>आणखी एक सेवा जोडा</button>
       </section>
 
       <!-- ===== Reviews ===== -->
@@ -236,15 +255,6 @@
       </section>
     </main>
 
-    <nav class="adm-tabbar glass" id="tabbar2">
-      <button data-page="dash" class="active"><i class="ti ti-layout-dashboard"></i>होम</button>
-      <button data-page="bill"><i class="ti ti-file-plus"></i>नवीन बिल</button>
-      <button data-page="bills"><i class="ti ti-receipt"></i>बिल्स</button>
-      <button data-page="bharti"><i class="ti ti-speakerphone"></i>भरती</button>
-      <button data-page="services"><i class="ti ti-apps"></i>सेवा</button>
-      <button data-page="reviews"><i class="ti ti-message-star"></i>Reviews</button>
-      <button data-page="settings"><i class="ti ti-settings"></i>Settings</button>
-    </nav>
   </div>
 
   <div class="toast" id="toast"></div>
