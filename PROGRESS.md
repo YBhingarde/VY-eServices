@@ -2,7 +2,7 @@
 
 Status legend: `todo` · `done` · `skipped (reason)`
 
-**Next step:** Phase 6 – PDF tools
+**Next step:** Phase 7 – Marathi/Hindi tools
 
 ## Step 0
 - [done] Read codebase, backup `.wrangler/state` → `../vy-backup/state-20261210-1221`
@@ -65,8 +65,14 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - [done] Bugs found and fixed: offline page never showed (`/offline.html` redirects to `/offline`, and a redirected response cannot answer a navigation); cross-page view transition aborted by the saved-language redirect (console error) → transitions off on the Worker pages
 - [done] Regression: phase-2 UI test had timing flakes (a late smooth scroll moved the canvas before a drag; fixed sleeps; a late result from the previous file). Test helpers now wait for real conditions (pointer target check, new download link); passes 5/5 runs
 
-## Phase 6 – PDF tools
-- [todo] Organize pages · sign/photo on PDF · watermark + page numbers · remove password
+## Phase 6 – PDF tools (commit "Phase 6")
+- [done] Organize pages (`js/tools-pdf.js`): pdf.js thumbnails with progress, drag to reorder (mouse on the thumbnail, touch on the grip so the page still scrolls), ◀ ▶ buttons, rotate one / all, delete / restore, reset; pdf-lib writes the new PDF
+- [done] Signature / photo on PDF: page preview, drag + corner-resize box (keeps the image shape), white background removal for signatures, one page or all pages; correct place and upright also on pages with /Rotate
+- [done] Watermark (any language: text drawn on a canvas → PNG, centre diagonal / straight / tiled, colour, opacity) + page numbers ("1", "1 / N", "Page 1 of N" with Helvetica; "पान 1 / N" as an image), start number, live preview
+- [done] Remove password: pdf.js opens the file with the password (friendly "needed" / "wrong" messages), pages redrawn at 3 quality levels into a new PDF; owner-restricted PDFs (no open password) also handled
+- [done] Password-protected / restricted PDFs in the edit tools give a 3-language message pointing to the unlock tool
+- [done] Tests: `tests/make-pdf-fixtures.cjs` (5-page PDF with one rotated page, RC4-encrypted PDFs written by hand since pdf-lib cannot encrypt, 2-colour signature), `tests/ui-phase6.mjs` (57 checks: every output PDF re-opened and checked: page order by colour, rotations, signature position + orientation via pixels, watermark pixels, page-number text position, unlock)
+- [done] Bugs found and fixed while testing: element ids clashed with older tools (`pgGo`, `sg*`) → new prefixes `og` / `pv`
 
 ## Phase 7 – Marathi/Hindi tools
 - [todo] Kruti Dev ↔ Unicode · phonetic typing · Marathi/Hindi typing test
@@ -101,3 +107,5 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - Telegram chat id lives in `secure_kv` ("private settings"): never in `/api/site`, the settings screen API or backups.
 - Usage counter over the daily per-IP limit answers 200 `counted:false` (not 429) so tool pages never log console errors.
 - Service worker is network-first for everything it handles, so a deploy is visible at once online; bump `VERSION` in `public/sw.js` when the cached core files change.
+- PDF tools: pdf-lib only writes Latin text (page numbers "Page 1 of N"); every Devanagari text (watermark, "पान 1 / N") is drawn on a canvas and embedded as an image (hard rule 8).
+- Remove password re-draws pages as JPEG images (text no longer selectable), told to the user. This is the only way in the browser without a decryption library.

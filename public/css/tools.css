@@ -91,3 +91,31 @@ details.ded summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .el-grp li { min-width: 0; overflow-wrap: anywhere; }
 .el-grp li a { font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 .el-grp .why { display: block; color: var(--muted); }
+
+/* PDF tools (organize, sign, watermark, unlock) */
+.pf-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+.pf-count { margin-left: auto; color: var(--muted); font-weight: 600; font-size: .9rem; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.pf-card { position: relative; border-radius: 14px; background: rgba(255,255,255,.9); border: 1px solid var(--line); padding: 8px; min-width: 0; user-select: none; -webkit-user-select: none; transition: opacity .15s, box-shadow .15s; }
+.pf-card.dragging { opacity: .55; box-shadow: 0 10px 26px rgba(10,36,99,.25); }
+.pf-card.del .pf-th { opacity: .25; }
+.pf-card.del .pf-num { text-decoration: line-through; color: #B4232A; }
+.pf-th { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: #F2F5FB; border-radius: 10px; overflow: hidden; cursor: grab; }
+.pf-rot { display: grid; place-items: center; width: 100%; height: 100%; transition: transform .2s; }
+.pf-canvas { max-width: 86%; max-height: 86%; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #fff; }
+.pf-grip { position: absolute; top: 4px; left: 4px; z-index: 1; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.92); color: var(--navy); touch-action: none; cursor: grab; }
+.pf-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 6px; }
+.pf-num { color: var(--navy); }
+.pf-acts { display: flex; gap: 2px; }
+.pf-acts button { width: 26px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--navy); cursor: pointer; font-size: .8rem; padding: 0; display: grid; place-items: center; }
+.pf-stage-wrap { min-height: 260px; }
+.pf-stage { position: relative; display: inline-block; max-width: 100%; touch-action: none; }
+.pf-page { display: block; max-width: 100%; height: auto; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+.pf-box { position: absolute; border: 2px dashed var(--orange); background: rgba(255,122,0,.06); cursor: move; touch-action: none; }
+.pf-box .pf-sig { width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block; }
+.pf-handle { position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--orange); border: 2px solid #fff; cursor: nwse-resize; }
+.pf-color { height: 44px; padding: 4px; }
+.pf-msg { margin-top: 10px; font-weight: 600; }
+.pf-msg.err { color: #B4232A; } .pf-msg.ok { color: var(--green); }
+#mkPrev canvas { max-width: 100%; height: auto; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+@media (max-width: 480px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
