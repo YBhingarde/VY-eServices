@@ -2,7 +2,7 @@
 
 Status legend: `todo` · `done` · `skipped (reason)`
 
-**Next step:** Phase 2 – Image tools
+**Next step:** Phase 3 – Security
 
 ## Step 0
 - [done] Read codebase, backup `.wrangler/state` → `../vy-backup/state-20261210-1221`
@@ -26,9 +26,17 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - [done] Tests: `tests/db-check.mjs` (old + fresh DB, migrations twice), `tests/api-phase1.mjs` (96 checks: 401/403/400/success), `tests/ui-phase1.mjs` (69 checks desktop+mobile), smoke 3 langs × 3 sizes
 - [done] Bugs found by tests and fixed: website doc checklist crashed when ticking (`$` vs `$$`); admin bill form was 816 px wide on phones (grid column without `min-width:0` + 760 px payments table)
 
-## Phase 2 – Image tools
-- [todo] Hard rule 7 for all existing image tools
-- [todo] Increase KB, crop/rotate/flip/B&W, resize cm/inch + DPI, photo+sign, Aadhaar mask (image + PDF), OCR (Tesseract local, lazy)
+## Phase 2 – Image tools (commit "Phase 2")
+- [done] Hard rule 7 for all existing image tools: shared loader `js/imgkit.js` (format sniffing, HEIC/TIFF/PDF/other → friendly 3-language message under the drop zone, decode + shrink in a Web Worker `js/img-worker.js` with OffscreenCanvas, main-thread fallback, busy state). Image compress now outputs JPG/PNG only (WEBP output removed per rule 7).
+- [done] Increase KB (best quality under target, then JPEG comment padding to just under the target)
+- [done] Crop (drag box / corners, ratios free · 1:1 · passport · 4:3) / rotate / flip / grey / B&W / brightness, JPG or PNG
+- [done] Resize by cm / mm / inch with DPI written into the file (JFIF density for JPG, pHYs for PNG)
+- [done] Photo + signature in one image (side by side or stacked, max KB)
+- [done] Aadhaar mask: image or PDF (pdf.js rasterizes up to 10 pages), drag black boxes, undo, output JPG/PNG/PDF
+- [done] OCR: tesseract.js 7 + core 7 (LSTM builds) + tessdata_fast mar/hin/eng vendored in `js/vendor/tesseract/`, loaded only on click, progress bar
+- [skipped] Background remover (spec says skip)
+- [done] Tests: `tests/make-fixtures.mjs` (real files incl. 6000×4000 19 MB JPEG, PNG with alpha, WEBP, BMP, GIF, fake HEIC, PDF, OCR image), `tests/ui-phase2.mjs` (desktop 41 + mobile 38 checks, 3-language errors), smoke now opens every tool at 3 sizes × 3 languages
+- [done] Bugs found and fixed: crop box covering the whole photo could not be redrawn by dragging; 4 old tools (GST, interest, EMI, days) overflowed on 360–390 px phones (grid children without min-width:0)
 
 ## Phase 3 – Security
 - [todo] Login rate limit + lockout · optional TOTP 2FA · re-check all admin routes
@@ -63,3 +71,5 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - Backup does not include staff PIN hashes. Media is downloaded separately in pages of 5.
 - UPI QR on receipt uses only the UPI ID from settings; no ID → no QR.
 - Callback form: 3 requests per IP per day (hashed IP), links blocked.
+- Tool-specific strings live in `js/i18n-tools.js` (same I18N object, 3 languages) so the home page does not download them; tool names/descriptions stay in `i18n.js`. New tool modules (`js/tools-*.js`) add their own sections into `#moreTools` and use helpers exposed by `tools.js` as `window.VYT`.
+- OCR: tesseract's WASM engine prints "Warning: Parameter not found …" via console.error inside its own worker while loading the fast language data. This is harmless third-party output; tests ignore exactly that message.

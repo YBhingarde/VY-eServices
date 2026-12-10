@@ -84,7 +84,7 @@ Object.assign(I18N.en, {
 // ===== Strings for tools 12-17 =====
 Object.assign(I18N.mr, {
   'ps.sub': 'एका फोटोपासून प्रिंटसाठी तयार पासपोर्ट फोटोंची शीट. कोणत्याही studio मध्ये 4×6 वर प्रिंट करा.', 'ps.size': 'फोटो size', 'ps.paper': 'कागद', 'ps.cut': 'कापण्यासाठी रेषा', 'ps.n': '{n} फोटो', 'ps.print': 'प्रिंट करताना 100% scale (Actual size) निवडा',
-  'ic.sub': 'फोटोचा KB कमी करा किंवा JPG / PNG / WEBP मध्ये बदला.', 'ic.fmt': 'Format', 'ic.maxkb': 'कमाल KB (optional)', 'ic.maxw': 'कमाल रुंदी px (optional)', 'ic.go': 'Compress करा',
+  'ic.sub': 'फोटोचा KB कमी करा किंवा JPG / PNG मध्ये बदला.', 'ic.fmt': 'Format', 'ic.maxkb': 'कमाल KB (optional)', 'ic.maxw': 'कमाल रुंदी px (optional)', 'ic.go': 'Compress करा',
   'pj.sub': 'PDF चे प्रत्येक पान JPG फोटो म्हणून download करा.', 'pj.go': 'JPG बनवा', 'pj.page': 'पान',
   'sp.sub': 'PDF मधून हवी ती पाने वेगळी काढा, आणि गरज असेल तर फिरवा.', 'sp.pages': 'पाने (उदा. 1-3, 5). रिकामे ठेवले तर सर्व', 'sp.rot': 'पाने फिरवा', 'sp.r0': 'फिरवू नका', 'sp.go': 'नवीन PDF बनवा', 'sp.bad': 'पानांचे क्रमांक तपासा',
   'gs.amt': 'रक्कम (₹)', 'gs.rate': 'GST दर (%)', 'gs.mode': 'प्रकार', 'gs.add': 'GST जोडा (रक्कम GST शिवाय)', 'gs.rm': 'GST काढा (रक्कम GST सह)', 'gs.base': 'मूळ रक्कम', 'gs.total': 'एकूण',
@@ -92,7 +92,7 @@ Object.assign(I18N.mr, {
 });
 Object.assign(I18N.hi, {
   'ps.sub': 'एक फोटो से प्रिंट के लिए तैयार पासपोर्ट फोटो शीट. किसी भी studio में 4×6 पर प्रिंट करें.', 'ps.size': 'फोटो साइज़', 'ps.paper': 'कागज़', 'ps.cut': 'काटने के लिए रेखाएँ', 'ps.n': '{n} फोटो', 'ps.print': 'प्रिंट करते समय 100% scale (Actual size) चुनें',
-  'ic.sub': 'फोटो का KB कम करें या JPG / PNG / WEBP में बदलें.', 'ic.fmt': 'Format', 'ic.maxkb': 'अधिकतम KB (optional)', 'ic.maxw': 'अधिकतम चौड़ाई px (optional)', 'ic.go': 'Compress करें',
+  'ic.sub': 'फोटो का KB कम करें या JPG / PNG में बदलें.', 'ic.fmt': 'Format', 'ic.maxkb': 'अधिकतम KB (optional)', 'ic.maxw': 'अधिकतम चौड़ाई px (optional)', 'ic.go': 'Compress करें',
   'pj.sub': 'PDF का हर पेज JPG फोटो के रूप में download करें.', 'pj.go': 'JPG बनाएँ', 'pj.page': 'पेज',
   'sp.sub': 'PDF से ज़रूरी पेज अलग निकालें, और ज़रूरत हो तो घुमाएँ.', 'sp.pages': 'पेज (जैसे 1-3, 5). खाली छोड़ें तो सभी', 'sp.rot': 'पेज घुमाएँ', 'sp.r0': 'न घुमाएँ', 'sp.go': 'नई PDF बनाएँ', 'sp.bad': 'पेज नंबर जाँचें',
   'gs.amt': 'राशि (₹)', 'gs.rate': 'GST दर (%)', 'gs.mode': 'प्रकार', 'gs.add': 'GST जोड़ें (राशि GST के बिना)', 'gs.rm': 'GST हटाएँ (राशि GST सहित)', 'gs.base': 'मूल राशि', 'gs.total': 'कुल',
@@ -100,7 +100,7 @@ Object.assign(I18N.hi, {
 });
 Object.assign(I18N.en, {
   'ps.sub': 'Turn one photo into a print-ready sheet of passport photos. Print it on 4×6 at any studio.', 'ps.size': 'Photo size', 'ps.paper': 'Paper', 'ps.cut': 'Cutting guides', 'ps.n': '{n} photos', 'ps.print': 'Print at 100% scale (Actual size)',
-  'ic.sub': 'Reduce an image\'s size in KB or convert it to JPG / PNG / WEBP.', 'ic.fmt': 'Format', 'ic.maxkb': 'Max KB (optional)', 'ic.maxw': 'Max width px (optional)', 'ic.go': 'Compress',
+  'ic.sub': 'Reduce an image\'s size in KB or convert it to JPG / PNG.', 'ic.fmt': 'Format', 'ic.maxkb': 'Max KB (optional)', 'ic.maxw': 'Max width px (optional)', 'ic.go': 'Compress',
   'pj.sub': 'Download every page of a PDF as a JPG image.', 'pj.go': 'Make JPGs', 'pj.page': 'Page',
   'sp.sub': 'Extract the pages you need from a PDF and rotate them if needed.', 'sp.pages': 'Pages (e.g. 1-3, 5). Leave empty for all', 'sp.rot': 'Rotate pages', 'sp.r0': 'Don\'t rotate', 'sp.go': 'Make new PDF', 'sp.bad': 'Check the page numbers',
   'gs.amt': 'Amount (₹)', 'gs.rate': 'GST rate (%)', 'gs.mode': 'Mode', 'gs.add': 'Add GST (amount excludes GST)', 'gs.rm': 'Remove GST (amount includes GST)', 'gs.base': 'Base amount', 'gs.total': 'Total',
@@ -145,7 +145,6 @@ Object.assign(I18N.en, {
   const todayISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
   const toast = (m) => { const el = $('#toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2400); };
   const toBlob = (c, q, type = 'image/jpeg') => new Promise((r) => c.toBlob(r, type, q));
-  const loadImg = (file) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(file); });
   const scripts = {};
   const loadScript = (src) => scripts[src] || (scripts[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }));
   const pdfLib = () => loadScript('js/vendor/pdf-lib.min.js').then(() => window.PDFLib);
@@ -162,6 +161,17 @@ Object.assign(I18N.en, {
     ['dragover', 'dragenter'].forEach((ev) => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.add('over'); }));
     ['dragleave', 'drop'].forEach((ev) => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.remove('over'); }));
     z.addEventListener('drop', (e) => onFiles([...e.dataTransfer.files]));
+  }
+  // Show / clear a friendly error under a drop zone (HEIC, PDF, broken file…)
+  function dropErr(input, msg) {
+    const z = input.closest('.drop'); let e = z.nextElementSibling;
+    if (!e || !e.classList.contains('drop-err')) { if (!msg) return; e = document.createElement('div'); e.className = 'drop-err'; e.setAttribute('role', 'alert'); z.after(e); }
+    e.hidden = !msg; e.innerHTML = msg ? '<i class="ti ti-alert-triangle"></i> ' + esc(msg) : '';
+  }
+  // Load a picked photo with the shared loader (worker decode, size cap, friendly errors)
+  async function pickImg(file, input, opts = {}) {
+    try { const im = await VYImg.load(file, { el: input, ...opts }); dropErr(input, ''); return im; }
+    catch (e) { if (!e.code) console.error(e); dropErr(input, VYImg.msg(e)); return null; }
   }
   // Encode canvas to a JPEG within minB–maxB bytes (shrinks dimensions if needed)
   async function encodeUnder(draw, w, h, minB, maxB) {
@@ -205,7 +215,7 @@ Object.assign(I18N.en, {
   let rzImg = null, rzRot = 0;
   const rzPreset = (p) => { const P = RZ[p]; if (!P) return; $('#rzW').value = P.w; $('#rzH').value = P.h; $('#rzMin').value = P.min; $('#rzMax').value = P.max; $('#rzFit').checked = P.fit; };
   $('#rzPreset').addEventListener('change', (e) => { rzPreset(e.target.value); rzGo(); }); rzPreset('photo');
-  dropZone($('#rzFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; rzImg = await loadImg(f[0]); rzRot = 0; rzGo(); });
+  dropZone($('#rzFile'), async (f) => { const im = await pickImg(f[0], $('#rzFile')); if (!im) return; rzImg = im; rzRot = 0; rzGo(); });
   $('#rzRot').addEventListener('click', () => { rzRot = (rzRot + 90) % 360; rzGo(); });
   function srcCanvas(img, rot) { // rotated source canvas
     const c = document.createElement('canvas'), sw = rot % 180 ? img.height : img.width, sh = rot % 180 ? img.width : img.height;
@@ -230,7 +240,7 @@ Object.assign(I18N.en, {
 
   // =============== 2. Signature cleaner ===============
   let sgImg = null;
-  dropZone($('#sgFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; sgImg = await loadImg(f[0]); sgGo(); });
+  dropZone($('#sgFile'), async (f) => { const im = await pickImg(f[0], $('#sgFile')); if (!im) return; sgImg = im; sgGo(); });
   ['sgThr', 'sgInk', 'sgOut', 'sgMax'].forEach((id) => $('#' + id).addEventListener('input', () => { $('#sgThrV').textContent = $('#sgThr').value; sgGo(); }));
   function otsu(hist, total) {
     let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
@@ -270,7 +280,7 @@ Object.assign(I18N.en, {
   // =============== 3. Name & date on photo ===============
   let ndImg = null;
   $('#ndDate').value = todayISO();
-  dropZone($('#ndFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; ndImg = await loadImg(f[0]); ndGo(); });
+  dropZone($('#ndFile'), async (f) => { const im = await pickImg(f[0], $('#ndFile')); if (!im) return; ndImg = im; ndGo(); });
   ['ndName', 'ndDate', 'ndSize', 'ndMax'].forEach((id) => $('#' + id).addEventListener('input', () => ndGo()));
   let ndT;
   function ndGo() {
@@ -318,7 +328,15 @@ Object.assign(I18N.en, {
   // =============== 4. Images → PDF ===============
   const ipFiles = [];
   const ipRender = fileList($('#ipList'), ipFiles, true, () => { $('#ipDl').hidden = true; });
-  dropZone($('#ipFile'), (fs) => { fs.filter((f) => f.type.startsWith('image/')).forEach((file) => ipFiles.push({ file, url: URL.createObjectURL(file) })); ipRender(); });
+  dropZone($('#ipFile'), async (fs) => {
+    let bad = null;
+    for (const file of fs) {
+      const k = await VYImg.sniff(file);
+      if (['heic', 'tiff', 'pdf'].includes(k) || (k === 'unknown' && !/^image\//.test(file.type))) { bad = { code: k === 'unknown' ? 'type' : k }; continue; }
+      ipFiles.push({ file, url: URL.createObjectURL(file) });
+    }
+    dropErr($('#ipFile'), bad ? VYImg.msg(bad) : ''); ipRender();
+  });
   $('#ipGo').addEventListener('click', async () => {
     if (!ipFiles.length) return toast(t('ip.none'));
     const btn = $('#ipGo'); btn.disabled = true;
@@ -327,7 +345,7 @@ Object.assign(I18N.en, {
       const Q = { high: [2200, 0.9], med: [1600, 0.75], low: [1100, 0.6] }[$('#ipQ').value], a4 = $('#ipPage').value === 'a4';
       for (let i = 0; i < ipFiles.length; i++) {
         setProg('#ipProg', i / ipFiles.length);
-        const img = await loadImg(ipFiles[i].file), k = Math.min(1, Q[0] / Math.max(img.width, img.height));
+        const img = await VYImg.load(ipFiles[i].file, { maxSide: Q[0] }), k = Math.min(1, Q[0] / Math.max(img.width, img.height));
         const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
         const jpg = await doc.embedJpg(await (await toBlob(c, Q[1])).arrayBuffer());
@@ -472,7 +490,7 @@ Object.assign(I18N.en, {
 
   // =============== 12. Passport photo sheet ===============
   let psImg = null;
-  dropZone($('#psFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; psImg = await loadImg(f[0]); psGo(); });
+  dropZone($('#psFile'), async (f) => { const im = await pickImg(f[0], $('#psFile')); if (!im) return; psImg = im; psGo(); });
   ['psSize', 'psPaper', 'psCut'].forEach((id) => $('#' + id).addEventListener('input', () => psGo()));
   async function psGo() {
     if (!psImg) return;
@@ -501,7 +519,7 @@ Object.assign(I18N.en, {
 
   // =============== 13. Image compress / convert ===============
   let icFile = null, icImg = null;
-  dropZone($('#icFile'), async (f) => { if (!f[0].type.startsWith('image/')) return; icFile = f[0]; icImg = await loadImg(f[0]); $('#icB').textContent = kb(icFile.size); icGo(); });
+  dropZone($('#icFile'), async (f) => { const im = await pickImg(f[0], $('#icFile'), { maxSide: 6000 }); if (!im) return; icFile = f[0]; icImg = im; $('#icB').textContent = kb(icFile.size); icGo(); });
   $('#icGo').addEventListener('click', () => icGo());
   async function icGo() {
     if (!icImg) return toast(t('rz.nofile'));
@@ -527,7 +545,7 @@ Object.assign(I18N.en, {
     $('#icA').textContent = kb(b.size); $('#icRes').hidden = false;
     const pct = Math.round((1 - b.size / icFile.size) * 100);
     $('#icMeta').innerHTML = `<span>${c.width} × ${c.height} px</span><span class="${pct > 0 ? 'ok' : 'warn'}">${pct > 0 ? '−' + pct : '+' + -pct}%</span>`;
-    const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[type];
+    const ext = type === 'image/png' ? 'png' : 'jpg';
     setDl($('#icDl'), b, icFile.name.replace(/\.[^.]+$/, '') + '-compressed.' + ext);
   }
 
@@ -736,5 +754,7 @@ Object.assign(I18N.en, {
     $('#waFloat').href = hello; $('#ctaWa').href = hello;
     renderPicker(); openTool(location.hash.slice(1)); pct(); days(); land();
   });
-  applyLang();
+  window.VYT = { $, $$, esc, kb, rs, toast, toBlob, setDl, dropZone, dropErr, pickImg, drawFit, srcCanvas, encodeUnder, showResult, setProg, fileList, pdfJs, pdfLib, loadScript, todayISO, isPdf, openTool };
+  // Extra tool modules (loaded after this file) add their sections first, then everything is translated once
+  document.addEventListener('DOMContentLoaded', () => applyLang());
 })();

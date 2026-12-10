@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tools.css">
   <style>
     .t-hero { text-align: center; padding: 34px 0 10px; }
     .t-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--navy); line-height: 1.15; }
@@ -311,7 +312,7 @@
         <p class="lead" data-i18n="ic.sub"></p>
         <label class="drop"><i class="ti ti-photo-down"></i><b data-i18n="rz.pick"></b><small data-i18n="tp.local"></small><input type="file" id="icFile" accept="image/*" hidden></label>
         <div class="three">
-          <div class="field"><label data-i18n="ic.fmt"></label><select class="input" id="icFmt"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select></div>
+          <div class="field"><label data-i18n="ic.fmt"></label><select class="input" id="icFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
           <div class="field"><label data-i18n="ic.maxkb"></label><input class="input" type="number" id="icKb" min="5" placeholder="100"></div>
           <div class="field"><label data-i18n="ic.maxw"></label><input class="input" type="number" id="icW" min="50" placeholder="1600"></div>
         </div>
@@ -441,6 +442,9 @@
       </div>
     </section>
 
+    <!-- Extra tools are added here by js/tools-*.js -->
+    <div id="moreTools"></div>
+
     <div class="cta-box glass">
       <div><b data-i18n="tp.need"></b><div style="color:var(--muted)" data-i18n="tp.needd"></div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="ctaRv"><i class="ti ti-star"></i><span data-i18n="rv.give"></span></button><a class="btn btn-wa" id="ctaWa" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="hero.cta1"></span></a></div>
@@ -453,8 +457,11 @@
 
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/i18n-tools.js"></script>
   <script src="js/review.js"></script>
   <script src="js/vendor/qrcode.js"></script>
+  <script src="js/imgkit.js"></script>
   <script src="js/tools.js"></script>
+  <script src="js/tools-img.js"></script>
 </body>
 </html>

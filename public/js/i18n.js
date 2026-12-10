@@ -209,6 +209,12 @@ Object.assign(I18N.mr, {
   'tl.percent': 'टक्केवारी / CGPA', 'tl.percent.d': 'गुण → %, CGPA → %',
   'tl.emi': 'EMI कॅल्क्युलेटर', 'tl.emi.d': 'कर्जाचा हप्ता आणि व्याज',
   'tl.days': 'दिवस मोजा', 'tl.days.d': 'दोन तारखांमधील दिवस',
+  'tl.kbup': 'फोटोचा KB वाढवा', 'tl.kbup.d': '"किमान KB" अट पूर्ण करा',
+  'tl.imgedit': 'Crop / फिरवा / B&W', 'tl.imgedit.d': 'फोटो कापा, फिरवा, काळा-पांढरा',
+  'tl.dpi': 'सेमी / इंच मध्ये फोटो', 'tl.dpi.d': 'cm, mm, inch + DPI',
+  'tl.photosign': 'फोटो + सही एकत्र', 'tl.photosign.d': 'एकाच image मध्ये दोन्ही',
+  'tl.aadhaar': 'Aadhaar mask करा', 'tl.aadhaar.d': 'पहिले 8 अंक लपवा',
+  'tl.ocr': 'फोटोतून Text (OCR)', 'tl.ocr.d': 'मराठी, हिंदी, English text काढा',
   'tl.qr': 'QR Code बनवा', 'tl.qr.d': 'Link, UPI, text साठी QR',
 });
 Object.assign(I18N.hi, {
@@ -249,6 +255,12 @@ Object.assign(I18N.hi, {
   'tl.percent': 'प्रतिशत / CGPA', 'tl.percent.d': 'अंक → %, CGPA → %',
   'tl.emi': 'EMI कैलकुलेटर', 'tl.emi.d': 'लोन की किस्त और ब्याज',
   'tl.days': 'दिन गिनें', 'tl.days.d': 'दो तारीखों के बीच दिन',
+  'tl.kbup': 'फोटो का KB बढ़ाएँ', 'tl.kbup.d': '"न्यूनतम KB" शर्त पूरी करें',
+  'tl.imgedit': 'Crop / घुमाएँ / B&W', 'tl.imgedit.d': 'फोटो काटें, घुमाएँ, श्वेत-श्याम',
+  'tl.dpi': 'सेमी / इंच में फोटो', 'tl.dpi.d': 'cm, mm, inch + DPI',
+  'tl.photosign': 'फोटो + सिग्नेचर एक साथ', 'tl.photosign.d': 'एक ही image में दोनों',
+  'tl.aadhaar': 'Aadhaar mask करें', 'tl.aadhaar.d': 'पहले 8 अंक छिपाएँ',
+  'tl.ocr': 'फोटो से Text (OCR)', 'tl.ocr.d': 'मराठी, हिंदी, English text निकालें',
   'tl.qr': 'QR Code बनाएँ', 'tl.qr.d': 'Link, UPI, text के लिए QR',
 });
 Object.assign(I18N.en, {
@@ -289,6 +301,12 @@ Object.assign(I18N.en, {
   'tl.percent': 'Percentage / CGPA', 'tl.percent.d': 'Marks → %, CGPA → %',
   'tl.emi': 'EMI calculator', 'tl.emi.d': 'Loan EMI and interest',
   'tl.days': 'Count days', 'tl.days.d': 'Days between two dates',
+  'tl.kbup': 'Increase photo KB', 'tl.kbup.d': 'Meet a "minimum KB" rule',
+  'tl.imgedit': 'Crop / rotate / B&W', 'tl.imgedit.d': 'Crop, rotate, flip, black & white',
+  'tl.dpi': 'Photo in cm / inch', 'tl.dpi.d': 'cm, mm, inch + DPI',
+  'tl.photosign': 'Photo + signature', 'tl.photosign.d': 'Both in one image',
+  'tl.aadhaar': 'Mask Aadhaar', 'tl.aadhaar.d': 'Hide the first 8 digits',
+  'tl.ocr': 'Photo to text (OCR)', 'tl.ocr.d': 'Marathi, Hindi, English text',
   'tl.qr': 'QR Code maker', 'tl.qr.d': 'QR for link, UPI, text',
 });
 
@@ -315,6 +333,12 @@ const TOOLS = [
   { id: 'emi', cat: 'calc', icon: 'ti-calculator', c: '#12A150,#0B7A3B' },
   { id: 'days', cat: 'calc', icon: 'ti-calendar-time', c: '#5B3FD9,#3E25B0' },
   { id: 'qr', cat: 'text', icon: 'ti-qrcode', c: '#0A2463,#163C8C' },
+  { id: 'kbup', cat: 'photo', icon: 'ti-photo-up', c: '#12A150,#0B7A3B' },
+  { id: 'imgedit', cat: 'photo', icon: 'ti-crop', c: '#DB2777,#9D174D' },
+  { id: 'dpi', cat: 'photo', icon: 'ti-ruler-2', c: '#0A2463,#163C8C' },
+  { id: 'photosign', cat: 'photo', icon: 'ti-layout-columns', c: '#FF7A00,#E85D00' },
+  { id: 'aadhaar', cat: 'photo', icon: 'ti-eye-off', c: '#5B3FD9,#3E25B0' },
+  { id: 'ocr', cat: 'text', icon: 'ti-text-scan-2', c: '#1E6BFF,#0A4BD6' },
 ];
 
 // ===== Call-back form, service document checklist, rate card =====

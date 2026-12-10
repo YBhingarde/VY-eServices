@@ -1,0 +1,3 @@
+tesseract.js 7.0.0 and tesseract.js-core 7.0.0: Apache License 2.0 (https://github.com/naptha/tesseract.js)
+Language data from tesseract-ocr/tessdata_fast (mar, hin, eng): Apache License 2.0 (https://github.com/tesseract-ocr/tessdata_fast)
+Loaded only when the OCR tool is used.

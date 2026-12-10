@@ -46,6 +46,12 @@ for (const [vname, vp] of Object.entries(VIEWS)) {
       if (r.status() !== 200) problems.push(`${label} status ${r.status()}`);
       await page.waitForTimeout(400);
       const hs = await hscroll(page); if (hs > 1) problems.push(`${label} horizontal scroll ${hs}px`);
+      if (p === '/tools') { // open every tool and check its layout too
+        for (const id of await page.evaluate(() => TOOLS.map((x) => x.id))) {
+          await page.evaluate((x) => VYT.openTool(x), id); await page.waitForTimeout(60);
+          const h2 = await hscroll(page); if (h2 > 1) problems.push(`${label}#${id} horizontal scroll ${h2}px`);
+        }
+      }
       page.removeAllListeners('console'); page.removeAllListeners('pageerror'); page.removeAllListeners('response');
     }
     // Admin (desktop + mobile only, one language is enough for the Marathi admin UI, but run all to catch errors)
