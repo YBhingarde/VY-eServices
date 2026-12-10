@@ -295,3 +295,9 @@ table.tbl tr.tot td { background: rgba(255,122,0,.07); }
 #ccBox textarea.mono { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; line-height: 1.5; resize: vertical; width: 100%; }
 #ccBox .chk-l { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-weight: 600; font-size: .9rem; }
 #ccBox code { font-size: .78rem; }
+
+/* Phase 5: tool usage bars, content page */
+.us-bar { height: 8px; border-radius: 99px; background: rgba(10,36,99,.08); overflow: hidden; }
+.us-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--orange), #FF4D00); }
+#poKind { flex-wrap: wrap; }
+.po-elig[hidden] { display: none; }

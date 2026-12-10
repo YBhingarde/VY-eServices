@@ -1,0 +1,20 @@
+{
+  "name": "VY E-Services",
+  "short_name": "VY E-Services",
+  "description": "घरबसल्या ऑनलाईन सेवा: भरती अर्ज, PAN, Udyam, DSC आणि मोफत टूल्स",
+  "lang": "mr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F7FD",
+  "theme_color": "#0A2463",
+  "icons": [
+    { "src": "/images/logo/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/logo/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/images/logo/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "टूल्स / Tools", "url": "/tools" },
+    { "name": "भरती / Jobs", "url": "/bharti" }
+  ]
+}

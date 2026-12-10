@@ -280,7 +280,7 @@ window.VYA = window.VYA || { pages: {}, role: 'admin' };
     $('#bhList').innerHTML = BHS.length ? BHS.map((b) => `<div class="item" data-id="${b.id}">
         <label class="switch" title="Website वर दाखवा"><input type="checkbox" data-toggle ${b.active ? 'checked' : ''}><span></span></label>
         <div class="grow"><b>${esc(b.title_mr)}</b><small>${b.posts ? 'जागा ' + esc(b.posts) + ' · ' : ''}${b.last_date ? 'शेवटची तारीख ' + dmy(b.last_date) : ''}</small></div>
-        <div class="acts"><button data-edit title="Edit / Banner"><i class="ti ti-edit"></i></button><button data-del class="del" title="Delete"><i class="ti ti-trash"></i></button></div>
+        <div class="acts"><a href="${esc(b.url || '')}" target="_blank" rel="noopener" title="Website page"><i class="ti ti-external-link"></i></a><button data-edit title="Edit / Banner"><i class="ti ti-edit"></i></button><button data-del class="del" title="Delete"><i class="ti ti-trash"></i></button></div>
       </div>`).join('') : '<div style="color:var(--muted)">अजून भरती नाही</div>';
     redraw();
   }

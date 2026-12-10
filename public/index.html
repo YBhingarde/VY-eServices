@@ -11,6 +11,7 @@
   <meta property="og:image" content="images/banners/services-banner.jpg">
   <link rel="icon" href="images/logo/favicon.png">
   <link rel="apple-touch-icon" href="images/logo/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" as="image" href="images/hero/yash.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +42,7 @@
         <a href="#about" data-i18n="nav.about">आमच्याबद्दल</a>
       </nav>
       <div class="hdr-tools">
+        <button type="button" class="btn btn-ghost btn-sm pwa-btn" id="pwaBtn" hidden><i class="ti ti-download"></i><span data-i18n="pwa.install"></span></button>
         <span class="status-dot hide-sm" id="onlineDot"><span></span></span>
         <div class="seg" role="group" aria-label="Language">
           <button data-lang-btn="mr">मरा</button><button data-lang-btn="hi">हिं</button><button data-lang-btn="en">EN</button>
@@ -132,6 +134,7 @@
       <div class="grid bh-grid" id="bhGrid">
         <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
       </div>
+      <div class="bh-more"><a class="btn btn-navy btn-sm" href="/tools#elig"><i class="ti ti-user-check"></i><span data-i18n="tl.elig"></span></a><a class="btn btn-ghost btn-sm" href="/bharti"><i class="ti ti-list"></i><span data-i18n="bh.all"></span></a><a class="btn btn-ghost btn-sm" href="/yojana"><i class="ti ti-building-bank"></i><span data-i18n="nav.yojana"></span></a><a class="btn btn-ghost btn-sm" href="/links"><i class="ti ti-link"></i><span data-i18n="nav.links"></span></a></div>
     </section>
 
     <!-- ===== Services ===== -->
@@ -268,6 +271,7 @@
   <footer class="container">
     <img src="images/logo/vy-logo.png" alt="VY E-Services" width="67" height="46">
     <div data-i18n="tagline"></div>
+    <nav class="ft-links"><a href="/bharti" data-i18n="nav.bharti"></a><a href="/yojana" data-i18n="nav.yojana"></a><a href="/blog" data-i18n="nav.blog"></a><a href="/links" data-i18n="nav.links"></a><a href="/tools#elig" data-i18n="tl.elig"></a></nav>
     <div>© <span id="yr"></span> VY E-Services · <span data-i18n="footer.rights"></span></div>
     <div class="dev-line"><span data-i18n="footer.dev"></span> <a href="https://yashbhingarde.vercel.app/" target="_blank" rel="noopener">Yash Bhingarde</a></div>
   </footer>
@@ -321,5 +325,6 @@
   <script src="js/i18n.js"></script>
   <script src="js/review.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

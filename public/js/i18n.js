@@ -230,6 +230,7 @@ Object.assign(I18N.mr, {
   'tl.casecv': 'Case converter', 'tl.casecv.d': 'UPPER / lower / Title',
   'tl.dedupe': 'Duplicate ओळी काढा', 'tl.dedupe.d': 'यादी स्वच्छ करा',
   'tl.walink': 'WhatsApp link बनवा', 'tl.walink.d': 'नंबर save न करता chat',
+  'tl.elig': 'मी पात्र आहे का?', 'tl.elig.d': 'भरती आणि योजनांची पात्रता', 'nav.yojana': 'योजना', 'nav.blog': 'ब्लॉग', 'nav.links': 'महत्त्वाच्या लिंक', 'bh.all': 'सर्व भरती पहा', 'pwa.install': 'App इंस्टॉल करा',
   'tl.upiqr': 'UPI QR (रकमेसह)', 'tl.upiqr.d': 'ठराविक रकमेचा QR',
   'tl.qr': 'QR Code बनवा', 'tl.qr.d': 'Link, UPI, text साठी QR',
 });
@@ -292,6 +293,7 @@ Object.assign(I18N.hi, {
   'tl.casecv': 'Case converter', 'tl.casecv.d': 'UPPER / lower / Title',
   'tl.dedupe': 'Duplicate पंक्तियाँ हटाएँ', 'tl.dedupe.d': 'सूची साफ़ करें',
   'tl.walink': 'WhatsApp link बनाएँ', 'tl.walink.d': 'नंबर save किए बिना chat',
+  'tl.elig': 'क्या मैं पात्र हूँ?', 'tl.elig.d': 'भर्ती और योजनाओं की पात्रता', 'nav.yojana': 'योजना', 'nav.blog': 'ब्लॉग', 'nav.links': 'ज़रूरी लिंक', 'bh.all': 'सभी भर्ती देखें', 'pwa.install': 'App इंस्टॉल करें',
   'tl.upiqr': 'UPI QR (राशि सहित)', 'tl.upiqr.d': 'तय राशि का QR',
   'tl.qr': 'QR Code बनाएँ', 'tl.qr.d': 'Link, UPI, text के लिए QR',
 });
@@ -354,6 +356,7 @@ Object.assign(I18N.en, {
   'tl.casecv': 'Case converter', 'tl.casecv.d': 'UPPER / lower / Title',
   'tl.dedupe': 'Remove duplicate lines', 'tl.dedupe.d': 'Clean up a list',
   'tl.walink': 'WhatsApp link maker', 'tl.walink.d': 'Chat without saving the number',
+  'tl.elig': 'Am I eligible?', 'tl.elig.d': 'Eligibility for jobs and schemes', 'nav.yojana': 'Schemes', 'nav.blog': 'Blog', 'nav.links': 'Important links', 'bh.all': 'See all jobs', 'pwa.install': 'Install app',
   'tl.upiqr': 'UPI QR with amount', 'tl.upiqr.d': 'QR for a fixed amount',
   'tl.qr': 'QR Code maker', 'tl.qr.d': 'QR for link, UPI, text',
 });
@@ -387,6 +390,7 @@ const TOOLS = [
   { id: 'photosign', cat: 'photo', icon: 'ti-layout-columns', c: '#FF7A00,#E85D00' },
   { id: 'aadhaar', cat: 'photo', icon: 'ti-eye-off', c: '#5B3FD9,#3E25B0' },
   { id: 'ocr', cat: 'text', icon: 'ti-text-scan-2', c: '#1E6BFF,#0A4BD6' },
+  { id: 'elig', cat: 'calc', icon: 'ti-checklist', c: '#0A2463,#2C5BD8' },
   { id: 'bhartiage', cat: 'calc', icon: 'ti-user-check', c: '#0E9F6E,#047857' },
   { id: 'invest', cat: 'calc', icon: 'ti-chart-line', c: '#12A150,#0B7A3B' },
   { id: 'tax', cat: 'calc', icon: 'ti-receipt-2', c: '#0A2463,#163C8C' },

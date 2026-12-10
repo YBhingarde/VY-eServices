@@ -80,3 +80,14 @@ details.ded summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .pk-bar .chip em { font-style: normal; opacity: .7; margin-left: 4px; font-size: .78rem; }
 .picker { margin-top: 12px !important; }
 .pk-none { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 14px; }
+
+/* Eligibility checker */
+.el-out .el-age { font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.el-grp { border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.85); padding: 8px 12px; margin-top: 8px; }
+.el-grp summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+.el-grp.good summary { color: var(--green); }
+.el-grp.bad summary { color: #B4232A; }
+.el-grp ul { list-style: none; padding: 6px 0 0; display: grid; gap: 6px; }
+.el-grp li { min-width: 0; overflow-wrap: anywhere; }
+.el-grp li a { font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.el-grp .why { display: block; color: var(--muted); }

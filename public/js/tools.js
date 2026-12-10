@@ -216,12 +216,18 @@ Object.assign(I18N.en, {
     $('#picker').innerHTML = list.map((x) => `<button class="pk glass ${x.id === cur ? 'active' : ''}" data-id="${x.id}"><span class="ic" style="background:linear-gradient(135deg,${x.c})"><i class="ti ${x.icon}"></i></span>${esc(t('tl.' + x.id))}</button>`).join('') || `<div class="pk-none">${esc(t('tp.none'))}</div>`;
     TOOLS.forEach((x) => { const ic = $(`[data-tool="${x.id}"] h2 .ic`); if (ic) { ic.style.background = `linear-gradient(135deg,${x.c})`; ic.innerHTML = `<i class="ti ${x.icon}"></i>`; } });
   }
+  const pinged = new Set();
+  function ping(id) { // usage counter: once per tool per visit, never blocks anything
+    if (pinged.has(id)) return; pinged.add(id);
+    try { const body = JSON.stringify({ tool: id }); if (!(navigator.sendBeacon && navigator.sendBeacon('/api/usage', body))) fetch('/api/usage', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch (e) { /* ignore */ }
+  }
   function openTool(id, scroll) {
-    if (!TOOLS.some((x) => x.id === id)) id = 'resize';
+    if (TOOLS.some((x) => x.id === id)) ping(id); else id = 'resize';
     $$('[data-tool]').forEach((s) => (s.hidden = s.dataset.tool !== id));
     $$('#picker .pk').forEach((b) => b.classList.toggle('active', b.dataset.id === id));
     if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
     if (scroll) $(`[data-tool="${id}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.dispatchEvent(new CustomEvent('toolopen', { detail: id }));
   }
   $('#picker').addEventListener('click', (e) => { const b = e.target.closest('.pk'); if (b) openTool(b.dataset.id, true); });
   addEventListener('hashchange', () => openTool(location.hash.slice(1), true));

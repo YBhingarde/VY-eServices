@@ -58,6 +58,7 @@
         <button data-page="cash" data-tip="कॅश बुक" data-admin><i class="ti ti-notebook"></i><span>रोजचे कॅश बुक</span></button>
         <small class="side-sec" data-admin><span>Website</span></small>
         <button data-page="bharti" data-tip="भरती + Banner" data-admin><i class="ti ti-speakerphone"></i><span>भरती + Banner</span></button>
+        <button data-page="content" data-tip="योजना / ब्लॉग / लिंक" data-admin><i class="ti ti-article"></i><span>योजना / ब्लॉग / लिंक</span></button>
         <button data-page="services" data-tip="सेवा" data-admin><i class="ti ti-apps"></i><span>सेवा + कागदपत्रे</span></button>
         <button data-page="reviews" data-tip="Reviews" data-admin><i class="ti ti-message-star"></i><span>Reviews</span><em class="side-badge" id="bdgRv" hidden></em></button>
         <small class="side-sec" data-admin><span>System</span></small>
@@ -199,6 +200,11 @@
                 <div class="f"><label>कागदपत्रे (हिंदी)</label><textarea class="input" name="docs_hi"></textarea></div>
                 <div class="f"><label>Documents (English)</label><textarea class="input" name="docs_en"></textarea></div>
                 <div class="f full"><label>अधिकृत वेबसाईट लिंक</label><input class="input" name="official_link" placeholder="https://..."></div>
+                <div class="f full"><b class="sec-t" style="margin:4px 0 0"><i class="ti ti-user-check"></i> पात्रता (optional) — website वरच्या "मी पात्र आहे का?" टूलसाठी</b></div>
+                <div class="f"><label>किमान वय</label><input class="input" type="number" name="el_min" min="14" max="70" placeholder="18"></div>
+                <div class="f"><label>कमाल वय (Open)</label><input class="input" type="number" name="el_max" min="14" max="70" placeholder="38"></div>
+                <div class="f"><label>शिक्षण</label><select class="input" name="el_qual"><option value="0">कोणतेही / माहिती नाही</option><option value="1">10 वी</option><option value="2">12 वी / ITI</option><option value="3">डिप्लोमा</option><option value="4">पदवी</option><option value="5">पदव्युत्तर</option></select></div>
+                <div class="f"><label>कोणासाठी</label><select class="input" name="el_gender"><option value="all">सर्व</option><option value="f">फक्त महिला</option><option value="m">फक्त पुरुष</option></select></div>
                 <div class="f full"><label>Banner photo (optional)</label>
                   <div class="img-up"><img id="bhImgPrev" alt="" hidden><div class="grow"><input class="input" name="image" placeholder="Photo upload करा किंवा path टाका"><span class="hint">Photo नसेल तरी website वर design केलेला card आपोआप दिसतो.</span></div>
                   <label class="btn btn-navy btn-sm" style="flex:none"><i class="ti ti-photo-up"></i>Upload<input type="file" id="bhImgFile" accept="image/*" hidden></label></div></div>
@@ -224,6 +230,64 @@
               <button class="btn btn-ghost" type="button" id="bnCap"><i class="ti ti-copy"></i>Caption Copy</button>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- ===== Yojana / blog / important links / tool usage ===== -->
+      <section class="page" id="p-content" data-admin>
+        <h2>योजना / ब्लॉग / लिंक <span class="sp"></span><button class="btn btn-primary btn-sm" id="poNew"><i class="ti ti-plus"></i>नवीन लेख</button></h2>
+        <div class="seg wide" id="poKind" style="margin-bottom:12px"><button class="active" data-v="yojana">योजना</button><button data-v="blog">ब्लॉग</button><button data-v="links">महत्त्वाच्या लिंक</button><button data-v="usage">टूल वापर</button></div>
+        <div id="poPane">
+          <div class="bh-layout">
+            <form class="panel glass" id="poForm" novalidate>
+              <b style="color:var(--navy)" id="poTitle">नवीन योजना</b>
+              <div class="fgrid" style="margin-top:10px">
+                <div class="f full"><label>Title (मराठी) <span class="req">*</span></label><input class="input" name="title_mr" maxlength="200"></div>
+                <div class="f"><label>Title (हिंदी)</label><input class="input" name="title_hi" maxlength="200"></div>
+                <div class="f"><label>Title (English) — URL यावरून बनते</label><input class="input" name="title_en" maxlength="200"></div>
+                <div class="f full"><label>थोडक्यात (मराठी) — Google मध्ये दिसते</label><input class="input" name="summary_mr" maxlength="400"></div>
+                <div class="f"><label>थोडक्यात (हिंदी)</label><input class="input" name="summary_hi" maxlength="400"></div>
+                <div class="f"><label>Summary (English)</label><input class="input" name="summary_en" maxlength="400"></div>
+                <div class="f full"><label>माहिती (मराठी) — रिकामी ओळ = नवीन परिच्छेद, "- " = यादी, "## " = उपशीर्षक</label><textarea class="input" name="body_mr" rows="8" maxlength="15000"></textarea></div>
+                <div class="f"><label>माहिती (हिंदी)</label><textarea class="input" name="body_hi" rows="5" maxlength="15000"></textarea></div>
+                <div class="f"><label>Details (English)</label><textarea class="input" name="body_en" rows="5" maxlength="15000"></textarea></div>
+                <div class="f full"><label>अधिकृत वेबसाईट लिंक</label><input class="input" name="official_link" placeholder="https://..."></div>
+                <div class="f full"><label>Photo path (optional)</label><input class="input" name="image" placeholder="/api/media/12 किंवा images/..."></div>
+                <div class="f full po-elig"><b class="sec-t" style="margin:4px 0 0"><i class="ti ti-user-check"></i> योजना पात्रता (optional)</b></div>
+                <div class="f po-elig"><label>किमान वय</label><input class="input" type="number" name="min_age" min="0" max="100"></div>
+                <div class="f po-elig"><label>कमाल वय</label><input class="input" type="number" name="max_age" min="0" max="100"></div>
+                <div class="f po-elig"><label>कोणासाठी</label><select class="input" name="gender"><option value="all">सर्व</option><option value="f">फक्त महिला</option><option value="m">फक्त पुरुष</option></select></div>
+                <div class="f po-elig"><label>वार्षिक उत्पन्न मर्यादा ₹</label><input class="input" type="number" name="max_income" min="0"></div>
+                <div class="f"><label style="display:flex;gap:10px;align-items:center"><span class="switch"><input type="checkbox" name="active" checked><span></span></span>Website वर दाखवा</label></div>
+              </div>
+              <div class="err" id="poErr"></div>
+              <div class="row-btns"><button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy"></i>Save</button><button class="btn btn-ghost" type="button" id="poClear"><i class="ti ti-refresh"></i>रिकामे करा</button></div>
+            </form>
+            <div class="panel glass bh-list" id="poList"></div>
+          </div>
+        </div>
+        <div id="lkPane" hidden>
+          <div class="bh-layout">
+            <form class="panel glass" id="lkForm" novalidate>
+              <b style="color:var(--navy)" id="lkTitle">नवीन लिंक</b>
+              <div class="fgrid" style="margin-top:10px">
+                <div class="f full"><label>नाव (मराठी) <span class="req">*</span></label><input class="input" name="title_mr" maxlength="120"></div>
+                <div class="f"><label>नाव (हिंदी)</label><input class="input" name="title_hi" maxlength="120"></div>
+                <div class="f"><label>Name (English)</label><input class="input" name="title_en" maxlength="120"></div>
+                <div class="f full"><label>लिंक <span class="req">*</span></label><input class="input" name="url" placeholder="https://..."></div>
+                <div class="f"><label>गट</label><select class="input" name="grp"><option value="job">भरती / परीक्षा</option><option value="edu">शिक्षण / निकाल</option><option value="id">ओळखपत्र / दाखले</option><option value="other">इतर</option></select></div>
+                <div class="f"><label>क्रम</label><input class="input" type="number" name="sort" value="0"></div>
+                <div class="f"><label style="display:flex;gap:10px;align-items:center"><span class="switch"><input type="checkbox" name="active" checked><span></span></span>Website वर दाखवा</label></div>
+              </div>
+              <div class="err" id="lkErr"></div>
+              <div class="row-btns"><button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy"></i>Save</button><button class="btn btn-ghost" type="button" id="lkClear"><i class="ti ti-refresh"></i>रिकामे करा</button></div>
+            </form>
+            <div class="panel glass bh-list" id="lkList"></div>
+          </div>
+        </div>
+        <div id="usPane" class="panel glass" hidden>
+          <p class="muted" style="font-size:.88rem">Website वरचे टूल किती वेळा उघडले (एका visit मध्ये एका टूलची एकदाच गणना).</p>
+          <div class="table-wrap"><table class="tbl" id="usTbl" style="min-width:0"></table></div>
         </div>
       </section>
 
@@ -286,6 +350,17 @@
           <label class="chk-l"><input type="checkbox" id="ccTaxOk"> Tax slabs तपासले</label>
           <div class="pay-add"><button type="button" class="btn btn-primary btn-sm" id="ccSave"><i class="ti ti-device-floppy"></i>कॅल्क्युलेटर दर Save करा</button><button type="button" class="btn btn-ghost btn-sm" id="ccReset">मूळ दर (default)</button></div>
           <p class="muted" id="ccErr" style="color:#C0262D"></p>
+        </div>
+        <div class="panel glass" id="tgBox">
+          <b class="sec-t"><i class="ti ti-brand-telegram"></i> Telegram auto-post</b>
+          <p class="muted" id="tgState" style="font-size:.88rem">…</p>
+          <div class="fgrid">
+            <div class="f"><label>Channel / chat id</label><input class="input" id="tgChat" placeholder="@vyeservices किंवा -100…" maxlength="40"></div>
+            <label class="tog"><span class="switch"><input type="checkbox" id="tgOn" checked><span></span></span>नवीन भरती / योजना / ब्लॉग Save केल्यावर Telegram वर पाठवा</label>
+          </div>
+          <div class="pay-add"><button type="button" class="btn btn-primary btn-sm" id="tgSave"><i class="ti ti-device-floppy"></i>Telegram Save</button><button type="button" class="btn btn-ghost btn-sm" id="tgTest"><i class="ti ti-send"></i>Test message</button></div>
+          <p class="muted" id="tgMsg" style="font-size:.88rem"></p>
+          <p class="muted" style="font-size:.82rem">Bot token website वर कधीच ठेवू नका: Cloudflare मध्ये secret <code>TELEGRAM_BOT_TOKEN</code> म्हणून ठेवा (README पहा). Bot ला channel चा admin बनवा. Telegram बंद / चुकीचे असेल तरी Save कधीच अडकत नाही.</p>
         </div>
         <div class="panel glass" id="tfBox">
           <b class="sec-t"><i class="ti ti-shield-lock"></i> 2-step login (2FA)</b>
@@ -447,5 +522,6 @@
   <script src="banner.js"></script>
   <script src="admin.js"></script>
   <script src="admin2.js"></script>
+  <script src="admin3.js"></script>
 </body>
 </html>

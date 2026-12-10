@@ -221,7 +221,7 @@
     <article class="bh-card glass tilt spot ${over ? 'expired' : ''}" id="bh-${r.id}" data-id="${r.id}">
       <div class="bh-head">
         <div class="row"><span class="cat">${esc(t('cat.' + (r.category || 'bharti')))}</span>${badge(n)}</div>
-        <h3>${esc(title)}</h3>${r.subtitle ? `<div class="subt">${esc(r.subtitle)}</div>` : ''}
+        <h3>${r.url ? `<a href="${esc(r.url)}${getLang() === 'mr' ? '' : '?lang=' + getLang()}">${esc(title)}</a>` : esc(title)}</h3>${r.subtitle ? `<div class="subt">${esc(r.subtitle)}</div>` : ''}
       </div>
       ${r.image ? `<img class="bh-thumb" src="${esc(r.image)}" alt="${esc(title)}" loading="lazy" data-zoom>` : ''}
       <div class="bh-body">

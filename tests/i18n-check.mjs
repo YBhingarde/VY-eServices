@@ -1,6 +1,8 @@
 // Every visible text key must exist in mr, hi and en (all i18n files + strings blocks inside tool scripts)
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
+import { PT } from '../lib/pages-i18n.js';
+import { TOOL_IDS } from '../lib/tool-ids.js';
 
 const files = ['public/js/i18n.js', ...readdirSync('public/js').filter((f) => /^i18n-.+\.js$/.test(f)).map((f) => 'public/js/' + f)];
 // tools.js starts with Object.assign(I18N.x, …) blocks before its IIFE: evaluate only those
@@ -21,5 +23,13 @@ const noName = ctx.__TOOLS.flatMap((t) => langs.filter((l) => !I[l]['tl.' + t.id
 if (noName.length) { bad++; console.log('FAIL tools without name/description: ' + noName.join(', ')); }
 const ids = ctx.__TOOLS.map((t) => t.id);
 if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate tool ids'); }
-console.log(bad ? 'I18N CHECK FAILED' : `I18N OK: ${Object.keys(I.mr).length} keys × 3 languages, ${ids.length} tools (${files.length} files)`);
+// pages rendered by the Worker (lib/pages-i18n.js)
+for (const l of langs) for (const o of langs) {
+  const miss = Object.keys(PT[l]).filter((k) => !(k in PT[o]));
+  if (miss.length) { bad++; console.log(`FAIL page text: ${miss.length} keys in ${l} but not in ${o}: ${miss.slice(0, 15).join(', ')}`); }
+}
+// usage counter allow-list must match the tools on the page
+const extra = [...TOOL_IDS].filter((x) => !ids.includes(x)), missing = ids.filter((x) => !TOOL_IDS.has(x));
+if (extra.length || missing.length) { bad++; console.log('FAIL lib/tool-ids.js out of date: missing ' + missing.join(',') + ' extra ' + extra.join(',')); }
+console.log(bad ? 'I18N CHECK FAILED' : `I18N OK: ${Object.keys(I.mr).length} keys × 3 languages, ${ids.length} tools (${files.length} files), page text ${Object.keys(PT.mr).length} keys`);
 process.exit(bad ? 1 : 0);

@@ -4,6 +4,7 @@ import { logAct } from '../../../lib/auth.js';
 import { BACKUP_TABLES, BACKUP_VERSION } from '../../../lib/backup.js';
 
 const PAGE = 300, MEDIA_PAGE = 5;
+const pageOf = (t) => (t === 'media' ? MEDIA_PAGE : t === 'posts' ? 20 : PAGE); // long rows → smaller pages
 
 export const backup = {
   async onRequestGet({ request, env }) {
@@ -11,11 +12,11 @@ export const backup = {
     if (!table) { // overview: tables and row counts
       const names = Object.keys(BACKUP_TABLES);
       const res = await env.DB.batch(names.map((t) => env.DB.prepare(`SELECT COUNT(*) n FROM ${t}`)));
-      return json({ ok: true, version: BACKUP_VERSION, created_at: new Date().toISOString(), tables: names.map((t, i) => ({ name: t, count: res[i].results[0].n, page: t === 'media' ? MEDIA_PAGE : PAGE })) });
+      return json({ ok: true, version: BACKUP_VERSION, created_at: new Date().toISOString(), tables: names.map((t, i) => ({ name: t, count: res[i].results[0].n, page: pageOf(t) })) });
     }
     const def = BACKUP_TABLES[table];
     if (!def) return bad('invalid_table');
-    const offset = Math.max(parseInt(u.searchParams.get('offset') || '0', 10) || 0, 0), size = table === 'media' ? MEDIA_PAGE : PAGE;
+    const offset = Math.max(parseInt(u.searchParams.get('offset') || '0', 10) || 0, 0), size = pageOf(table);
     const { results } = await env.DB.prepare(`SELECT ${def.cols.join(',')} FROM ${table} ORDER BY ${def.key} LIMIT ? OFFSET ?`).bind(size, offset).all();
     return json({ ok: true, table, rows: results, next: results.length === size ? offset + size : null });
   },

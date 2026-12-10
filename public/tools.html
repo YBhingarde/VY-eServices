@@ -7,6 +7,7 @@
   <meta name="description" content="सरकारी फॉर्मसाठी मोफत टूल्स: फोटो 20-50KB, सही 10-20KB, सही स्वच्छ करा, फोटोवर नाव-तारीख, JPG to PDF, PDF merge, PDF compress, वय, टक्केवारी, EMI, QR code. VY E-Services">
   <meta name="theme-color" content="#0A2463">
   <link rel="icon" href="images/logo/favicon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -97,7 +98,7 @@
     <div class="bar glass">
       <a href="index.html" class="logo"><img src="images/logo/vy-logo.png" alt="VY E-Services" width="120" height="83"></a>
       <nav class="nav"><a href="index.html" data-i18n="nav.home"></a><a href="index.html#bharti" data-i18n="nav.bharti"></a><a href="index.html#services" data-i18n="nav.services"></a><a href="tools.html" class="active" data-i18n="nav.tools"></a></nav>
-      <div class="hdr-tools"><div class="seg"><button data-lang-btn="mr">मरा</button><button data-lang-btn="hi">हिं</button><button data-lang-btn="en">EN</button></div></div>
+      <div class="hdr-tools"><button type="button" class="btn btn-ghost btn-sm pwa-btn" id="pwaBtn" hidden><i class="ti ti-download"></i><span data-i18n="pwa.install"></span></button><div class="seg"><button data-lang-btn="mr">मरा</button><button data-lang-btn="hi">हिं</button><button data-lang-btn="en">EN</button></div></div>
     </div>
     <a class="back" href="index.html"><i class="ti ti-arrow-left"></i><span data-i18n="nav.home"></span></a>
   </header>
@@ -451,7 +452,7 @@
     </div>
   </main>
 
-  <footer class="container"><div>© VY E-Services · <span data-i18n="tagline"></span></div><div class="dev-line"><span data-i18n="footer.dev"></span> <a href="https://yashbhingarde.vercel.app/" target="_blank" rel="noopener">Yash Bhingarde</a></div></footer>
+  <footer class="container"><div>© VY E-Services · <span data-i18n="tagline"></span></div><nav class="ft-links"><a href="/bharti" data-i18n="nav.bharti"></a><a href="/yojana" data-i18n="nav.yojana"></a><a href="/blog" data-i18n="nav.blog"></a><a href="/links" data-i18n="nav.links"></a><a href="/tools#elig" data-i18n="tl.elig"></a></nav><div class="dev-line"><span data-i18n="footer.dev"></span> <a href="https://yashbhingarde.vercel.app/" target="_blank" rel="noopener">Yash Bhingarde</a></div></footer>
   <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
   <div class="toast" id="toast"></div>
 
@@ -465,5 +466,7 @@
   <script src="js/tools.js"></script>
   <script src="js/tools-img.js"></script>
   <script src="js/tools-calc.js"></script>
+  <script src="js/tools-elig.js"></script>
+  <script src="js/pwa.js"></script>
 </body>
 </html>

@@ -32,7 +32,18 @@ const isPng = (i) => i.head[0] === 0x89 && i.head[1] === 0x50;
 const fresh = async (p, id, act) => { const prev = await p.getAttribute('#' + id, 'href'); await act(); await p.waitForFunction(([i, v]) => { const a = document.getElementById(i); return a.href && a.getAttribute('href') !== v; }, [id, prev], { timeout: 60000 }); };
 const dlReady = (p, id, ms = 30000) => p.waitForSelector(`#${id}:not([hidden])`, { timeout: ms });
 const dragOn = async (p, sel, fx1, fy1, fx2, fy2) => {
-  await p.locator(sel).scrollIntoViewIfNeeded(); const r = await p.locator(sel).boundingBox();
+  // a late smooth scroll (from an earlier result) can move the canvas: put the drag midpoint mid-screen
+  // and check that both ends are on the stage before pressing
+  let r;
+  await p.locator(sel).scrollIntoViewIfNeeded();
+  for (let i = 0; i < 15; i++) {
+    r = await p.locator(sel).boundingBox();
+    await p.evaluate((y) => window.scrollBy({ top: y - innerHeight / 2, behavior: 'instant' }), r.y + r.height * (fy1 + fy2) / 2);
+    await p.waitForTimeout(150); r = await p.locator(sel).boundingBox();
+    const ok = await p.evaluate(([s, pts]) => { const t = document.querySelector(s); return !!t && pts.every(([x, y]) => { const e = document.elementFromPoint(x, y); return e && t.parentElement.contains(e); }); },
+      [sel, [[r.x + r.width * fx1, r.y + r.height * fy1], [r.x + r.width * fx2, r.y + r.height * fy2]]]);
+    if (ok) break;
+  }
   await p.mouse.move(r.x + r.width * fx1, r.y + r.height * fy1); await p.mouse.down();
   await p.mouse.move(r.x + r.width * ((fx1 + fx2) / 2), r.y + r.height * ((fy1 + fy2) / 2), { steps: 4 });
   await p.mouse.move(r.x + r.width * fx2, r.y + r.height * fy2, { steps: 4 }); await p.mouse.up();
@@ -46,8 +57,11 @@ for (const [vname, vp] of [['desktop', { width: 1366, height: 860 }], ['mobile',
   await open(p, 'resize');
   for (const f of ['photo.png', 'photo.webp', 'photo.bmp', 'photo.gif', 'small.jpg']) {
     await p.evaluate(() => { document.querySelector('#rzMeta').textContent = ''; });
+    const prev = await p.getAttribute('#rzDl', 'href');
     await p.setInputFiles('#rzFile', FX + f);
-    const ok = await p.waitForFunction(() => /KB/.test(document.querySelector('#rzMeta').textContent), null, { timeout: 15000 }).then(() => true).catch(() => false);
+    // wait for this file's own result (a new download link), not a late one from the previous file
+    const ok = await p.waitForFunction((v) => document.querySelector('#rzDl').getAttribute('href') !== v && /KB/.test(document.querySelector('#rzMeta').textContent), prev, { timeout: 15000 }).then(() => true).catch(() => false);
+    await p.waitForTimeout(150);
     check(ok && isJpg(await info(p, '#rzDl')), `${V} resize accepts ${f} → JPG`);
   }
   // big 6000×4000 JPEG: decoded in a worker; measure the longest main-thread gap while it loads
@@ -133,8 +147,9 @@ for (const [vname, vp] of [['desktop', { width: 1366, height: 860 }], ['mobile',
     const px = c.getContext('2d').getImageData(Math.round(vp.width * 0.35), Math.round(vp.height * 0.76), 1, 1).data; return px[0] < 30 && px[1] < 30 && px[2] < 30;
   });
   check(black, `${V} Aadhaar digits area is black in the PDF`);
-  await p.click('#amUndo'); await p.setInputFiles('#amFile', FX + 'photo.png'); await p.waitForTimeout(800);
-  await dragOn(p, '#amStage canvas', 0.2, 0.2, 0.5, 0.4); await p.click('#amGo'); await p.waitForTimeout(800);
+  await p.click('#amUndo'); await p.setInputFiles('#amFile', FX + 'photo.png');
+  await p.waitForFunction(() => { const c = document.querySelector('#amStage canvas'); return c && Math.abs(c.width / c.height - 0.75) < 0.02; }, null, { timeout: 30000 }); // the 600×800 photo, not the PDF page
+  await fresh(p, 'amDl', async () => { await dragOn(p, '#amStage canvas', 0.2, 0.2, 0.5, 0.4); await p.click('#amGo'); });
   const am2 = await info(p, '#amDl'); check(isJpg(am2) && am2.w === 600, `${V} Aadhaar mask on image → JPG`);
 
   // ---- OCR (desktop only, downloads ~6 MB once) ----

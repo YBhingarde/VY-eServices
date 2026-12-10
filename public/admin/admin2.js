@@ -391,7 +391,7 @@
     e.target.closest('#rsGo').disabled = true; const prog = $('#rsProg'); let added = 0, skipped = 0;
     try {
       for (const [table, rows] of Object.entries(RS.tables)) {
-        const size = table === 'media' ? 5 : 100;
+        const size = table === 'media' ? 5 : table === 'posts' ? 20 : 100;
         for (let i = 0; i < rows.length; i += size) { prog.textContent = `${table}: ${i}/${rows.length}`; const j = await api('admin/restore', { method: 'POST', body: { table, rows: rows.slice(i, i + size) } }); added += j.added; skipped += j.skipped; }
       }
       prog.textContent = `✅ Restore पूर्ण: ${added} नवीन rows जोडल्या, ${skipped} आधीच होत्या.`;

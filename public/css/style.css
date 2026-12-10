@@ -936,3 +936,12 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
 .rate .amt span { padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,.85); border: 1px solid var(--line); font-size: .85rem; color: var(--muted); font-weight: 600; }
 .rate .amt span em { display: block; font-style: normal; font-size: 1.15rem; color: var(--orange); font-weight: 800; }
 .rate .btn { margin-top: auto; }
+
+/* ---------- Phase 5: page links, install button ---------- */
+.ft-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 8px 0; }
+.ft-links a { color: var(--navy); font-weight: 600; }
+.bh-more { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.pwa-btn { padding: 7px 12px; font-size: .85rem; }
+.pwa-btn[hidden] { display: none; }
+@media (max-width: 480px) { .hdr-tools .pwa-btn span { display: none; } .hdr-tools .pwa-btn { padding: 7px 9px; } }
+.bh-head h3 a { color: inherit; }
