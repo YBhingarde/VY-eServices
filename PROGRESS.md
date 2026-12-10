@@ -2,7 +2,7 @@
 
 Status legend: `todo` · `done` · `skipped (reason)`
 
-**Next step:** Phase 3 – Security
+**Next step:** Phase 5 – Website growth
 
 ## Step 0
 - [done] Read codebase, backup `.wrangler/state` → `../vy-backup/state-20261210-1221`
@@ -38,11 +38,19 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - [done] Tests: `tests/make-fixtures.mjs` (real files incl. 6000×4000 19 MB JPEG, PNG with alpha, WEBP, BMP, GIF, fake HEIC, PDF, OCR image), `tests/ui-phase2.mjs` (desktop 41 + mobile 38 checks, 3-language errors), smoke now opens every tool at 3 sizes × 3 languages
 - [done] Bugs found and fixed: crop box covering the whole photo could not be redrawn by dragging; 4 old tools (GST, interest, EMI, days) overflowed on 360–390 px phones (grid children without min-width:0)
 
-## Phase 3 – Security
-- [todo] Login rate limit + lockout · optional TOTP 2FA · re-check all admin routes
+## Phase 3 – Security (committed together with Phase 4, see Decisions)
+- [done] Login lockout: 5 wrong tries per IP+user or 20 per IP → 15 min lock (429 + friendly message), D1 table `login_fails` (hashed IP), migration `0004_security.sql`
+- [done] Optional TOTP 2FA for the owner (Settings → QR / secret, confirm with a code, disable with a code); RFC 6238, ±30 s, replay blocked; secret in new table `secure_kv` (never in settings, public API or backup)
+- [done] All /api/admin routes re-checked: route audit test parses `src/worker.js` (33 routes × GET/POST/PUT/DELETE → 401 anonymous, 403 staff on admin-only), guard now runs before the 405 check; PUT settings with no known key → 400
+- [done] Bug found and fixed: admin login error / OTP prompt never showed (the 401 handler swallowed the login response)
+- [done] Tests: `tests/api-phase3.mjs` (48 checks), `tests/ui-phase3.mjs` (23 checks)
 
-## Phase 4 – Calculators
-- [todo] Bharti age + relaxations · SIP/RD/PPF · income tax old vs new · salary/HRA/gratuity/EPF · loan prepayment · stamp duty · BMI/discount/%change/units · IFSC/Pincode · password/case/dedupe/wa-link/UPI QR
+## Phase 4 – Calculators (commit "Phase 3 + 4")
+- [done] 16 new tools in `js/tools-calc.js` + strings in `js/i18n-calc.js`: bharti age (relaxation list, eligible DOB range), SIP/RD/PPF, income tax old vs new, salary/HRA/gratuity/EPF, loan prepayment, stamp duty, BMI, discount, % change, units, IFSC/PIN lookup, password, case converter, remove duplicates, WhatsApp link + QR, UPI QR with amount (43 tools total)
+- [done] Admin-editable rates (Settings → "Website कॅल्क्युलेटर दर"): age relaxations, Maharashtra stamp duty, tax slabs JSON; validated server-side (`lib/calc.js`), empty = defaults; public `GET /api/calc-config`
+- [done] IFSC / PIN via Worker proxy `GET /api/lookup` (Razorpay IFSC, postalpincode.in), strict format check, Cache API 7 days, friendly "not found / service down" messages
+- [done] Tools page: search box (all 3 languages) + category chips
+- [done] Tests: `tests/ui-phase4.mjs` (101 checks incl. tax maths, admin → website round trip, mobile), `tests/i18n-check.mjs` (710 keys × 3 languages), smoke 3 langs × 3 sizes
 
 ## Phase 5 – Website growth
 - [todo] Bharti SEO pages + sitemap · yojana · important links · blog · eligibility checker · Telegram auto-post · usage counter · PWA
@@ -73,3 +81,9 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - Callback form: 3 requests per IP per day (hashed IP), links blocked.
 - Tool-specific strings live in `js/i18n-tools.js` (same I18N object, 3 languages) so the home page does not download them; tool names/descriptions stay in `i18n.js`. New tool modules (`js/tools-*.js`) add their own sections into `#moreTools` and use helpers exposed by `tools.js` as `window.VYT`.
 - OCR: tesseract's WASM engine prints "Warning: Parameter not found …" via console.error inside its own worker while loading the fast language data. This is harmless third-party output; tests ignore exactly that message.
+- Phase 3 and Phase 4 are one commit because they share files (`src/worker.js`, `settings.js`, `admin2.js`, `index.html`).
+- Tax defaults FY 2026-27 = FY 2025-26 slabs (Budget 2026 made no slab change per news reports): new regime 0–4 L nil, 5…30 % in 4 L steps, std 75k, 87A up to 12 L (₹60k) with marginal relief; old regime 2.5/5/10 L (60+: 3 L, 80+: 5 L), std 50k, rebate 5 L. Marked "please verify" on the website until the admin ticks "verified".
+- Stamp duty defaults (Maharashtra: Mumbai 6 %, other corporations/nagar parishad 7 %, gram panchayat 6 %, women −1 %, registration 1 % max ₹30,000) also marked "please verify". PPF 7.1 %, EPF 8.25 %, gratuity cap ₹20 L are editable inputs in the tool with a verify note.
+- IFSC/PIN proxy has no D1 counter (read-only, strict input format, edge-cached), so it adds no DB writes.
+- 2FA recovery if the phone is lost: run `DELETE FROM secure_kv WHERE k LIKE 'totp%';` on D1 (documented in README/REPORT).
+- The old receipt UPI QR stays; the new public "UPI QR" tool lets anyone make a QR for any UPI ID + amount.

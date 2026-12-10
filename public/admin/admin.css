@@ -284,3 +284,14 @@ table.tbl tr.tot td { background: rgba(255,122,0,.07); }
 .item.rem small { color: var(--muted); }
 .sec-t.over { color: var(--red); } .sec-t.today { color: var(--orange); }
 @media (max-width: 760px) { .fl3 { grid-template-columns: 1fr; } .todo .td-date { min-width: 64px; } }
+
+/* 2FA card */
+#tfBox { margin-top: 16px; }
+.tf-qr canvas { width: 180px; height: 180px; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line); background: #fff; margin: 8px 0; }
+.tf-key { display: inline-block; word-break: break-all; font-size: .9rem; background: rgba(10,36,99,.06); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; }
+
+/* calculator rates editor */
+#ccBox { margin-top: 16px; } #ccBox .f { display: flex; flex-direction: column; gap: 4px; font-size: .86rem; color: var(--muted); font-weight: 600; }
+#ccBox textarea.mono { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; line-height: 1.5; resize: vertical; width: 100%; }
+#ccBox .chk-l { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-weight: 600; font-size: .9rem; }
+#ccBox code { font-size: .78rem; }

@@ -195,9 +195,25 @@ Object.assign(I18N.en, {
   }
 
   // =============== Picker ===============
+  // Search box + category chips above the picker (many tools)
+  const pkState = { q: '', cat: 'all' };
+  function pickerBar() {
+    if (!$('#pkBar')) {
+      $('#picker').insertAdjacentHTML('beforebegin', '<div class="pk-bar" id="pkBar"><input class="input" id="pkQ" type="search" autocomplete="off"><div class="chips" id="pkCats"></div></div>');
+      $('#pkQ').addEventListener('input', (e) => { pkState.q = e.target.value.trim().toLowerCase(); renderPicker(); });
+      $('#pkCats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { pkState.cat = b.dataset.cat; renderPicker(); } });
+    }
+    $('#pkQ').placeholder = t('tp.search');
+    const cats = ['all', ...new Set(TOOLS.map((x) => x.cat))];
+    $('#pkCats').innerHTML = cats.map((c) => `<button type="button" class="chip ${c === pkState.cat ? 'on' : ''}" data-cat="${c}">${esc(t('tw.c.' + c))}<em>${c === 'all' ? TOOLS.length : TOOLS.filter((x) => x.cat === c).length}</em></button>`).join('');
+  }
+  // match the name/description in every language, so "resize" also finds the Marathi tool name
+  const toolText = (x) => ['mr', 'hi', 'en'].map((l) => (I18N[l]['tl.' + x.id] || '') + ' ' + (I18N[l]['tl.' + x.id + '.d'] || '')).join(' ').toLowerCase() + ' ' + x.id;
   function renderPicker() {
     const cur = location.hash.slice(1);
-    $('#picker').innerHTML = TOOLS.map((x) => `<button class="pk glass ${x.id === cur ? 'active' : ''}" data-id="${x.id}"><span class="ic" style="background:linear-gradient(135deg,${x.c})"><i class="ti ${x.icon}"></i></span>${esc(t('tl.' + x.id))}</button>`).join('');
+    pickerBar();
+    const list = TOOLS.filter((x) => (pkState.cat === 'all' || x.cat === pkState.cat) && (!pkState.q || toolText(x).includes(pkState.q)));
+    $('#picker').innerHTML = list.map((x) => `<button class="pk glass ${x.id === cur ? 'active' : ''}" data-id="${x.id}"><span class="ic" style="background:linear-gradient(135deg,${x.c})"><i class="ti ${x.icon}"></i></span>${esc(t('tl.' + x.id))}</button>`).join('') || `<div class="pk-none">${esc(t('tp.none'))}</div>`;
     TOOLS.forEach((x) => { const ic = $(`[data-tool="${x.id}"] h2 .ic`); if (ic) { ic.style.background = `linear-gradient(135deg,${x.c})`; ic.innerHTML = `<i class="ti ${x.icon}"></i>`; } });
   }
   function openTool(id, scroll) {

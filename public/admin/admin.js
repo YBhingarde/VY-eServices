@@ -14,7 +14,7 @@ window.VYA = window.VYA || { pages: {}, role: 'admin' };
 
   async function api(path, opt = {}) {
     const r = await fetch('/api/' + path, { credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...opt, body: opt.body ? JSON.stringify(opt.body) : undefined });
-    if (r.status === 401) { showLogin(); throw new Error('unauthorized'); }
+    if (r.status === 401 && path !== 'login') { showLogin(); throw new Error('unauthorized'); }
     const j = await r.json().catch(() => ({ ok: false, error: 'server' }));
     if (!j.ok) throw new Error(j.error || 'error');
     return j;

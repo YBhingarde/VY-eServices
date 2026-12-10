@@ -401,3 +401,72 @@
   Object.assign(V.pages, { todo: loadTodo, customers: loadCustomers, payments: loadDues, leads: loadLeads, reminders: loadRem, reports: loadReports, cash: loadCash, staff: loadStaff, activity: loadActivity, backup: () => {} });
   V.go && document.readyState !== 'loading' && 0;
 })();
+
+// ===== Settings: 2FA (TOTP) for the admin login =====
+(function () {
+  const V = window.VYA, $ = (s) => document.querySelector(s);
+  if (!$('#tfBox')) return;
+  let mode = 'off';
+  function qr(text) {
+    const c = document.createElement('canvas'); if (typeof qrcode === 'undefined') return c;
+    const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), s = 5; c.width = c.height = (n + 8) * s;
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + 4) * s, (r + 4) * s, s, s);
+    return c;
+  }
+  function show(m) {
+    mode = m; $('#tfSetup').hidden = m !== 'setup'; $('#tfCode').hidden = m === 'off' || m === 'on-idle'; $('#tfCancel').hidden = m !== 'setup' && m !== 'disable';
+    $('#tfCode').value = '';
+    $('#tfState').innerHTML = m.startsWith('on') || m === 'disable' ? '<b style="color:var(--green)">✅ 2FA चालू आहे</b>' : '2FA बंद आहे. Admin login फक्त password ने होते.';
+    $('#tfBtn').textContent = { off: '2FA चालू करा', setup: 'चालू करा', 'on-idle': '2FA बंद करा', disable: 'Code टाकून बंद करा' }[m];
+  }
+  async function load() { try { const r = await V.api('admin/totp'); show(r.on ? 'on-idle' : 'off'); } catch (e) {} }
+  $('#tfBtn').addEventListener('click', async () => {
+    try {
+      if (mode === 'off') { const r = await V.api('admin/totp', { method: 'POST', body: { action: 'setup' } }); $('#tfQr').innerHTML = ''; $('#tfQr').append(qr(r.uri)); $('#tfKey').textContent = r.secret.replace(/(.{4})/g, '$1 ').trim(); show('setup'); return; }
+      if (mode === 'on-idle') return show('disable');
+      const code = $('#tfCode').value.trim();
+      if (!/^\d{6}$/.test(code)) return V.toast('6 अंकी code टाका');
+      await V.api('admin/totp', { method: 'POST', body: { action: mode === 'setup' ? 'confirm' : 'disable', code } });
+      V.toast(mode === 'setup' ? '2FA चालू झाले ✅' : '2FA बंद झाले'); $('#tfQr').innerHTML = ''; $('#tfKey').textContent = ''; load();
+    } catch (e) { V.toast(e.message === 'wrong_otp' ? 'Code चुकीचा आहे. App मधला नवीन code टाका.' : 'झाले नाही: ' + e.message); }
+  });
+  $('#tfCancel').addEventListener('click', load);
+  const prev = V.pages.settings; V.pages.settings = () => { if (prev) prev(); load(); };
+})();
+
+// Login: show the 2FA code box when the server asks for it
+window.VYA.showOtp = () => { const o = document.getElementById('otp'); o.hidden = false; o.focus(); };
+
+// ===== Settings: calculator rates (age relaxation, stamp duty, income tax) =====
+(function () {
+  const V = window.VYA, $ = (s) => document.querySelector(s);
+  if (!$('#ccBox')) return;
+  const split = (l) => l.split('|').map((x) => x.trim());
+  const ageText = (a) => a.map((r) => [r.y, r.mr, r.hi, r.en].join(' | ')).join('\n');
+  const stampText = (s) => s.areas.map((a) => [a.mr, a.hi, a.en, a.sd, a.women, a.reg, a.regCap].join(' | ')).join('\n');
+  async function load() {
+    try {
+      const c = await (await fetch('/api/calc-config', { cache: 'no-store' })).json();
+      $('#ccAge').value = ageText(c.age); $('#ccStamp').value = stampText(c.stamp); $('#ccStampOk').checked = !!c.stamp.verified;
+      const tx = { ...c.tax }; $('#ccTaxOk').checked = !!tx.verified; delete tx.verified; $('#ccTax').value = JSON.stringify(tx, null, 1);
+      $('#ccErr').textContent = '';
+    } catch (e) {}
+  }
+  function collect() {
+    const age = $('#ccAge').value.trim().split(/\n+/).filter(Boolean).map((l) => { const [y, mr, hi, en] = split(l); return { y: +y, mr, hi: hi || mr, en: en || mr }; });
+    const areas = $('#ccStamp').value.trim().split(/\n+/).filter(Boolean).map((l) => { const [mr, hi, en, sd, women, reg, regCap] = split(l); return { mr, hi: hi || mr, en: en || mr, sd: +sd, women: +women, reg: +reg, regCap: +regCap }; });
+    let tax = null; try { tax = JSON.parse($('#ccTax').value); tax.verified = $('#ccTaxOk').checked; } catch (e) { throw new Error('Income tax JSON चुकीचा आहे'); }
+    return { calc_age: age, calc_stamp: { verified: $('#ccStampOk').checked, areas }, calc_tax: tax };
+  }
+  const MSG = { invalid_calc_age: 'भरती वय सवलत: प्रत्येक ओळ "वर्षे | मराठी | हिंदी | English" अशी हवी (वर्षे 0–30).', invalid_calc_stamp: 'मुद्रांक शुल्क: प्रत्येक ओळीत 7 भाग हवेत, टक्के आकड्यात.', invalid_calc_tax: 'Income tax: fy (उदा. 2026-27), cess, slabs तपासा. शेवटच्या slab ची मर्यादा null हवी.' };
+  $('#ccSave').addEventListener('click', async () => {
+    try { await V.api('admin/settings', { method: 'PUT', body: collect() }); V.toast('कॅल्क्युलेटर दर Save झाले ✅'); load(); }
+    catch (e) { $('#ccErr').textContent = MSG[e.message] || e.message; }
+  });
+  $('#ccReset').addEventListener('click', async () => {
+    if (!confirm('सर्व कॅल्क्युलेटर दर मूळ (default) करायचे?')) return;
+    try { await V.api('admin/settings', { method: 'PUT', body: { calc_age: '', calc_stamp: '', calc_tax: '' } }); V.toast('मूळ दर परत आले'); load(); } catch (e) { $('#ccErr').textContent = e.message; }
+  });
+  const prev = V.pages.settings; V.pages.settings = () => { if (prev) prev(); load(); };
+})();

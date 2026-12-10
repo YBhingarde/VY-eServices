@@ -1,0 +1,3 @@
+public/js/vendor/** -text
+*.traineddata.gz binary
+*.wasm binary

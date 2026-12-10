@@ -276,6 +276,29 @@
             <label class="tog"><span class="switch"><input type="checkbox" name="reviews_auto"><span></span></span>Reviews थेट website वर (बंद = आधी तुम्ही approve करा)</label>
           </div>
         </form>
+        <div class="panel glass" id="ccBox">
+          <b class="sec-t"><i class="ti ti-calculator"></i> Website कॅल्क्युलेटर दर</b>
+          <p class="muted" style="font-size:.88rem">हे दर website वरील "भरती वय", "Income tax" आणि "मुद्रांक शुल्क" टूल्समध्ये वापरले जातात. "तपासले" tick केल्याशिवाय website वर "कृपया तपासा" अशी सूचना दिसते. रिकामे ठेवून Save केल्यास मूळ (default) दर परत येतात.</p>
+          <label class="f full"><span>भरती वय सवलत — प्रत्येक ओळ: <code>वर्षे | मराठी | हिंदी | English</code></span><textarea class="input mono" id="ccAge" rows="7"></textarea></label>
+          <label class="f full" style="margin-top:10px"><span>मुद्रांक शुल्क — प्रत्येक ओळ: <code>मराठी | हिंदी | English | मुद्रांक % | महिला सवलत % | नोंदणी % | नोंदणी कमाल ₹</code></span><textarea class="input mono" id="ccStamp" rows="5"></textarea></label>
+          <label class="chk-l"><input type="checkbox" id="ccStampOk"> मुद्रांक दर तपासले</label>
+          <label class="f full" style="margin-top:10px"><span>Income tax (JSON: fy, cess, new/old slabs <code>[मर्यादा ₹, दर %]</code>, शेवटची मर्यादा <code>null</code>)</span><textarea class="input mono" id="ccTax" rows="12" spellcheck="false"></textarea></label>
+          <label class="chk-l"><input type="checkbox" id="ccTaxOk"> Tax slabs तपासले</label>
+          <div class="pay-add"><button type="button" class="btn btn-primary btn-sm" id="ccSave"><i class="ti ti-device-floppy"></i>कॅल्क्युलेटर दर Save करा</button><button type="button" class="btn btn-ghost btn-sm" id="ccReset">मूळ दर (default)</button></div>
+          <p class="muted" id="ccErr" style="color:#C0262D"></p>
+        </div>
+        <div class="panel glass" id="tfBox">
+          <b class="sec-t"><i class="ti ti-shield-lock"></i> 2-step login (2FA)</b>
+          <p class="muted" id="tfState">…</p>
+          <div id="tfSetup" hidden>
+            <p>1) Google Authenticator / Microsoft Authenticator app मध्ये हा QR scan करा (किंवा key टाका).</p>
+            <div class="tf-qr" id="tfQr"></div><code class="tf-key" id="tfKey"></code>
+            <p>2) App मध्ये दिसणारा 6 अंकी code टाका आणि "चालू करा" दाबा.</p>
+          </div>
+          <div class="pay-add"><input class="input" id="tfCode" inputmode="numeric" maxlength="6" placeholder="6 अंकी code" hidden>
+            <button type="button" class="btn btn-primary btn-sm" id="tfBtn"></button><button type="button" class="btn btn-ghost btn-sm" id="tfCancel" hidden>रद्द</button></div>
+          <p class="muted" style="font-size:.85rem;margin-top:8px">2FA चालू केल्यावर admin login ला password + app मधला code लागेल. Staff login वर परिणाम नाही. फोन हरवला तर: Cloudflare D1 मध्ये <code>DELETE FROM secure_kv WHERE k='totp_secret'</code> चालवा (README पहा).</p>
+        </div>
         <div class="panel glass">
           <h2 style="font-size:1.15rem">FAQ (नेहमीचे प्रश्न) <span class="sp"></span><button class="btn btn-ghost btn-sm" id="fqAdd"><i class="ti ti-plus"></i>प्रश्न जोडा</button><button class="btn btn-primary btn-sm" id="fqSave"><i class="ti ti-device-floppy"></i>Save FAQ</button></h2>
           <div id="fqList" class="fq-list"></div>

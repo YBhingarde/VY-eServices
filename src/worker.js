@@ -28,6 +28,8 @@ import { reports, cash, cashId, cashDay } from '../functions/api/admin/reports.j
 import { todo, leads, leadId, reminders, reminderId } from '../functions/api/admin/work.js';
 import { staff, staffId, activity } from '../functions/api/admin/staff.js';
 import { backup, restore } from '../functions/api/admin/backup.js';
+import { totpRoute } from '../functions/api/admin/security.js';
+import { calcConfigRoute, lookupRoute } from '../functions/api/calc.js';
 
 // [path or regex, module, access]. access applies to /api/admin/* only:
 //   'admin' (default) = admin only · 'staff' = staff may use every method · 'staff-read' = staff may only GET
@@ -40,6 +42,8 @@ const ROUTES = [
   ['/api/callback', callback],
   ['/api/site', site],
   ['/api/reviews', reviews],
+  ['/api/calc-config', calcConfigRoute],
+  ['/api/lookup', lookupRoute],
   [/^\/api\/media\/(\d+)$/, mediaId],
   ['/api/admin/me', me, 'staff'],
   ['/api/admin/stats', stats, 'staff'],
@@ -69,12 +73,14 @@ const ROUTES = [
   ['/api/admin/backup', backup],
   ['/api/admin/restore', restore],
   ['/api/admin/settings', settings],
+  ['/api/admin/totp', totpRoute],
   ['/api/admin/faqs', faqs],
   ['/api/admin/reviews', adminReviews],
   [/^\/api\/admin\/reviews\/(\d+)$/, adminReviewsId],
   ['/api/admin/media', media],
 ];
 
+const json405 = () => new Response(JSON.stringify({ ok: false, error: 'method_not_allowed' }), { status: 405, headers: { 'content-type': 'application/json' } });
 const json404 = () => new Response(JSON.stringify({ ok: false, error: 'not_found' }), { status: 404, headers: { 'content-type': 'application/json' } });
 
 export default {
@@ -95,8 +101,7 @@ export default {
         params = { id: m[1] };
       }
       const method = request.method.charAt(0) + request.method.slice(1).toLowerCase();
-      const fn = mod['onRequest' + method] || mod.onRequest;
-      if (!fn) return new Response('Method not allowed', { status: 405 });
+      const fn = mod['onRequest' + method] || mod.onRequest || (() => json405());
 
       const context = { request, env, params, access, waitUntil: (p) => ctx.waitUntil(p) };
       context.next = () => fn(context);
