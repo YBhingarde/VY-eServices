@@ -1,0 +1,7 @@
+-- Test data in the OLD format (before migration 0003): bills with paid / partial / pending states
+INSERT OR IGNORE INTO bills (id, receipt_no, bill_date, customer_name, mobile, address, service_key, service_name, ref_no, govt_fee, service_charge, other_charge, other_label, discount, total, paid, payment_mode, pay_status, work_status, note, created_at, updated_at) VALUES
+ (1, 'VY-2026-0001', '2026-11-02', 'रमेश पाटील', '9876543210', 'शिरूर', 'pan', 'पॅन कार्ड', 'ACK123', 107, 100, 0, '', 0, 207, 207, 'UPI', 'paid', 'done', '', '2026-11-02 10:00:00', '2026-11-02 10:00:00'),
+ (2, 'VY-2026-0002', '2026-11-15', 'सुनिता जाधव', '9123456789', '', 'bharti', 'DMER Staff Nurse भरती अर्ज', '', 1000, 150, 20, 'प्रिंट', 10, 1160, 500, 'Cash', 'partial', 'in_progress', 'call later', '2026-11-15 11:00:00', '2026-11-15 11:00:00'),
+ (3, 'VY-2026-0003', '2026-12-01', 'Amit Shah', '9988776655', 'Pune', 'udyam', 'Udyam Registration', '', 0, 200, 0, '', 0, 200, 0, 'UPI', 'pending', 'received', '', '2026-12-01 09:00:00', '2026-12-01 09:00:00'),
+ (4, 'VY-2026-0004', '2026-12-05', 'रमेश पाटील', '9876543210', 'शिरूर, पुणे', 'dl', 'ड्रायव्हिंग लायसन्स', '', 350, 150, 0, '', 0, 500, 500, 'Cash', 'paid', 'received', '', '2026-12-05 09:00:00', '2026-12-05 09:00:00');
+INSERT OR IGNORE INTO reviews (id, name, rating, comment, tool, lang, status, ip_hash) VALUES (1, 'Test', 5, 'छान सेवा', 'resize', 'mr', 'approved', 'x');

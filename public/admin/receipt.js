@@ -46,8 +46,27 @@
     return c;
   }
 
-  let B = null, lang = localStorage.getItem('vy_rc_lang') || 'mr';
+  let B = null, lang = localStorage.getItem('vy_rc_lang') || 'mr', fmt = localStorage.getItem('vy_rc_fmt') || 'a4';
+  const upiLink = (due) => `upi://pay?pa=${encodeURIComponent(VY.upiId)}&pn=${encodeURIComponent('VY E-Services')}&am=${due.toFixed(2)}&cu=INR&tn=${encodeURIComponent(B.receipt_no)}`;
+  // Compact receipt for 58 mm thermal printers
+  function renderThermal() {
+    const T = L[lang], b = B, due = Math.max(0, b.total - b.paid);
+    const row = (k, v, cls = '') => `<div class="row ${cls}"><span>${k}</span><span>${v}</span></div>`;
+    $('#out').innerHTML = `<div class="th">
+      <div class="c"><h2>VY E-SERVICES</h2><small>📞 ${esc(VY.phone)} · ${esc(location.host)}</small></div><div class="hr"></div>
+      <div class="c big">${T.title}</div>
+      ${row(T.rno, esc(b.receipt_no))}${row(T.date, dmy(b.bill_date))}${row(T.name, esc(b.customer_name))}${row(T.mobile, esc(b.mobile))}
+      <div>${T.svc}: <b>${esc(b.service_name)}</b></div>${b.ref_no ? `<div>${T.ref}: ${esc(b.ref_no)}</div>` : ''}<div class="hr"></div>
+      ${b.govt_fee ? row(T.govt, money(b.govt_fee)) : ''}${row(T.scharge, money(b.service_charge))}${b.other_charge ? row(T.other, money(b.other_charge)) : ''}${b.discount ? row(T.disc, '− ' + money(b.discount)) : ''}
+      <div class="hr"></div>${row(T.total, '₹ ' + money(b.total), 'big')}${row(T.paid + ' (' + esc(b.payment_mode || '-') + ')', money(b.paid))}${due > 0 ? row(T.due, money(due), 'big') : ''}
+      ${row(T.work, T.w[b.work_status])}<div class="hr"></div>
+      <div id="thQr"></div><div class="c"><small>${T.n3} ${esc(location.host)}/#status</small><br><b>${T.thanks}</b></div></div>`;
+    if (VY.upiId && due > 0) { const q = qrCanvas(upiLink(due)); $('#thQr').append(q); $('#thQr').insertAdjacentHTML('beforeend', `<div class="c"><small>${T.upi} ₹${money(due)}</small></div>`); }
+  }
   function render() {
+    document.getElementById('pageCss').textContent = fmt === 't58' ? '@page { size: 58mm auto; margin: 0; } @media print { .th { box-shadow: none; width: 58mm; } body { padding: 0; } }' : '@page { size: A4; margin: 10mm; }';
+    document.querySelectorAll('#fmt button').forEach((x) => x.classList.toggle('active', x.dataset.f === fmt));
+    if (fmt === 't58') { document.querySelectorAll('#lang button').forEach((x) => x.classList.toggle('active', x.dataset.l === lang)); return renderThermal(); }
     const T = L[lang], b = B, due = Math.max(0, b.total - b.paid);
     document.documentElement.lang = lang;
     document.title = `${b.receipt_no} | ${T.title}`;
@@ -97,13 +116,14 @@
     const qrs = $('#qrs');
     if (VY.upiId && due > 0) {
       const d = document.createElement('div'); d.className = 'qr';
-      d.append(qrCanvas(`upi://pay?pa=${encodeURIComponent(VY.upiId)}&pn=${encodeURIComponent('VY E-Services')}&am=${due.toFixed(2)}&cu=INR&tn=${encodeURIComponent(b.receipt_no)}`), T.upi);
+      d.append(qrCanvas(upiLink(due)), `${T.upi} ₹${money(due)}`);
       qrs.append(d);
     }
     if (VY.googleReviewLink) { const d = document.createElement('div'); d.className = 'qr'; d.append(qrCanvas(VY.googleReviewLink), T.review); qrs.append(d); }
     document.querySelectorAll('#lang button').forEach((x) => x.classList.toggle('active', x.dataset.l === lang));
   }
 
+  document.getElementById('fmt').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; fmt = x.dataset.f; localStorage.setItem('vy_rc_fmt', fmt); if (B) render(); });
   document.getElementById('lang').addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; lang = x.dataset.l; localStorage.setItem('vy_rc_lang', lang); if (B) render(); });
   $('#waBtn').addEventListener('click', () => {
     if (!B) return; const T = L[lang], due = Math.max(0, B.total - B.paid);
@@ -116,8 +136,8 @@
     try { // contact / UPI details saved in Admin > Settings
       const st = (await (await fetch('/api/site')).json()).settings || {};
       VY.phone = st.phone || VY.phone; VY.email = st.email || VY.email; VY.whatsapp = st.whatsapp || VY.whatsapp;
-      VY.upiId = st.upi_id || VY.upiId; VY.googleReviewLink = st.google_review_link || VY.googleReviewLink;
-    } catch (e) {}
+      VY.upiId = st.upi_id || ''; VY.googleReviewLink = st.google_review_link || VY.googleReviewLink;
+    } catch (e) { VY.upiId = ''; } // no UPI ID in Settings → no UPI QR
     try {
       const r = await fetch('/api/admin/bills/' + encodeURIComponent(id), { credentials: 'same-origin' });
       if (r.status === 401) { location.href = 'index.html'; return; }

@@ -905,3 +905,34 @@ body.ready .hero-art.brand .p-badge.b3 { animation: slideR .7s cubic-bezier(.2,.
   .sv2 .f small { font-size: .76rem; }
   .svc-stage { padding: 8px 0; }
 }
+
+/* ---------- Service document checklist modal ---------- */
+.sd-modal { text-align: left; max-height: calc(100vh - 36px); display: flex; flex-direction: column; }
+.sd-modal .sd-ic { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; font-size: 1.9rem; margin: 30px auto 10px; box-shadow: 0 0 0 5px #fff, var(--shadow); }
+.sd-modal h3 { text-align: center; }
+.sd-modal .sd-sub { text-align: center; font-size: .92rem; }
+.sd-list { list-style: none; overflow-y: auto; margin: 0 0 14px; padding: 4px; border-radius: 16px; background: rgba(255,255,255,.7); border: 1px solid var(--line); flex: 1; min-height: 0; }
+.sd-list label { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 10px; cursor: pointer; }
+.sd-list label:hover { background: rgba(10, 36, 99, .04); }
+.sd-list input { width: 18px; height: 18px; accent-color: var(--green); margin-top: 4px; flex: none; }
+.sd-modal .mbtns { grid-template-columns: 1fr; }
+
+/* ---------- Call-back form ---------- */
+.cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.cb-grid textarea, .cb-grid select { grid-column: 1 / -1; }
+.cb-grid textarea { resize: vertical; min-height: 60px; }
+.cb-box select.input { appearance: auto; }
+.ok-msg { color: var(--green); font-weight: 700; }
+@media (max-width: 480px) { .cb-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Rate card page ---------- */
+.rate-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 22px; }
+.rate { border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.rate .top { display: flex; gap: 12px; align-items: center; }
+.rate .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-size: 1.4rem; flex: none; }
+.rate b { color: var(--navy); line-height: 1.25; }
+.rate .d { color: var(--muted); font-size: .9rem; }
+.rate .amt { display: flex; gap: 8px; flex-wrap: wrap; }
+.rate .amt span { padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,.85); border: 1px solid var(--line); font-size: .85rem; color: var(--muted); font-weight: 600; }
+.rate .amt span em { display: block; font-style: normal; font-size: 1.15rem; color: var(--orange); font-weight: 800; }
+.rate .btn { margin-top: auto; }

@@ -1,4 +1,5 @@
 // ===== VY Admin Panel =====
+window.VYA = window.VYA || { pages: {}, role: 'admin' };
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -22,13 +23,20 @@
   // ---------- Login ----------
   function showLogin() { $('#app').hidden = true; $('#loginView').hidden = false; $('#pw').focus(); }
   async function boot() {
-    try { await api('admin/me'); $('#loginView').hidden = true; $('#app').hidden = false; api('admin/settings').then((r) => applySettings(r.settings)).catch(() => {}); go(location.hash.slice(1) || 'dash'); }
+    try {
+      const me = await api('admin/me'); VYA.role = me.role; VYA.user = me.user;
+      document.body.classList.toggle('staff', me.role === 'staff');
+      $('#whoName').textContent = me.role === 'staff' ? me.user : 'Yash Bhingarde'; $('#whoRole').textContent = me.role === 'staff' ? 'Staff' : 'Admin';
+      $('#loginView').hidden = true; $('#app').hidden = false;
+      if (me.role === 'admin') api('admin/settings').then((r) => applySettings(r.settings)).catch(() => {});
+      go(location.hash.slice(1) || 'dash');
+    }
     catch (e) { if (e.message !== 'unauthorized') { $('#loginErr').textContent = 'Server शी connect होत नाही (Functions / D1 setup तपासा).'; showLogin(); } }
   }
   $('#loginForm').addEventListener('submit', async (e) => {
     e.preventDefault(); $('#loginErr').textContent = '';
-    try { await api('login', { method: 'POST', body: { password: $('#pw').value } }); $('#pw').value = ''; boot(); }
-    catch (err) { $('#loginErr').textContent = err.message === 'wrong_password' ? 'Password चुकीचा आहे' : err.message === 'server_not_configured' ? 'ADMIN_PASSWORD / SESSION_SECRET सेट केलेले नाहीत' : 'Login झाले नाही'; }
+    try { await api('login', { method: 'POST', body: { username: $('#un').value.trim(), password: $('#pw').value, code: $('#otp') ? $('#otp').value.trim() : '' } }); $('#pw').value = ''; boot(); }
+    catch (err) { $('#loginErr').textContent = err.message === 'wrong_password' ? 'Username / Password चुकीचा आहे' : err.message === 'locked' ? 'खूप चुकीचे प्रयत्न झाले. 15 मिनिटांनी पुन्हा प्रयत्न करा.' : err.message === 'otp_required' ? (VYA.showOtp && VYA.showOtp(), '2FA code टाका (Authenticator app)') : err.message === 'wrong_otp' ? '2FA code चुकीचा आहे' : err.message === 'server_not_configured' ? 'ADMIN_PASSWORD / SESSION_SECRET सेट केलेले नाहीत' : 'Login झाले नाही'; }
   });
   $('#logout').addEventListener('click', async () => { await fetch('/api/logout', { method: 'POST' }); showLogin(); });
 
@@ -75,12 +83,14 @@
   function setBadges(s) {
     const put = (id, n) => { const el = $(id); el.hidden = !n; el.textContent = n > 99 ? '99+' : n; };
     put('#bdgWork', +s.work_pending || 0); put('#bdgRv', +(s.reviews && s.reviews.pending) || 0);
+    put('#bdgLeads', +s.leads_new || 0); put('#bdgRem', +s.reminders_due || 0); put('#bdgDues', +s.dues_count || 0);
   }
   const refreshBadges = () => api('admin/stats').then(setBadges).catch(() => {});
 
   // ---------- Pages ----------
   function go(page) {
     if (!$('#p-' + page)) page = 'dash';
+    if (VYA.role === 'staff' && $('#p-' + page).hasAttribute('data-admin')) page = 'dash';
     $$('.page').forEach((p) => p.classList.toggle('active', p.id === 'p-' + page));
     $$('[data-page]').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
     const cur = $(`#sideNav [data-page="${page}"] span`); $('#mTitle').textContent = cur ? cur.textContent : 'Admin';
@@ -88,22 +98,33 @@
     history.replaceState(null, '', '#' + page);
     scrollTo({ top: 0, behavior: 'smooth' });
     ({ dash: loadDash, bills: loadBills, bharti: loadBharti, services: loadServicesCMS, reviews: loadReviews, settings: loadSettings, bill: ensureServices })[page]?.();
+    VYA.pages[page]?.();
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-page],[data-go]'); if (b) { if (b.dataset.go === 'bill') resetBill(); go(b.dataset.page || b.dataset.go); } });
+  // Shared helpers for the extra admin pages (admin2.js)
+  Object.assign(VYA, { api, go, toast, esc, rs, dmy, today, WORK, PAY, refreshBadges, editBill: async (id) => { const j = await api('admin/bills/' + id); await ensureServices(); go('bill'); fillBill(j.item, j.payments); } });
 
   // ---------- Dashboard ----------
   async function loadDash() {
     try {
       const s = await api('admin/stats');
       setBadges(s);
+      if (s.staff) { // staff: no money figures
+        $('#tiles').innerHTML = `<div class="tile glass" data-go2="todo" style="cursor:pointer"><small><i class="ti ti-hourglass"></i>पूर्ण न झालेली कामे</small><b>${s.work_pending}</b></div>
+          <div class="tile glass or" data-go2="leads" style="cursor:pointer"><small><i class="ti ti-phone-call"></i>नवीन Call-back</small><b>${s.leads_new}</b></div>
+          <div class="tile glass rd" data-go2="reminders" style="cursor:pointer"><small><i class="ti ti-bell"></i>आजचे Reminders</small><b>${s.reminders_due}</b></div>`;
+        $('#dashMoney').hidden = true; return;
+      }
+      $('#dashMoney').hidden = false;
       $('#tiles').innerHTML = `
         <div class="tile glass"><small><i class="ti ti-file-text"></i>आजची कामे</small><b>${s.today_stats.n}</b></div>
         <div class="tile glass gr"><small><i class="ti ti-coin-rupee"></i>आजची कमाई</small><b>${rs(s.today_stats.earn)}</b></div>
         <div class="tile glass or"><small><i class="ti ti-calendar"></i>या महिन्याची कमाई</small><b>${rs(s.month_stats.earn)}</b></div>
         <div class="tile glass"><small><i class="ti ti-files"></i>या महिन्याची कामे</small><b>${s.month_stats.n}</b></div>
-        <div class="tile glass rd"><small><i class="ti ti-alert-circle"></i>बाकी पेमेंट</small><b>${rs(s.pending.due)}</b></div>
-        <div class="tile glass"><small><i class="ti ti-hourglass"></i>पूर्ण न झालेली कामे</small><b>${s.work_pending}</b></div>
-        <div class="tile glass or" data-go2="reviews" style="cursor:pointer"><small><i class="ti ti-star"></i>Reviews ${s.reviews && s.reviews.pending ? `(${s.reviews.pending} pending)` : ''}</small><b>${s.reviews && s.reviews.avg ? s.reviews.avg + ' ★' : '–'} <span style="font-size:.9rem;color:var(--muted)">${s.reviews ? s.reviews.n : 0}</span></b></div>`;
+        <div class="tile glass rd" data-go2="payments" style="cursor:pointer"><small><i class="ti ti-alert-circle"></i>बाकी पेमेंट</small><b>${rs(s.pending.due)}</b></div>
+        <div class="tile glass" data-go2="todo" style="cursor:pointer"><small><i class="ti ti-hourglass"></i>पूर्ण न झालेली कामे</small><b>${s.work_pending}</b></div>
+        <div class="tile glass or" data-go2="leads" style="cursor:pointer"><small><i class="ti ti-phone-call"></i>नवीन Call-back</small><b>${s.leads_new}</b></div>
+        <div class="tile glass or" data-go2="reviews" style="cursor:pointer" data-admin><small><i class="ti ti-star"></i>Reviews ${s.reviews && s.reviews.pending ? `(${s.reviews.pending} pending)` : ''}</small><b>${s.reviews && s.reviews.avg ? s.reviews.avg + ' ★' : '–'} <span style="font-size:.9rem;color:var(--muted)">${s.reviews ? s.reviews.n : 0}</span></b></div>`;
       const days = []; const base = new Date(s.today);
       for (let i = 13; i >= 0; i--) { const d = new Date(base); d.setDate(d.getDate() - i); days.push(d.toISOString().slice(0, 10)); }
       const map = Object.fromEntries(s.days.map((r) => [r.d, r.earn])), max = Math.max(1, ...days.map((d) => map[d] || 0));
@@ -111,7 +132,7 @@
       $('#recentTbl').innerHTML = billRows(s.recent, true);
     } catch (e) {}
   }
-  $('#tiles').addEventListener('click', (e) => { if (e.target.closest('[data-go2]')) go('reviews'); });
+  $('#tiles').addEventListener('click', (e) => { const t = e.target.closest('[data-go2]'); if (t) go(t.dataset.go2); });
   const exportLink = () => { const f = $('#exFrom').value, t = $('#exTo').value; $('#exportBtn').href = `/api/admin/export?from=${f}&to=${t}`; };
   $('#exFrom').addEventListener('change', exportLink); $('#exTo').addEventListener('change', exportLink); exportLink();
 
@@ -149,23 +170,31 @@
   });
   $('#fullPaid').addEventListener('click', () => { F.elements.paid.value = calc(); calc(); });
   function resetBill() {
-    EDIT_ID = null; F.reset(); F.elements.bill_date.value = today(); $('#billTitle').textContent = 'नवीन बिल'; $('#billErr').textContent = ''; calc();
+    EDIT_ID = null; F.reset(); $('#payBox').hidden = true; lockBill(false); $('#custHint').innerHTML = ''; F.elements.bill_date.value = today(); $('#billTitle').textContent = 'नवीन बिल'; $('#billErr').textContent = ''; calc();
   }
   $('#resetBill').addEventListener('click', resetBill);
-  function fillBill(b) {
+  function fillBill(b, payments) {
     EDIT_ID = b.id; $('#billTitle').textContent = 'बिल Edit: ' + b.receipt_no;
-    ['customer_name', 'mobile', 'bill_date', 'address', 'service_key', 'service_name', 'ref_no', 'govt_fee', 'service_charge', 'other_charge', 'other_label', 'discount', 'paid', 'payment_mode', 'work_status', 'note']
+    ['customer_name', 'mobile', 'bill_date', 'address', 'service_key', 'service_name', 'ref_no', 'govt_fee', 'service_charge', 'other_charge', 'other_label', 'discount', 'paid', 'payment_mode', 'work_status', 'note', 'due_date']
       .forEach((k) => { if (F.elements[k]) F.elements[k].value = b[k] ?? ''; });
-    calc();
+    calc(); lockBill(VYA.role === 'staff');
+    if (payments && VYA.renderPayments) VYA.renderPayments(b, payments);
+  }
+  // Staff may only change work status, ref no., note and due date of a saved bill
+  function lockBill(on) {
+    [...F.elements].forEach((el) => { if (el.name && !['work_status', 'ref_no', 'note', 'due_date'].includes(el.name)) el.disabled = on; });
+    $('#fullPaid').disabled = on;
   }
   F.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(F));
+    if (EDIT_ID && VYA.role === 'staff') { ['customer_name', 'mobile', 'service_name'].forEach((k) => { data[k] = F.elements[k].value; }); }
     if (!data.customer_name.trim() || data.mobile.length !== 10 || !data.service_name.trim()) { $('#billErr').textContent = 'नाव, 10 अंकी मोबाईल आणि सेवेचे नाव आवश्यक आहे.'; return; }
     $('#billErr').textContent = ''; $('#saveBill').disabled = true;
     try {
       let id = EDIT_ID;
-      if (EDIT_ID) await api('admin/bills/' + EDIT_ID, { method: 'PUT', body: data });
+      if (EDIT_ID && VYA.role === 'staff') { const d2 = {}; ['work_status', 'ref_no', 'note', 'due_date'].forEach((k) => { d2[k] = F.elements[k].value; }); await api('admin/bills/' + EDIT_ID, { method: 'PUT', body: d2 }); }
+      else if (EDIT_ID) await api('admin/bills/' + EDIT_ID, { method: 'PUT', body: data });
       else id = (await api('admin/bills', { method: 'POST', body: data })).id;
       toast('बिल save झाले ✅');
       window.open('receipt.html?id=' + id, '_blank');
@@ -190,9 +219,10 @@
         <td>${short ? WORK[b.work_status] : `<select class="sel-status" data-work>${Object.entries(WORK).map(([k, v]) => `<option value="${k}" ${k === b.work_status ? 'selected' : ''}>${v}</option>`).join('')}</select>`}</td>
         ${short ? '' : `<td><div class="acts">
           <a href="receipt.html?id=${b.id}" target="_blank" title="पावती / Print"><i class="ti ti-printer"></i></a>
-          <button data-wa title="WhatsApp"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i></button>
+          <button data-wa title="पावती WhatsApp"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i></button>
+          <button data-wast title="कामाचा स्टेटस WhatsApp"><i class="ti ti-message-forward" style="color:#25D366"></i></button>
           <button data-edit title="Edit"><i class="ti ti-edit"></i></button>
-          <button data-del class="del" title="Delete"><i class="ti ti-trash"></i></button></div></td>`}
+          <button data-del class="del" title="Delete" data-admin><i class="ti ti-trash"></i></button></div></td>`}
       </tr>`).join('') + '</tbody>';
   }
   async function loadBills() {
@@ -215,8 +245,9 @@
   $('#billsTbl').addEventListener('click', async (e) => {
     const tr = e.target.closest('tr[data-id]'); if (!tr) return;
     const b = BILLS.find((x) => x.id == tr.dataset.id); if (!b) return;
-    if (e.target.closest('[data-edit]')) { await ensureServices(); fillBill(b); go('bill'); fillBill(b); }
-    if (e.target.closest('[data-wa]')) window.open(`https://wa.me/91${b.mobile}?text=${encodeURIComponent(waBillText(b))}`, '_blank');
+    if (e.target.closest('[data-edit]')) VYA.editBill(b.id);
+    if (e.target.closest('[data-wa]')) window.open(`https://wa.me/91${b.mobile}?text=${encodeURIComponent(VYA.msg ? VYA.msg.receipt(b) : waBillText(b))}`, '_blank');
+    if (e.target.closest('[data-wast]')) window.open(`https://wa.me/91${b.mobile}?text=${encodeURIComponent(VYA.msg.status(b))}`, '_blank');
     if (e.target.closest('[data-del]') && confirm(`${b.receipt_no} हे बिल कायमचे delete करायचे?`)) {
       try { await api('admin/bills/' + b.id, { method: 'DELETE' }); toast('Delete झाले'); loadBills(); } catch (err) {}
     }
@@ -306,6 +337,10 @@
           <label>Icon<select data-k="icon">${ICONS.map((ic) => `<option ${ic === s.icon ? 'selected' : ''}>${ic}</option>`).join('')}</select></label>
           <label>Key (बदलू नका)<input data-k="key" value="${esc(s.key)}"></label>
         </div>
+        <details class="docs-ed"${s.docs_mr ? ' open' : ''}><summary><i class="ti ti-checklist"></i> लागणारी कागदपत्रे (website वर customer ✔ करून WhatsApp करतो)</summary>
+          <div class="fl3"><label>मराठी (एका ओळीत एक)<textarea data-k="docs_mr" rows="4">${esc(s.docs_mr)}</textarea></label>
+          <label>हिंदी<textarea data-k="docs_hi" rows="4">${esc(s.docs_hi)}</textarea></label>
+          <label>English<textarea data-k="docs_en" rows="4">${esc(s.docs_en)}</textarea></label></div></details>
         <div class="row2">
           <div class="sw">${COLORS.map((c) => `<button type="button" data-color="${c}" class="${c === s.color ? 'on' : ''}" style="background:${grad(c)}" aria-label="colour"></button>`).join('')}</div>
           <label class="tog"><span class="switch"><input type="checkbox" data-k="show_web" ${s.show_web ? 'checked' : ''}><span></span></span>Website वर दाखवा</label>

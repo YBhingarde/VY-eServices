@@ -4,6 +4,7 @@ import * as bharti from '../functions/api/bharti.js';
 import * as status from '../functions/api/status.js';
 import * as login from '../functions/api/login.js';
 import * as logout from '../functions/api/logout.js';
+import * as callback from '../functions/api/callback.js';
 import { onRequest as adminGuard } from '../functions/api/admin/_middleware.js';
 import * as me from '../functions/api/admin/me.js';
 import * as adminBharti from '../functions/api/admin/bharti/index.js';
@@ -21,23 +22,52 @@ import * as faqs from '../functions/api/admin/faqs.js';
 import * as adminReviews from '../functions/api/admin/reviews/index.js';
 import * as adminReviewsId from '../functions/api/admin/reviews/[id].js';
 import * as media from '../functions/api/admin/media.js';
+import { billPayments, paymentId, dues } from '../functions/api/admin/payments.js';
+import { customers, customerId } from '../functions/api/admin/customers.js';
+import { reports, cash, cashId, cashDay } from '../functions/api/admin/reports.js';
+import { todo, leads, leadId, reminders, reminderId } from '../functions/api/admin/work.js';
+import { staff, staffId, activity } from '../functions/api/admin/staff.js';
+import { backup, restore } from '../functions/api/admin/backup.js';
 
+// [path or regex, module, access]. access applies to /api/admin/* only:
+//   'admin' (default) = admin only · 'staff' = staff may use every method · 'staff-read' = staff may only GET
+// Handlers check finer rules themselves (e.g. staff may not delete a bill).
 const ROUTES = [
   ['/api/bharti', bharti],
   ['/api/status', status],
   ['/api/login', login],
   ['/api/logout', logout],
-  ['/api/admin/me', me],
-  ['/api/admin/bharti', adminBharti],
-  [/^\/api\/admin\/bharti\/(\d+)$/, adminBhartiId],
-  ['/api/admin/bills', adminBills],
-  [/^\/api\/admin\/bills\/(\d+)$/, adminBillsId],
-  ['/api/admin/services', services],
-  ['/api/admin/stats', stats],
-  ['/api/admin/export', exportCsv],
+  ['/api/callback', callback],
   ['/api/site', site],
   ['/api/reviews', reviews],
   [/^\/api\/media\/(\d+)$/, mediaId],
+  ['/api/admin/me', me, 'staff'],
+  ['/api/admin/stats', stats, 'staff'],
+  ['/api/admin/bills', adminBills, 'staff'],
+  [/^\/api\/admin\/bills\/(\d+)$/, adminBillsId, 'staff'],
+  [/^\/api\/admin\/bills\/(\d+)\/payments$/, billPayments, 'staff'],
+  [/^\/api\/admin\/payments\/(\d+)$/, paymentId, 'staff'],
+  ['/api/admin/dues', dues, 'staff'],
+  ['/api/admin/customers', customers, 'staff'],
+  [/^\/api\/admin\/customers\/(\d+)$/, customerId, 'staff'],
+  ['/api/admin/todo', todo, 'staff'],
+  ['/api/admin/leads', leads, 'staff'],
+  [/^\/api\/admin\/leads\/(\d+)$/, leadId, 'staff'],
+  ['/api/admin/reminders', reminders, 'staff'],
+  [/^\/api\/admin\/reminders\/(\d+)$/, reminderId, 'staff'],
+  ['/api/admin/services', services, 'staff-read'],
+  ['/api/admin/bharti', adminBharti],
+  [/^\/api\/admin\/bharti\/(\d+)$/, adminBhartiId],
+  ['/api/admin/export', exportCsv],
+  ['/api/admin/reports', reports],
+  ['/api/admin/cash', cash],
+  [/^\/api\/admin\/cash\/(\d+)$/, cashId],
+  [/^\/api\/admin\/cash\/day\/(\d{4}-\d{2}-\d{2})$/, cashDay],
+  ['/api/admin/staff', staff],
+  [/^\/api\/admin\/staff\/(\d+)$/, staffId],
+  ['/api/admin/activity', activity],
+  ['/api/admin/backup', backup],
+  ['/api/admin/restore', restore],
   ['/api/admin/settings', settings],
   ['/api/admin/faqs', faqs],
   ['/api/admin/reviews', adminReviews],
@@ -55,7 +85,7 @@ export default {
     // Not an API call: serve the static file
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
 
-    for (const [pattern, mod] of ROUTES) {
+    for (const [pattern, mod, access = 'admin'] of ROUTES) {
       let params = {};
       if (typeof pattern === 'string') {
         if (path !== pattern) continue;
@@ -68,11 +98,16 @@ export default {
       const fn = mod['onRequest' + method] || mod.onRequest;
       if (!fn) return new Response('Method not allowed', { status: 405 });
 
-      const context = { request, env, params, waitUntil: (p) => ctx.waitUntil(p) };
-      const run = () => fn(context);
-      // /api/admin/* requires a valid admin session
-      if (path.startsWith('/api/admin/')) return adminGuard({ ...context, next: run });
-      return run();
+      const context = { request, env, params, access, waitUntil: (p) => ctx.waitUntil(p) };
+      context.next = () => fn(context);
+      try {
+        // /api/admin/* requires a valid session (role checked per route)
+        if (path.startsWith('/api/admin/')) return await adminGuard(context);
+        return await fn(context);
+      } catch (e) {
+        console.error(path, e && e.message);
+        return new Response(JSON.stringify({ ok: false, error: 'server_error' }), { status: 500, headers: { 'content-type': 'application/json' } });
+      }
     }
     return json404();
   },

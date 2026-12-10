@@ -1,2 +1,3 @@
 import { json } from '../../../lib/util.js';
-export const onRequestGet = () => json({ ok: true });
+// Who is logged in (role decides which menu items the panel shows; the API enforces it again)
+export const onRequestGet = ({ user }) => json({ ok: true, role: user.r, user: user.u });

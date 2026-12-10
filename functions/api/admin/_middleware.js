@@ -1,8 +1,6 @@
-// /api/admin/*: no access without a valid login
-import { bad, checkToken, getCookie } from '../../../lib/util.js';
+// /api/admin/*: no access without a valid login (401); staff only where the route allows it (403)
+import { guard } from '../../../lib/auth.js';
 
-export async function onRequest({ request, env, next }) {
-  const ok = await checkToken(env.SESSION_SECRET, getCookie(request, 'vy_admin'));
-  if (!ok) return bad('unauthorized', 401);
-  return next();
+export function onRequest(ctx) {
+  return guard(ctx, ctx.access, ctx.next);
 }

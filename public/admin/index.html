@@ -22,7 +22,9 @@
     <form class="login glass" id="loginForm">
       <img src="../images/logo/vy-logo.png" alt="VY E-Services">
       <h1>Admin Login</h1>
-      <input class="input" type="password" id="pw" placeholder="Password" autocomplete="current-password" style="width:100%">
+      <input class="input" id="un" placeholder="Username (फक्त स्टाफसाठी)" autocomplete="username" autocapitalize="off" style="width:100%;margin-bottom:10px">
+      <input class="input" type="password" id="pw" placeholder="Password / PIN" autocomplete="current-password" style="width:100%">
+      <input class="input" id="otp" placeholder="2FA code (6 अंक)" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="width:100%;margin-top:10px" hidden>
       <div class="err" id="loginErr"></div>
       <button class="btn btn-navy" style="width:100%;margin-top:14px"><i class="ti ti-lock-open"></i>Login</button>
       <a href="../index.html" style="display:block;margin-top:14px;color:var(--muted)">← Website</a>
@@ -45,17 +47,29 @@
         <small class="side-sec"><span>कामकाज</span></small>
         <button data-page="dash" class="active" data-tip="डॅशबोर्ड"><i class="ti ti-layout-dashboard"></i><span>डॅशबोर्ड</span></button>
         <button data-page="bill" data-tip="नवीन बिल"><i class="ti ti-file-plus"></i><span>नवीन बिल</span></button>
-        <button data-page="bills" data-tip="बिल्स / कामे"><i class="ti ti-receipt"></i><span>बिल्स / कामे</span><em class="side-badge" id="bdgWork" hidden></em></button>
-        <small class="side-sec"><span>Website</span></small>
-        <button data-page="bharti" data-tip="भरती + Banner"><i class="ti ti-speakerphone"></i><span>भरती + Banner</span></button>
-        <button data-page="services" data-tip="सेवा"><i class="ti ti-apps"></i><span>सेवा</span></button>
-        <button data-page="reviews" data-tip="Reviews"><i class="ti ti-message-star"></i><span>Reviews</span><em class="side-badge" id="bdgRv" hidden></em></button>
-        <button data-page="settings" data-tip="Settings"><i class="ti ti-settings"></i><span>Settings</span></button>
+        <button data-page="bills" data-tip="बिल्स / कामे"><i class="ti ti-receipt"></i><span>बिल्स / कामे</span></button>
+        <button data-page="todo" data-tip="आजची कामे"><i class="ti ti-list-check"></i><span>आजची कामे (To-do)</span><em class="side-badge" id="bdgWork" hidden></em></button>
+        <button data-page="customers" data-tip="ग्राहक"><i class="ti ti-users"></i><span>ग्राहक</span></button>
+        <button data-page="payments" data-tip="बाकी पेमेंट"><i class="ti ti-cash-banknote"></i><span>बाकी पेमेंट</span><em class="side-badge" id="bdgDues" hidden></em></button>
+        <button data-page="leads" data-tip="Call-back"><i class="ti ti-phone-call"></i><span>Call-back requests</span><em class="side-badge" id="bdgLeads" hidden></em></button>
+        <button data-page="reminders" data-tip="Reminders"><i class="ti ti-bell-ringing"></i><span>Reminders</span><em class="side-badge" id="bdgRem" hidden></em></button>
+        <small class="side-sec" data-admin><span>हिशोब</span></small>
+        <button data-page="reports" data-tip="मासिक रिपोर्ट" data-admin><i class="ti ti-chart-bar"></i><span>मासिक रिपोर्ट</span></button>
+        <button data-page="cash" data-tip="कॅश बुक" data-admin><i class="ti ti-notebook"></i><span>रोजचे कॅश बुक</span></button>
+        <small class="side-sec" data-admin><span>Website</span></small>
+        <button data-page="bharti" data-tip="भरती + Banner" data-admin><i class="ti ti-speakerphone"></i><span>भरती + Banner</span></button>
+        <button data-page="services" data-tip="सेवा" data-admin><i class="ti ti-apps"></i><span>सेवा + कागदपत्रे</span></button>
+        <button data-page="reviews" data-tip="Reviews" data-admin><i class="ti ti-message-star"></i><span>Reviews</span><em class="side-badge" id="bdgRv" hidden></em></button>
+        <small class="side-sec" data-admin><span>System</span></small>
+        <button data-page="staff" data-tip="स्टाफ" data-admin><i class="ti ti-user-shield"></i><span>स्टाफ</span></button>
+        <button data-page="activity" data-tip="Activity log" data-admin><i class="ti ti-history"></i><span>Activity log</span></button>
+        <button data-page="backup" data-tip="Backup" data-admin><i class="ti ti-database-export"></i><span>Backup / Restore</span></button>
+        <button data-page="settings" data-tip="Settings" data-admin><i class="ti ti-settings"></i><span>Settings</span></button>
       </nav>
       <div class="side-foot">
         <a class="side-link" href="../index.html" target="_blank" rel="noopener" data-tip="Website बघा"><i class="ti ti-world"></i><span>Website बघा</span></a>
         <button class="side-link out" id="logout" type="button" data-tip="Logout"><i class="ti ti-logout"></i><span>Logout</span></button>
-        <div class="side-user"><span class="ava">Y</span><span class="nm"><b>Yash Bhingarde</b><small>Admin</small></span></div>
+        <div class="side-user"><span class="ava">Y</span><span class="nm"><b id="whoName">Yash Bhingarde</b><small id="whoRole">Admin</small></span></div>
       </div>
     </aside>
     <div class="side-dim" id="sideDim"></div>
@@ -73,6 +87,7 @@
       <section class="page active" id="p-dash">
         <h2>नमस्कार 👋 <span class="sp"></span><button class="btn btn-primary btn-sm" data-go="bill"><i class="ti ti-plus"></i>नवीन बिल</button></h2>
         <div class="tiles" id="tiles"></div>
+        <div id="dashMoney">
         <div class="panel glass" style="margin-top:16px">
           <b style="color:var(--navy)">मागील 14 दिवसांची कमाई (सेवा शुल्क)</b>
           <div class="bars" id="bars"></div>
@@ -84,6 +99,7 @@
           </h2>
           <div class="table-wrap"><table class="tbl" id="recentTbl"></table></div>
         </div>
+        </div>
       </section>
 
       <!-- ===== New / Edit bill ===== -->
@@ -93,8 +109,8 @@
           <div>
             <div class="panel glass">
               <div class="fgrid">
-                <div class="f"><label>ग्राहकाचे नाव <span class="req">*</span></label><input class="input" name="customer_name" required></div>
-                <div class="f"><label>मोबाईल <span class="req">*</span></label><input class="input" name="mobile" inputmode="numeric" maxlength="10" required></div>
+                <div class="f"><label>मोबाईल <span class="req">*</span></label><input class="input" name="mobile" inputmode="numeric" maxlength="10" required autocomplete="off"><span class="hint" id="custHint"></span></div>
+                <div class="f cust-f"><label>ग्राहकाचे नाव <span class="req">*</span></label><input class="input" name="customer_name" required autocomplete="off"><div class="sugg" id="custSugg" hidden></div></div>
                 <div class="f"><label>दिनांक</label><input class="input" type="date" name="bill_date"></div>
                 <div class="f full"><label>पत्ता (optional)</label><input class="input" name="address"></div>
                 <div class="f"><label>सेवा <span class="req">*</span></label><select class="input" name="service_key" id="svcSel"></select></div>
@@ -116,7 +132,19 @@
                 <div class="f money"><label>भरलेली रक्कम (₹)</label><input class="input" type="number" min="0" step="1" name="paid"><button type="button" class="btn btn-ghost btn-sm" id="fullPaid">पूर्ण भरले</button></div>
                 <div class="f"><label>पेमेंट प्रकार</label><select class="input" name="payment_mode"><option>UPI</option><option>Cash</option><option>Bank</option></select></div>
                 <div class="f"><label>कामाचा स्टेटस</label><select class="input" name="work_status"><option value="received">मिळाले</option><option value="in_progress">काम सुरू</option><option value="done">पूर्ण</option></select></div>
+                <div class="f"><label>काम पूर्ण करण्याची तारीख</label><input class="input" type="date" name="due_date"><span class="hint">To-do यादीत या तारखेनुसार दिसेल</span></div>
                 <div class="f full"><label>टीप (फक्त तुमच्यासाठी)</label><input class="input" name="note"></div>
+              </div>
+            </div>
+            <div class="panel glass" id="payBox" hidden>
+              <b class="sec-t"><i class="ti ti-cash"></i> पेमेंट्स (हप्ते)</b>
+              <div class="table-wrap"><table class="tbl" id="payTbl"></table></div>
+              <div class="pay-add">
+                <input class="input" type="number" min="1" step="1" id="payAmt" placeholder="रक्कम ₹">
+                <select class="input" id="payMode"><option>UPI</option><option>Cash</option><option>Bank</option></select>
+                <input class="input" type="date" id="payDate">
+                <input class="input" id="payNote" placeholder="टीप (optional)">
+                <button type="button" class="btn btn-primary btn-sm" id="payAdd"><i class="ti ti-plus"></i>पेमेंट जोडा</button>
               </div>
             </div>
           </div>
@@ -152,7 +180,7 @@
       </section>
 
       <!-- ===== Recruitment + Banner Maker ===== -->
-      <section class="page" id="p-bharti">
+      <section class="page" id="p-bharti" data-admin>
         <h2>भरती / योजना + Banner Maker <span class="sp"></span><button class="btn btn-primary btn-sm" id="bhNew"><i class="ti ti-plus"></i>नवीन भरती</button></h2>
         <div class="bh-layout">
           <div>
@@ -200,7 +228,7 @@
       </section>
 
       <!-- ===== Services (website cards + prices) ===== -->
-      <section class="page" id="p-services">
+      <section class="page" id="p-services" data-admin>
         <h2>सेवा (Website + Price) <span class="sp"></span><button class="btn btn-ghost btn-sm" id="sAdd"><i class="ti ti-plus"></i>नवीन सेवा</button><button class="btn btn-primary btn-sm" id="sSave"><i class="ti ti-device-floppy"></i>Save</button></h2>
         <p class="hint-line">इथे बदल केला की website वरचे सेवा cards आणि bill मधले charges दोन्ही बदलतात. "Website वर दाखवा" बंद केलं की card लपतो, पण bill साठी सेवा तशीच राहते.</p>
         <div id="svcList" class="svc-edit-list"></div>
@@ -208,7 +236,7 @@
       </section>
 
       <!-- ===== Reviews ===== -->
-      <section class="page" id="p-reviews">
+      <section class="page" id="p-reviews" data-admin>
         <h2>ग्राहकांचे Reviews <span class="sp"></span>
           <select class="input" id="rvFilter" style="flex:0 1 170px;min-width:0"><option value="">सर्व</option><option value="approved">Website वर</option><option value="pending">Pending</option><option value="hidden">लपवलेले</option></select>
         </h2>
@@ -217,7 +245,7 @@
       </section>
 
       <!-- ===== Settings + FAQ ===== -->
-      <section class="page" id="p-settings">
+      <section class="page" id="p-settings" data-admin>
         <h2>Settings <span class="sp"></span><button class="btn btn-primary btn-sm" id="stSave"><i class="ti ti-device-floppy"></i>Save Settings</button></h2>
         <form class="panel glass" id="stForm" novalidate>
           <b class="sec-t"><i class="ti ti-phone"></i> संपर्क</b>
@@ -253,6 +281,138 @@
           <div id="fqList" class="fq-list"></div>
         </div>
       </section>
+      <!-- ===== To-do: unfinished work ===== -->
+      <section class="page" id="p-todo">
+        <h2>आजची कामे (To-do) <span class="sp"></span><select class="input msg-lang" title="WhatsApp मेसेजची भाषा"><option value="mr">मेसेज: मराठी</option><option value="hi">मेसेज: हिंदी</option><option value="en">Message: English</option></select></h2>
+        <p class="hint-line">पूर्ण न झालेली कामे: आधी उशीर झालेली, मग आजची, मग पुढची. तारीख नसलेली कामे शेवटी.</p>
+        <div id="todoList" class="todo-list"></div>
+      </section>
+
+      <!-- ===== Customers ===== -->
+      <section class="page" id="p-customers">
+        <h2>ग्राहक <span class="sp"></span><button class="btn btn-primary btn-sm" id="cuNew"><i class="ti ti-user-plus"></i>नवीन ग्राहक</button></h2>
+        <div class="panel glass" id="cuFormBox" hidden>
+          <form id="cuForm" class="fgrid" novalidate>
+            <div class="f"><label>नाव <span class="req">*</span></label><input class="input" name="name"></div>
+            <div class="f"><label>मोबाईल <span class="req">*</span></label><input class="input" name="mobile" inputmode="numeric" maxlength="10"></div>
+            <div class="f full"><label>पत्ता / गाव</label><input class="input" name="address"></div>
+            <div class="f full"><label>टीप</label><textarea class="input" name="notes" rows="2"></textarea></div>
+            <div class="f full"><div class="err" id="cuErr"></div><div class="row-btns"><button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy"></i>Save</button><button class="btn btn-ghost" type="button" id="cuCancel">रद्द</button></div></div>
+          </form>
+        </div>
+        <div class="panel glass" id="cuListBox">
+          <div class="toolbar"><input class="input" id="cuQ" placeholder="शोधा: नाव, मोबाईल, गाव"></div>
+          <div class="table-wrap"><table class="tbl" id="cuTbl"></table></div>
+          <div class="pager"><span id="cuCount"></span><span><button class="btn btn-ghost btn-sm" id="cuPrev">←</button> <button class="btn btn-ghost btn-sm" id="cuNext">→</button></span></div>
+        </div>
+        <div id="cuDetail" hidden></div>
+      </section>
+
+      <!-- ===== Pending payments ===== -->
+      <section class="page" id="p-payments">
+        <h2>बाकी पेमेंट <span class="sp"></span><select class="input msg-lang"><option value="mr">मेसेज: मराठी</option><option value="hi">मेसेज: हिंदी</option><option value="en">Message: English</option></select></h2>
+        <div class="tiles" id="duTiles"></div>
+        <div class="panel glass">
+          <div class="toolbar"><input class="input" id="duQ" placeholder="शोधा: नाव, मोबाईल, Receipt No."></div>
+          <div class="table-wrap"><table class="tbl" id="duTbl"></table></div>
+          <div class="pager"><span id="duCount"></span><span><button class="btn btn-ghost btn-sm" id="duPrev">←</button> <button class="btn btn-ghost btn-sm" id="duNext">→</button></span></div>
+        </div>
+      </section>
+
+      <!-- ===== Call-back requests (leads) ===== -->
+      <section class="page" id="p-leads">
+        <h2>Call-back requests <span class="sp"></span>
+          <select class="input" id="ldFilter" style="flex:0 1 170px;min-width:0"><option value="">सर्व</option><option value="new">नवीन</option><option value="called">कॉल केला</option><option value="done">पूर्ण</option></select></h2>
+        <div id="ldList" class="lead-list"></div>
+        <div class="pager"><span id="ldCount"></span><span><button class="btn btn-ghost btn-sm" id="ldPrev">←</button> <button class="btn btn-ghost btn-sm" id="ldNext">→</button></span></div>
+      </section>
+
+      <!-- ===== Reminders ===== -->
+      <section class="page" id="p-reminders">
+        <h2>Reminders (शेवटची तारीख) <span class="sp"></span><select class="input msg-lang"><option value="mr">मेसेज: मराठी</option><option value="hi">मेसेज: हिंदी</option><option value="en">Message: English</option></select></h2>
+        <form class="panel glass fgrid" id="remForm" novalidate>
+          <div class="f"><label>ग्राहकाचे नाव <span class="req">*</span></label><input class="input" name="name"></div>
+          <div class="f"><label>मोबाईल</label><input class="input" name="mobile" inputmode="numeric" maxlength="10"></div>
+          <div class="f full"><label>कशाबद्दल <span class="req">*</span></label><input class="input" name="title" placeholder="उदा. पोलीस भरती फॉर्म, PAN अपडेट"></div>
+          <div class="f"><label>तारीख <span class="req">*</span></label><input class="input" type="date" name="due_date"></div>
+          <div class="f"><label>टीप</label><input class="input" name="note"></div>
+          <div class="f full"><div class="err" id="remErr"></div><button class="btn btn-primary" type="submit"><i class="ti ti-bell-plus"></i>Reminder जोडा</button></div>
+        </form>
+        <div id="remList"></div>
+      </section>
+
+      <!-- ===== Monthly report (admin) ===== -->
+      <section class="page" id="p-reports" data-admin>
+        <h2>मासिक रिपोर्ट <span class="sp"></span><input class="input" type="month" id="rpMonth" style="flex:0 1 170px;min-width:0"><a class="btn btn-ghost btn-sm" id="rpCsv"><i class="ti ti-file-spreadsheet"></i>CSV</a></h2>
+        <div class="tiles" id="rpTiles"></div>
+        <div class="panel glass"><b class="sec-t"><i class="ti ti-chart-bar"></i> दिवसानुसार (शासकीय फी / सेवा उत्पन्न)</b><div class="chart" id="rpChart"></div></div>
+        <div class="panel glass"><b class="sec-t"><i class="ti ti-chart-line"></i> मागील 12 महिने</b><div class="chart" id="rpMonths"></div></div>
+        <div class="panel glass"><b class="sec-t"><i class="ti ti-trophy"></i> सर्वात जास्त सेवा</b><div class="table-wrap"><table class="tbl" id="rpTop"></table></div></div>
+      </section>
+
+      <!-- ===== Cash book (admin) ===== -->
+      <section class="page" id="p-cash" data-admin>
+        <h2>रोजचे कॅश बुक <span class="sp"></span><input class="input" type="date" id="cbDate" style="flex:0 1 170px;min-width:0"></h2>
+        <div class="tiles" id="cbTiles"></div>
+        <div class="panel glass" id="cbAddBox">
+          <form id="cbForm" class="pay-add" novalidate>
+            <select class="input" name="kind"><option value="out">खर्च (−)</option><option value="in">इतर उत्पन्न (+)</option></select>
+            <input class="input" type="number" name="amount" min="1" step="1" placeholder="रक्कम ₹">
+            <input class="input" name="category" list="cbCats" placeholder="प्रकार: चहा, प्रिंटर, भाडे…">
+            <datalist id="cbCats"><option value="चहा / नाश्ता"><option value="प्रिंट / कागद"><option value="इंटरनेट / रिचार्ज"><option value="भाडे"><option value="वीज बिल"><option value="Xerox"><option value="इतर"></datalist>
+            <input class="input" name="note" placeholder="टीप">
+            <button class="btn btn-primary btn-sm" type="submit"><i class="ti ti-plus"></i>जोडा</button>
+          </form>
+        </div>
+        <div class="panel glass"><div class="table-wrap"><table class="tbl" id="cbTbl"></table></div>
+          <div class="row-btns" style="margin-top:12px"><button class="btn btn-navy" id="cbClose"><i class="ti ti-lock"></i>दिवस बंद करा (Day close)</button><button class="btn btn-ghost" id="cbReopen" hidden><i class="ti ti-lock-open"></i>दिवस पुन्हा उघडा</button></div></div>
+        <div class="panel glass"><b class="sec-t"><i class="ti ti-calendar-month"></i> या महिन्याचा नफा</b><div class="table-wrap"><table class="tbl" id="cbMonth"></table></div></div>
+      </section>
+
+      <!-- ===== Staff (admin) ===== -->
+      <section class="page" id="p-staff" data-admin>
+        <h2>स्टाफ</h2>
+        <p class="hint-line">स्टाफ बिल आणि ग्राहक बनवू/बघू शकतो, कामाचा स्टेटस बदलू शकतो. रिपोर्ट, कॅश बुक, Settings, Backup, स्टाफ यादी आणि Activity log त्यांना दिसत नाही. Login: username + PIN.</p>
+        <form class="panel glass fgrid" id="stfForm" novalidate>
+          <div class="f"><label>नाव <span class="req">*</span></label><input class="input" name="name"></div>
+          <div class="f"><label>Username <span class="req">*</span></label><input class="input" name="username" autocapitalize="off" placeholder="उदा. rahul"></div>
+          <div class="f"><label>PIN / Password <span class="req">*</span></label><input class="input" name="pin" type="password" autocomplete="new-password" placeholder="किमान 4 अक्षरे"></div>
+          <div class="f full"><div class="err" id="stfErr"></div><button class="btn btn-primary" type="submit"><i class="ti ti-user-plus"></i>स्टाफ जोडा</button></div>
+        </form>
+        <div class="panel glass"><div class="table-wrap"><table class="tbl" id="stfTbl"></table></div></div>
+      </section>
+
+      <!-- ===== Activity log (admin) ===== -->
+      <section class="page" id="p-activity" data-admin>
+        <h2>Activity log</h2>
+        <div class="panel glass">
+          <div class="toolbar">
+            <select class="input" id="acActor"><option value="">सर्व users</option></select>
+            <select class="input" id="acEntity"><option value="">सर्व प्रकार</option><option value="bill">बिल</option><option value="payment">पेमेंट</option><option value="customer">ग्राहक</option><option value="cash">कॅश</option><option value="bharti">भरती</option><option value="lead">Call-back</option><option value="reminder">Reminder</option><option value="staff">स्टाफ</option><option value="settings">Settings</option><option value="session">Login</option></select>
+            <select class="input" id="acAction"><option value="">सर्व क्रिया</option><option value="create">नवीन</option><option value="update">बदल</option><option value="delete">Delete</option><option value="login">Login</option><option value="restore">Restore</option></select>
+            <input class="input" type="date" id="acFrom"><input class="input" type="date" id="acTo">
+          </div>
+          <div class="table-wrap"><table class="tbl" id="acTbl"></table></div>
+          <div class="pager"><span id="acCount"></span><span><button class="btn btn-ghost btn-sm" id="acPrev">←</button> <button class="btn btn-ghost btn-sm" id="acNext">→</button></span></div>
+        </div>
+      </section>
+
+      <!-- ===== Backup / restore (admin) ===== -->
+      <section class="page" id="p-backup" data-admin>
+        <h2>Backup / Restore</h2>
+        <div class="panel glass">
+          <b class="sec-t"><i class="ti ti-download"></i> Backup download</b>
+          <p class="hint-line">सर्व डेटा (बिल्स, ग्राहक, पेमेंट्स, भरती, सेवा, settings…) एका JSON file मध्ये. Upload केलेले फोटो वेगळ्या file मध्ये (मोठे असतात). स्टाफचे PIN backup मध्ये येत नाहीत.</p>
+          <div class="row-btns"><button class="btn btn-primary" id="bkData"><i class="ti ti-database-export"></i>Full backup (JSON)</button><button class="btn btn-ghost" id="bkMedia"><i class="ti ti-photo-down"></i>फोटो backup (JSON)</button></div>
+          <div class="prog-line" id="bkProg"></div>
+        </div>
+        <div class="panel glass">
+          <b class="sec-t"><i class="ti ti-upload"></i> Restore</b>
+          <p class="hint-line">आधीचा backup निवडा. आधी किती rows आहेत ते दिसेल. Restore फक्त नवीन rows जोडतो, आताचा कोणताही डेटा बदलत किंवा delete होत नाही.</p>
+          <label class="btn btn-ghost"><i class="ti ti-file-upload"></i>Backup file निवडा<input type="file" id="rsFile" accept=".json,application/json" hidden></label>
+          <div id="rsInfo"></div>
+        </div>
+      </section>
     </main>
 
   </div>
@@ -263,5 +423,6 @@
   <script src="../js/config.js"></script>
   <script src="banner.js"></script>
   <script src="admin.js"></script>
+  <script src="admin2.js"></script>
 </body>
 </html>

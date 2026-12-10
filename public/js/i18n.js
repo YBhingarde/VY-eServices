@@ -172,7 +172,7 @@ function pick(row, field) {
 
 // ===== Text for the new design (3 languages) =====
 Object.assign(I18N.mr, {
-  'svc.fee': 'सेवा शुल्क ₹{n}', 'mq.t1': 'पारदर्शक फी', 'mq.t2': 'प्रत्येक कामाची पावती', 'mq.t3': 'कागदपत्रे सुरक्षित', 'mq.t4': 'घरबसल्या सेवा', 'mq.t5': 'मराठी · हिंदी · English', 'mq.t6': '21 मोफत टूल्स',
+  'svc.fee': 'सेवा शुल्क ₹{n}', 'mq.t1': 'पारदर्शक फी', 'mq.t2': 'प्रत्येक कामाची पावती', 'mq.t3': 'कागदपत्रे सुरक्षित', 'mq.t4': 'घरबसल्या सेवा', 'mq.t5': 'मराठी · हिंदी · English', 'mq.t6': '{n} मोफत टूल्स',
   'pb.new': 'नवीन अपडेट', 'pb.none': 'भरतीचे नवीन अपडेट्स', 'pb.feeL': 'फी', 'pb.fee': 'पावतीसह पारदर्शक फी', 'pb.docsL': 'सोपी प्रक्रिया', 'pb.docs': 'कागदपत्रे WhatsApp वर पाठवा', 'pb.left': '{n} दिवस बाकी', 'pb.today': 'आज शेवटचा दिवस',
   'nav.about': 'आमच्याबद्दल',
   'hero.rot': 'भरती अर्ज|PAN कार्ड|Udyam नोंदणी|कॉलेज प्रवेश|डिजिटल सही|PF सेवा',
@@ -212,7 +212,7 @@ Object.assign(I18N.mr, {
   'tl.qr': 'QR Code बनवा', 'tl.qr.d': 'Link, UPI, text साठी QR',
 });
 Object.assign(I18N.hi, {
-  'svc.fee': 'सेवा शुल्क ₹{n}', 'mq.t1': 'पारदर्शक फीस', 'mq.t2': 'हर काम की रसीद', 'mq.t3': 'दस्तावेज़ सुरक्षित', 'mq.t4': 'घर बैठे सेवा', 'mq.t5': 'मराठी · हिंदी · English', 'mq.t6': '21 मुफ़्त टूल्स',
+  'svc.fee': 'सेवा शुल्क ₹{n}', 'mq.t1': 'पारदर्शक फीस', 'mq.t2': 'हर काम की रसीद', 'mq.t3': 'दस्तावेज़ सुरक्षित', 'mq.t4': 'घर बैठे सेवा', 'mq.t5': 'मराठी · हिंदी · English', 'mq.t6': '{n} मुफ़्त टूल्स',
   'pb.new': 'नया अपडेट', 'pb.none': 'भर्ती के नए अपडेट्स', 'pb.feeL': 'फीस', 'pb.fee': 'रसीद के साथ पारदर्शक फीस', 'pb.docsL': 'आसान प्रक्रिया', 'pb.docs': 'दस्तावेज़ WhatsApp पर भेजें', 'pb.left': '{n} दिन बाकी', 'pb.today': 'आज आखिरी दिन',
   'nav.about': 'हमारे बारे में',
   'hero.rot': 'भर्ती आवेदन|PAN कार्ड|Udyam पंजीकरण|कॉलेज प्रवेश|डिजिटल सिग्नेचर|PF सेवा',
@@ -252,7 +252,7 @@ Object.assign(I18N.hi, {
   'tl.qr': 'QR Code बनाएँ', 'tl.qr.d': 'Link, UPI, text के लिए QR',
 });
 Object.assign(I18N.en, {
-  'svc.fee': 'Service fee ₹{n}', 'mq.t1': 'Transparent fees', 'mq.t2': 'Receipt for every job', 'mq.t3': 'Documents kept safe', 'mq.t4': 'Service from home', 'mq.t5': 'Marathi · Hindi · English', 'mq.t6': '21 free tools',
+  'svc.fee': 'Service fee ₹{n}', 'mq.t1': 'Transparent fees', 'mq.t2': 'Receipt for every job', 'mq.t3': 'Documents kept safe', 'mq.t4': 'Service from home', 'mq.t5': 'Marathi · Hindi · English', 'mq.t6': '{n} free tools',
   'pb.new': 'Latest update', 'pb.none': 'New recruitment updates', 'pb.feeL': 'Fees', 'pb.fee': 'Transparent fees with receipt', 'pb.docsL': 'Simple process', 'pb.docs': 'Send documents on WhatsApp', 'pb.left': '{n} days left', 'pb.today': 'Last day today',
   'nav.about': 'About',
   'hero.rot': 'Job applications|PAN Card|Udyam registration|College admission|Digital signature|PF services',
@@ -316,3 +316,29 @@ const TOOLS = [
   { id: 'days', cat: 'calc', icon: 'ti-calendar-time', c: '#5B3FD9,#3E25B0' },
   { id: 'qr', cat: 'text', icon: 'ti-qrcode', c: '#0A2463,#163C8C' },
 ];
+
+// ===== Call-back form, service document checklist, rate card =====
+Object.assign(I18N.mr, {
+  'cb.title': 'आम्ही तुम्हाला call करू', 'cb.sub': 'नाव आणि मोबाईल नंबर द्या, आम्ही लवकरच फोन करू.', 'cb.name': 'तुमचे नाव', 'cb.mobile': 'मोबाईल नंबर', 'cb.service': 'कोणती सेवा हवी?', 'cb.any': 'माहीत नाही / इतर',
+  'cb.msg': 'काही सांगायचे आहे? (optional)', 'cb.send': 'Call-back मागवा', 'cb.ok': 'धन्यवाद! 🙏 आम्ही लवकरच तुम्हाला फोन करू.', 'cb.err': 'पाठवता आले नाही. कृपया WhatsApp करा.',
+  'cb.errMany': 'आज आधीच request आली आहे. आम्ही लवकरच call करू.', 'cb.errLink': 'मेसेजमध्ये link टाकू नका', 'cb.errIn': 'नाव आणि 10 अंकी मोबाईल नंबर टाका',
+  'sd.title': 'या सेवेसाठी लागणारी कागदपत्रे', 'sd.send': 'WhatsApp वर पाठवा', 'sd.none': 'कागदपत्रांची यादी नंतर WhatsApp वर सांगू.',
+  'rates.title': 'सेवा दर पत्रक', 'rates.sub': 'आमचे सेवा शुल्क. शासकीय फी (असल्यास) वेगळी आणि पावतीवर स्पष्ट दाखवली जाते.', 'rates.svc': 'सेवा', 'rates.fee': 'सेवा शुल्क', 'rates.govt': 'शासकीय फी (अंदाजे)',
+  'rates.note': 'दर बदलू शकतात. अंतिम रक्कम काम सुरू करण्याआधी सांगितली जाते.', 'rates.empty': 'दर पत्रक लवकरच येईल. दरासाठी WhatsApp करा.', 'rates.ask': 'विचारा', 'rates.link': 'सेवा दर पत्रक', 'rates.from': '₹{n} पासून',
+});
+Object.assign(I18N.hi, {
+  'cb.title': 'हम आपको call करेंगे', 'cb.sub': 'नाम और मोबाइल नंबर दें, हम जल्द ही फ़ोन करेंगे.', 'cb.name': 'आपका नाम', 'cb.mobile': 'मोबाइल नंबर', 'cb.service': 'कौन सी सेवा चाहिए?', 'cb.any': 'पता नहीं / अन्य',
+  'cb.msg': 'कुछ कहना है? (optional)', 'cb.send': 'Call-back मँगवाएँ', 'cb.ok': 'धन्यवाद! 🙏 हम जल्द ही आपको फ़ोन करेंगे.', 'cb.err': 'भेजा नहीं जा सका. कृपया WhatsApp करें.',
+  'cb.errMany': 'आज पहले ही request आ चुकी है. हम जल्द call करेंगे.', 'cb.errLink': 'मैसेज में link न डालें', 'cb.errIn': 'नाम और 10 अंकों का मोबाइल नंबर डालें',
+  'sd.title': 'इस सेवा के लिए ज़रूरी दस्तावेज़', 'sd.send': 'WhatsApp पर भेजें', 'sd.none': 'दस्तावेज़ों की सूची बाद में WhatsApp पर बताएँगे.',
+  'rates.title': 'सेवा रेट लिस्ट', 'rates.sub': 'हमारा सेवा शुल्क. सरकारी फीस (यदि हो) अलग है और रसीद पर साफ़ दिखाई जाती है.', 'rates.svc': 'सेवा', 'rates.fee': 'सेवा शुल्क', 'rates.govt': 'सरकारी फीस (अनुमानित)',
+  'rates.note': 'दर बदल सकते हैं. अंतिम राशि काम शुरू करने से पहले बताई जाती है.', 'rates.empty': 'रेट लिस्ट जल्द आएगी. रेट के लिए WhatsApp करें.', 'rates.ask': 'पूछें', 'rates.link': 'सेवा रेट लिस्ट', 'rates.from': '₹{n} से',
+});
+Object.assign(I18N.en, {
+  'cb.title': 'We will call you', 'cb.sub': 'Leave your name and mobile number and we will call you shortly.', 'cb.name': 'Your name', 'cb.mobile': 'Mobile number', 'cb.service': 'Which service do you need?', 'cb.any': 'Not sure / other',
+  'cb.msg': 'Anything to add? (optional)', 'cb.send': 'Request a call back', 'cb.ok': 'Thank you! 🙏 We will call you shortly.', 'cb.err': 'Could not send. Please WhatsApp us.',
+  'cb.errMany': 'We already have your request today. We will call you soon.', 'cb.errLink': 'Please don\'t add links', 'cb.errIn': 'Enter your name and a 10-digit mobile number',
+  'sd.title': 'Documents needed for this service', 'sd.send': 'Send on WhatsApp', 'sd.none': 'We will share the document list on WhatsApp.',
+  'rates.title': 'Service rate card', 'rates.sub': 'Our service charges. Government fees (if any) are separate and shown clearly on the receipt.', 'rates.svc': 'Service', 'rates.fee': 'Service charge', 'rates.govt': 'Govt fee (approx.)',
+  'rates.note': 'Rates may change. The final amount is confirmed before we start.', 'rates.empty': 'Rate card coming soon. WhatsApp us for rates.', 'rates.ask': 'Ask', 'rates.link': 'Service rate card', 'rates.from': 'from ₹{n}',
+});

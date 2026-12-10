@@ -8,9 +8,15 @@
     "dev": "wrangler dev --port 8788",
     "deploy": "wrangler deploy",
     "migrate:local": "wrangler d1 execute vy-db --local --file=migrations/0002_cms.sql",
-    "migrate:remote": "wrangler d1 execute vy-db --remote --file=migrations/0002_cms.sql"
+    "migrate:remote": "wrangler d1 execute vy-db --remote --file=migrations/0002_cms.sql",
+    "migrate3:local": "wrangler d1 execute vy-db --local --file=migrations/0003_business.sql",
+    "migrate3:remote": "wrangler d1 execute vy-db --remote --file=migrations/0003_business.sql",
+    "test:db": "node tests/db-check.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "dev:test": "wrangler dev --port 8788 --env-file tests/.env.test --persist-to .wrangler-test"
   },
   "devDependencies": {
+    "playwright": "^1.65.2",
     "wrangler": "^4.171.1"
   },
   "private": true

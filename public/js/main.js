@@ -24,6 +24,8 @@
     { key: 'recharge', icon: 'ti-device-mobile', c: '#2563EB,#1D4ED8' },
     { key: 'other', icon: 'ti-dots', c: '#FF7A00,#FF4D00' },
   ];
+  // Tool counts always come from the TOOLS list
+  ['#stTools', '#twNum'].forEach((id) => { const el = document.querySelector(id); if (el) el.dataset.count = TOOLS.length; });
   const svcName = (s) => (s.name_mr ? pick(s, 'name') : t('svc.' + s.key));
   const svcDesc = (s) => (s.desc_mr ? pick(s, 'desc') : '');
 
@@ -125,7 +127,53 @@
   $('#services').addEventListener('click', (e) => {
     const b = e.target.closest('[data-svc]'); if (!b) return;
     const sv = SERVICES.find((x) => x.key === b.dataset.svc);
+    if (sv && svcDocsOf(sv).length) return openSvcDocs(sv);
     window.open(wa(t('wa.service', { s: sv ? svcName(sv) : b.dataset.svc })), '_blank', 'noopener');
+  });
+
+  // ---------- Service document checklist: tick what you have, send the list on WhatsApp ----------
+  const svcDocsOf = (s) => (s.docs_mr ? pick(s, 'docs') : '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  let SD = null;
+  function sdLink() {
+    const docs = svcDocsOf(SD), have = $$('#sdList input').filter((c) => c.checked).map((c) => +c.dataset.i);
+    let msg = t('wa.service', { s: svcName(SD) });
+    if (have.length) msg += `\n\n✅ ${t('wa.have')}\n` + have.map((i) => '• ' + docs[i]).join('\n');
+    const miss = docs.filter((_, i) => !have.includes(i));
+    if (miss.length && have.length) msg += `\n\n❌ ${t('wa.missing')}\n` + miss.map((d) => '• ' + d).join('\n');
+    $('#sdSend').href = wa(msg);
+  }
+  function openSvcDocs(sv) {
+    SD = sv; $('#sdTitle').textContent = svcName(sv);
+    $('#sdIc').style.background = `linear-gradient(135deg,${sv.c})`; $('#sdIc').innerHTML = `<i class="ti ${esc(sv.icon)}"></i>`;
+    $('#sdList').innerHTML = svcDocsOf(sv).map((d, i) => `<li><label><input type="checkbox" data-i="${i}"><span>${esc(d)}</span></label></li>`).join('');
+    sdLink(); $('#svcDocs').classList.add('open');
+  }
+  const closeSd = () => $('#svcDocs').classList.remove('open');
+  $('#sdList').addEventListener('change', sdLink);
+  $('#sdX').addEventListener('click', closeSd); $('#sdSend').addEventListener('click', () => setTimeout(closeSd, 300));
+  $('#svcDocs').addEventListener('click', (e) => { if (e.target.id === 'svcDocs') closeSd(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSd(); });
+  document.addEventListener('langchange', () => { if (SD && $('#svcDocs').classList.contains('open')) openSvcDocs(SD); });
+
+  // ---------- Call-back request ----------
+  function fillCbServices() {
+    const sel = $('#cbSvc'), cur = sel.selectedIndex;
+    sel.innerHTML = `<option value="">${esc(t('cb.service'))}</option>` + SERVICES.map((s) => `<option>${esc(svcName(s))}</option>`).join('') + `<option>${esc(t('cb.any'))}</option>`;
+    if (cur > 0) sel.selectedIndex = cur;
+  }
+  $('#cbMobile').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
+  $('#cbForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('#cbName').value.trim(), mobile = $('#cbMobile').value.trim(), out = $('#cbResult');
+    if (name.length < 2 || !/^[6-9]\d{9}$/.test(mobile)) { out.innerHTML = `<div class="err">${t('cb.errIn')}</div>`; return; }
+    $('#cbSend').disabled = true;
+    try {
+      const r = await fetch('/api/callback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, mobile, service: $('#cbSvc').value, message: $('#cbMsg').value.trim(), lang: getLang() }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      out.innerHTML = `<div class="ok-msg"><i class="ti ti-circle-check"></i> ${t('cb.ok')}</div>`; $('#cbForm').reset();
+    } catch (err) { out.innerHTML = `<div class="err">${t(err.message === 'too_many' ? 'cb.errMany' : err.message === 'links_not_allowed' ? 'cb.errLink' : err.message === 'invalid' ? 'cb.errIn' : 'cb.err')}</div>`; }
+    finally { $('#cbSend').disabled = false; }
   });
 
   // Touch: holding a finger on a row pauses it (mouse hover already pauses via CSS)
@@ -346,7 +394,7 @@
     const rating = SITE && SITE.rating && SITE.rating.count ? `<span class="mi star">★ ${SITE.rating.avg} · ${esc(t('rv.count', { n: SITE.rating.count }))}</span>` : '';
     const ann = announce() ? `<span class="mi ann">📢 ${esc(announce())}</span>` : '';
     const quotes = (SITE && SITE.reviews ? SITE.reviews.filter((r) => r.comment).slice(0, 6) : []).map((r) => `<span class="mi quote">“${esc(r.comment.slice(0, 70))}${r.comment.length > 70 ? '…' : ''}” <b>– ${esc(r.name)}</b></span>`).join('');
-    fill('#mq3', ann + rating + ['mq.t1', 'mq.t2', 'mq.t3', 'mq.t4', 'mq.t5', 'mq.t6'].map((k) => `<span class="mi trust"><i class="ti ti-circle-check"></i>${esc(t(k))}</span>`).join('') + quotes);
+    fill('#mq3', ann + rating + ['mq.t1', 'mq.t2', 'mq.t3', 'mq.t4', 'mq.t5', 'mq.t6'].map((k) => `<span class="mi trust"><i class="ti ti-circle-check"></i>${esc(t(k, { n: TOOLS.length }))}</span>`).join('') + quotes);
   }
 
   // ---------- Reviews + FAQ (from the admin panel) ----------
@@ -389,7 +437,7 @@
   }
   $('#rvOpen').addEventListener('click', openSiteReview);
   $('#rvRows').addEventListener('click', (e) => { if (e.target.closest('[data-rv-open]')) openSiteReview(); });
-  function renderAll() { setupContact(); onlineStatus(); renderServices(); renderBharti(); renderMarquee(); renderReviews(); renderFaqs(); }
+  function renderAll() { fillCbServices(); setupContact(); onlineStatus(); renderServices(); renderBharti(); renderMarquee(); renderReviews(); renderFaqs(); }
 
   // ---------- Tool wall: every tool in moving, tilted columns + category highlight ----------
   const TW_CATS = { all: 'ti-apps', photo: 'ti-photo', pdf: 'ti-file-type-pdf', calc: 'ti-calculator', text: 'ti-keyboard' };

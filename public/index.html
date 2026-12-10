@@ -69,7 +69,7 @@
         </div>
         <div class="stats">
           <div class="stat glass"><b id="stSvc" data-count="11" data-suffix="+">0</b><small data-i18n="st.services"></small></div>
-          <div class="stat glass"><b data-count="21" data-suffix="">0</b><small data-i18n="st.tools"></small></div>
+          <div class="stat glass"><b id="stTools" data-count="0" data-suffix="">0</b><small data-i18n="st.tools"></small></div>
           <div class="stat glass"><b data-count="3" data-suffix="">0</b><small data-i18n="st.langs"></small></div>
           <div class="stat glass"><b data-count="100" data-suffix="%">0</b><small data-i18n="st.online"></small></div>
         </div>
@@ -136,7 +136,7 @@
 
     <!-- ===== Services ===== -->
     <section class="container block" id="services">
-      <div class="sec-head reveal"><div><span class="eyebrow" data-i18n="nav.services"></span><h2 data-i18n="services.title">आमच्या सेवा</h2><p data-i18n="services.sub"></p></div></div>
+      <div class="sec-head reveal"><div><span class="eyebrow" data-i18n="nav.services"></span><h2 data-i18n="services.title">आमच्या सेवा</h2><p data-i18n="services.sub"></p></div><a class="btn btn-ghost btn-sm" href="rates"><i class="ti ti-list-numbers"></i><span data-i18n="rates.link"></span></a></div>
       <div class="svc-stage reveal" id="svcStage"><span class="st-light"></span><div class="svc-rows" id="svcRows"></div></div>
       <div class="grid svc-grid" id="svcGrid" hidden></div>
     </section>
@@ -147,7 +147,7 @@
       <!-- Tool wall: info on the left, all tools moving in tilted columns on the right -->
       <div class="tw reveal" id="toolWall">
         <div class="tw-info">
-          <div class="tw-count"><b class="tw-num" id="twNum" data-count="21" data-suffix="">0</b><span><strong data-i18n="tw.free"></strong><small data-i18n="tw.no"></small></span></div>
+          <div class="tw-count"><b class="tw-num" id="twNum" data-count="0" data-suffix="">0</b><span><strong data-i18n="tw.free"></strong><small data-i18n="tw.no"></small></span></div>
           <div class="tw-cats" id="twCats" role="group"></div>
           <ul class="tw-pts">
             <li><i class="ti ti-shield-lock"></i><span data-i18n="tw.p1"></span></li>
@@ -236,6 +236,23 @@
       </div>
     </section>
 
+    <!-- ===== Call-back request ===== -->
+    <section class="container block" id="callback">
+      <div class="status-box glass reveal cb-box">
+        <div><span class="eyebrow"><i class="ti ti-phone-call"></i> Call-back</span><h2 style="color:var(--navy);font-size:1.7rem;font-weight:800;line-height:1.2" data-i18n="cb.title"></h2><p style="color:var(--muted)" data-i18n="cb.sub"></p></div>
+        <form id="cbForm" novalidate>
+          <div class="cb-grid">
+            <input class="input" id="cbName" data-i18n-ph="cb.name" maxlength="60" autocomplete="name">
+            <input class="input" id="cbMobile" data-i18n-ph="cb.mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national">
+            <select class="input" id="cbSvc" aria-label="service"></select>
+            <textarea class="input" id="cbMsg" data-i18n-ph="cb.msg" maxlength="300" rows="2"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" id="cbSend"><i class="ti ti-phone-call"></i><span data-i18n="cb.send"></span></button>
+          <div class="result" id="cbResult" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
     <!-- ===== Contact ===== -->
     <section class="container block" id="contact">
       <div class="sec-head reveal"><div><span class="eyebrow" data-i18n="nav.contact"></span><h2 data-i18n="contact.title"></h2></div></div>
@@ -282,6 +299,18 @@
         <a class="btn btn-navy" href="#bharti" id="popSee"><i class="ti ti-briefcase"></i><span data-i18n="pop.see"></span></a>
       </div>
       <button class="later" id="popLater" data-i18n="pop.close"></button>
+    </div>
+  </div>
+
+  <!-- Service: document checklist → WhatsApp -->
+  <div class="modal-bg" id="svcDocs" role="dialog" aria-modal="true" aria-labelledby="sdTitle">
+    <div class="modal sd-modal">
+      <button class="x" id="sdX" aria-label="Close"><i class="ti ti-x"></i></button>
+      <span class="ic sd-ic" id="sdIc"></span>
+      <h3 id="sdTitle"></h3>
+      <p class="sd-sub"><b data-i18n="sd.title"></b> · <span data-i18n="bh.docs.hint"></span></p>
+      <ul class="sd-list" id="sdList"></ul>
+      <div class="mbtns"><a class="btn btn-wa" id="sdSend" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i><span data-i18n="sd.send"></span></a></div>
     </div>
   </div>
 
