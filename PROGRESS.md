@@ -2,7 +2,7 @@
 
 Status legend: `todo` · `done` · `skipped (reason)`
 
-**Next step:** Phase 8 – Document generators
+**Next step:** Last – dark mode toggle, then final regression + README / REPORT
 
 ## Step 0
 - [done] Read codebase, backup `.wrangler/state` → `../vy-backup/state-20261210-1221`
@@ -81,8 +81,15 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - [done] Tests: `tests/lang-unit.mjs` (112 checks: क्ष ज्ञ श्र र्य र्का, all matras, nukta, digits, 40 round-trip words, phonetic, graphemes) and `tests/ui-phase7.mjs` (69 checks desktop + mobile, clipboard, 3 languages, no horizontal scroll)
 - [done] Bugs found while testing: the original kru2uni clean-up "्र्" → "र्" broke त्र्य (स्वातंत्र्य) → removed; reph inside त्र्य was mis-detected → look-behind; nukta letters normalised (NFC) both ways; ç / Ý (प्र / फ्र glyphs) replaced by the common iz / Qz
 
-## Phase 8 – Document generators
-- [todo] Biodata/resume · lagna biodata · hamipatra · Marathi arj
+## Phase 8 – Document generators (commit "Phase 8")
+- [done] `js/tools-docs.js` + `js/i18n-docs.js`: 4 tools sharing one form builder, live A4 preview (scaled to the column, sticky on desktop), print via `window.print()` with `@page A4` and a print-only copy of the document (`#docPrint`); the PDF file name comes from the person's name (page title during printing)
+- [done] Resume / biodata: photo (centre-cropped 3:4), contact, objective, education / experience / extra as one-line-per-entry lists, skills, personal table, declaration, place / date / signature
+- [done] Lagna biodata: editable top line (॥ श्री गणेशाय नमः ॥ / English), photo, personal / kundali (2 pairs per row) / family / contact / expectations; a fully filled biodata fits on one A4 page (checked with Chrome's PDF output)
+- [done] Hamipatra: residence / income / own text, man / woman verb forms (देतो / देते, करता / करती हूँ), empty values print as ______ to fill by hand, income in Indian format, financial year pre-filled
+- [done] Arj: samples (leave, certificate, bonafide, complaint, blank) fill subject + text in the document language; प्रति / विषय / संदर्भ / महोदय / आपला–आपली विश्वासू / सोबत layout
+- [done] Every document can be made in मराठी / हिंदी / English independent of the site language; form details + photo are saved only in the browser (localStorage), "clear all" button
+- [done] Tests: `tests/ui-phase8.mjs` (83 checks desktop + mobile: preview, saving + reload, reset, print mode shows only the document, Chrome PDF = 1 A4 page with the text, HTML injection, gender forms, language switches)
+- [done] Bugs found while testing: a full biodata ran onto page 2 → compact rows + 2-column kundali table; the last change before leaving the page could be lost to the save delay → flush on pagehide / visibilitychange
 
 ## Last
 - [todo] Dark mode toggle
@@ -116,3 +123,4 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - Kruti Dev: the site cannot ship the Kruti Dev font (licence), so Kruti text is shown as typed (Latin letters) with a note to pick "Kruti Dev 010" in Word. ASCII digits stay as they are; Devanagari digits map to the Kruti digit glyphs.
 - Typing test WPM for Marathi / Hindi uses the same rule as English (5 characters = 1 word, Unicode characters), errors counted per visible letter.
 - Phonetic typing: a consonant at the end of a word keeps its "a" (kamal → कमल); `~` gives a halant. Text in {braces} is not converted.
+- Documents print through the browser (`window.print()`), not a PDF library: this shapes Devanagari correctly everywhere and "Save as PDF" is built into Chrome / Android. The hamipatra closing line says "action as per law" without quoting IPC/BNS section numbers (please verify wording for your office).
