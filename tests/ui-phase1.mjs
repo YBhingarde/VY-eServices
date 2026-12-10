@@ -1,4 +1,5 @@
 // Phase 1 UI test: uses the new admin pages and website features in a real browser (desktop + mobile)
+// Needs the migrated OLD-format test DB (customers / bills from tests/seed-old.sql): run `npm run test:db` first, then `npm run dev:test`.
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { check, done, BASE, ADMIN_PASS, RUN_IP } from './lib.mjs';

@@ -2,7 +2,7 @@
 
 Status legend: `todo` · `done` · `skipped (reason)`
 
-**Next step:** Final – full regression on a fresh DB, README, REPORT.md
+**Next step:** none – all done. Owner reviews, runs the remote migrations and deploys (see REPORT.md)
 
 ## Step 0
 - [done] Read codebase, backup `.wrangler/state` → `../vy-backup/state-20261210-1221`
@@ -97,6 +97,12 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - [done] Kept light on purpose: A4 document previews / printouts, image and PDF previews (black signatures on transparent), QR codes; logo gets a light backing
 - [done] Tests: `tests/ui-dark.mjs` (47 checks desktop + 360 px: default, toggle, saved, labels in 3 languages, tool fields, paper stays white in preview and print, SSR pages, back to light)
 - [skipped] Admin panel dark mode: internal screen, not asked for; it keeps the light theme
+
+## Final (commit "Final: README, REPORT, regression")
+- [done] Migrations on an old-format DB and a fresh DB, twice each (`tests/db-check.mjs`)
+- [done] Full regression on a fresh DB (schema.sql + migrations): every suite; `api-phase1` re-run on the migrated old-format DB because it checks bills seeded by `seed-old.sql` (documented at the top of the test)
+- [done] Second full regression on the migrated old-format DB (the real deploy case): every suite passes, incl. api-phase1 96/96 and ui-phase1 69/69. Test-only fixes: picker search now uses "income tax" ("income" correctly also finds hamipatra); UPI QR check waits for the async download button; raw /sitemap.xml dropped from the visual smoke list (Chrome XML viewer, content covered by api-phase5)
+- [done] README (features, structure, migrations in order, `TELEGRAM_BOT_TOKEN`, settings, tests, 2FA recovery, credits), REPORT.md (Marathi summary first), `.gitignore` + `.wrangler-fresh/`
 
 ## Decisions
 - Testing: `wrangler dev --env-file tests/.env.test` (test-only password, `.dev.vars` is never opened). Test DB lives in `.wrangler-test/` (`--persist-to`), so the owner's local DB only receives the migrations.

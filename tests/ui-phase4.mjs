@@ -128,7 +128,7 @@ for (const [vname, vp] of [['desktop', { width: 1366, height: 860 }], ['mobile',
   check((await p.inputValue('#wlOut')) === 'https://wa.me/919876543210?text=' + encodeURIComponent('नमस्कार') && await p.isVisible('#wlQr canvas'), `${V} WhatsApp link + QR`);
   await set('#wlN', '12345'); check((await txt('#wlQr')).length > 5, `${V} bad number → message`);
   await open('upiqr'); await set('#uqId', 'bad id'); check((await txt('#uqOut')).length > 5, `${V} invalid UPI ID → message`);
-  await set('#uqId', 'vytest@okaxis'); await set('#uqAmt', 250); await p.waitForTimeout(300);
+  await set('#uqId', 'vytest@okaxis'); await set('#uqAmt', 250); await p.waitForSelector('#uqLink'); await p.waitForSelector('#uqDl', { state: 'visible', timeout: 10000 }).catch(() => {});
   if (!(await p.$('#uqLink'))) console.log('DEBUG uq', await txt('#uqOut'), await p.inputValue('#uqId'), await p.inputValue('#uqAmt'));
   check((await txt('#uqLink')).includes('am=250.00') && (await txt('#uqLink')).includes('pa=vytest%40okaxis') && await p.isVisible('#uqDl'), `${V} UPI QR with exact amount`);
   // IFSC UI
@@ -138,7 +138,7 @@ for (const [vname, vp] of [['desktop', { width: 1366, height: 860 }], ['mobile',
   check(online ? /state bank/i.test(await txt('#lsRes')) : (await txt('#lsOut .err')).length > 5, `${V} IFSC result shown (${online ? 'online' : 'offline message'})`);
   // picker search + categories
   await open('resize');
-  await p.fill('#pkQ', 'income'); check((await p.locator('#picker .pk').count()) === 1 && (await p.getAttribute('#picker .pk', 'data-id')) === 'tax', `${V} picker search "income" → tax tool`);
+  await p.fill('#pkQ', 'income tax'); check((await p.locator('#picker .pk').count()) === 1 && (await p.getAttribute('#picker .pk', 'data-id')) === 'tax', `${V} picker search "income tax" → tax tool`);
   await p.fill('#pkQ', 'पासपोर्ट'); check(await p.locator('#picker .pk[data-id="photosheet"]').count() === 1, `${V} picker search in Marathi`);
   await p.fill('#pkQ', ''); await p.click('#pkCats [data-cat="calc"]');
   check((await p.locator('#picker .pk').count()) === (await p.evaluate(() => TOOLS.filter((x) => x.cat === 'calc').length)), `${V} category filter`);

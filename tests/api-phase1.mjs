@@ -1,4 +1,5 @@
 // Phase 1 API tests: roles (401/403), validation (400), customers, payments, cash book, reports, staff, leads, reminders, backup/restore
+// Needs the migrated OLD-format test DB (it checks bills seeded by tests/seed-old.sql): run `npm run test:db` first, then `npm run dev:test`.
 import { req, login, check, done, roles, ADMIN_PASS } from './lib.mjs';
 
 const a = await login('', ADMIN_PASS);

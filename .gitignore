@@ -6,3 +6,4 @@ tests/tmp/
 tests/.env.test
 test-results/
 playwright-report/
+.wrangler-fresh/
