@@ -75,7 +75,7 @@
     .flist.conv li b { color: var(--navy); font-size: 1.05rem; }
     .flist.conv li.cur { background: var(--orange-soft); border-color: rgba(255,122,0,.3); }
     .ty-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
-    .ty-bar select { width: auto; }
+    .ty-bar select { width: auto; flex: 0 0 auto; }
     .ty-stats { display: flex; gap: 8px; margin-left: auto; }
     .ty-stats span { text-align: center; padding: 6px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
     .ty-stats b { display: block; font-size: 1.3rem; color: var(--navy); line-height: 1.1; }
@@ -406,10 +406,12 @@
         <h2><span class="ic"></span><span data-i18n="tl.typing"></span></h2>
         <p class="lead" data-i18n="ty.sub"></p>
         <div class="ty-bar">
-          <select class="input" id="tyDur"><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
+          <select class="input" id="tyLang" aria-label="Language"><option value="en">English</option><option value="mr">मराठी</option><option value="hi">हिंदी</option></select>
+          <select class="input" id="tyDur" aria-label="Time"><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
           <button class="btn btn-ghost" id="tyNew"><i class="ti ti-refresh"></i><span data-i18n="ty.new"></span></button>
           <div class="ty-stats"><span><b id="tyTime">1:00</b><small data-i18n="ty.time"></small></span><span><b id="tyWpm">0</b><small>WPM</small></span><span><b id="tyAcc">100%</b><small data-i18n="ty.acc"></small></span></div>
         </div>
+        <p class="note" id="tyNote" data-i18n="ty.devnote" hidden></p>
         <div class="ty-text" id="tyText"></div>
         <textarea class="input ty-in" id="tyIn" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-ph="ty.ph"></textarea>
         <div class="big-res" id="tyRes" hidden><div class="hl"><b id="tyNet">–</b><small data-i18n="ty.net"></small></div><div><b id="tyGross">–</b><small data-i18n="ty.gross"></small></div><div><b id="tyErr">–</b><small data-i18n="ty.errs"></small></div></div>
@@ -461,14 +463,17 @@
   <script src="js/i18n-tools.js"></script>
   <script src="js/i18n-calc.js"></script>
   <script src="js/i18n-pdf.js"></script>
+  <script src="js/i18n-lang.js"></script>
   <script src="js/review.js"></script>
   <script src="js/vendor/qrcode.js"></script>
   <script src="js/imgkit.js"></script>
+  <script src="js/lang-core.js"></script>
   <script src="js/tools.js"></script>
   <script src="js/tools-img.js"></script>
   <script src="js/tools-calc.js"></script>
   <script src="js/tools-elig.js"></script>
   <script src="js/tools-pdf.js"></script>
+  <script src="js/tools-lang.js"></script>
   <script src="js/pwa.js"></script>
 </body>
 </html>

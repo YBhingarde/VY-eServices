@@ -2,7 +2,7 @@
 
 Status legend: `todo` · `done` · `skipped (reason)`
 
-**Next step:** Phase 7 – Marathi/Hindi tools
+**Next step:** Phase 8 – Document generators
 
 ## Step 0
 - [done] Read codebase, backup `.wrangler/state` → `../vy-backup/state-20261210-1221`
@@ -74,8 +74,12 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - [done] Tests: `tests/make-pdf-fixtures.cjs` (5-page PDF with one rotated page, RC4-encrypted PDFs written by hand since pdf-lib cannot encrypt, 2-colour signature), `tests/ui-phase6.mjs` (57 checks: every output PDF re-opened and checked: page order by colour, rotations, signature position + orientation via pixels, watermark pixels, page-number text position, unlock)
 - [done] Bugs found and fixed while testing: element ids clashed with older tools (`pgGo`, `sg*`) → new prefixes `og` / `pv`
 
-## Phase 7 – Marathi/Hindi tools
-- [todo] Kruti Dev ↔ Unicode · phonetic typing · Marathi/Hindi typing test
+## Phase 7 – Marathi/Hindi tools (commit "Phase 7")
+- [done] Kruti Dev 010 ↔ Unicode converter (`js/lang-core.js` logic, `js/tools-lang.js` UI): live conversion both ways, example, copy, "use result as input" (round trip), font note. Kruti → Unicode follows the ISC-licensed kru2uni table (credited in the code); Unicode → Kruti written for this site (ि before the cluster, reph र् → Z after the syllable, ligature glyphs {k K J | } ) = …, half letters without a glyph as letter + ~)
+- [done] Phonetic typing (Roman → Devanagari, live): conjuncts from consonant runs, aa/ii/uu matras, M/H/.N marks, | → ।, {English} kept, optional ०-९ digits, Marathi (z = झ) / Hindi (z = ज़) mode, key-help table generated from the same tables
+- [done] Typing test: language select English / मराठी / हिंदी with 4 passages each, comparison letter-by-letter as the eye sees it (conjunct + matra = one letter, colour spans never split a conjunct), NFC normalising, keyboard note for Devanagari
+- [done] Tests: `tests/lang-unit.mjs` (112 checks: क्ष ज्ञ श्र र्य र्का, all matras, nukta, digits, 40 round-trip words, phonetic, graphemes) and `tests/ui-phase7.mjs` (69 checks desktop + mobile, clipboard, 3 languages, no horizontal scroll)
+- [done] Bugs found while testing: the original kru2uni clean-up "्र्" → "र्" broke त्र्य (स्वातंत्र्य) → removed; reph inside त्र्य was mis-detected → look-behind; nukta letters normalised (NFC) both ways; ç / Ý (प्र / फ्र glyphs) replaced by the common iz / Qz
 
 ## Phase 8 – Document generators
 - [todo] Biodata/resume · lagna biodata · hamipatra · Marathi arj
@@ -109,3 +113,6 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - Service worker is network-first for everything it handles, so a deploy is visible at once online; bump `VERSION` in `public/sw.js` when the cached core files change.
 - PDF tools: pdf-lib only writes Latin text (page numbers "Page 1 of N"); every Devanagari text (watermark, "पान 1 / N") is drawn on a canvas and embedded as an image (hard rule 8).
 - Remove password re-draws pages as JPEG images (text no longer selectable), told to the user. This is the only way in the browser without a decryption library.
+- Kruti Dev: the site cannot ship the Kruti Dev font (licence), so Kruti text is shown as typed (Latin letters) with a note to pick "Kruti Dev 010" in Word. ASCII digits stay as they are; Devanagari digits map to the Kruti digit glyphs.
+- Typing test WPM for Marathi / Hindi uses the same rule as English (5 characters = 1 word, Unicode characters), errors counted per visible letter.
+- Phonetic typing: a consonant at the end of a word keeps its "a" (kamal → कमल); `~` gives a halant. Text in {braces} is not converted.

@@ -119,3 +119,14 @@ details.ded summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .pf-msg.err { color: #B4232A; } .pf-msg.ok { color: var(--green); }
 #mkPrev canvas { max-width: 100%; height: auto; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
 @media (max-width: 480px) { .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Marathi / Hindi tools (tools-lang.js) ===== */
+.lg-ta { width: 100%; resize: vertical; font-size: 1rem; line-height: 1.6; min-height: 120px; }
+.lg-dev { font-family: Mukta, "Nirmala UI", "Noto Sans Devanagari", sans-serif; font-size: 1.08rem; }
+.lg-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.lg-h { margin: 4px 0 6px; font-size: 1rem; color: var(--navy); }
+.lg-sub { margin: 12px 0 6px; font-size: .85rem; color: var(--muted); }
+.lg-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.lg-key { display: inline-flex; gap: 6px; align-items: baseline; padding: 4px 9px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: .9rem; }
+.lg-key b { font-family: ui-monospace, Consolas, monospace; color: var(--orange); font-size: .82rem; }
+.ty-text.dev, .ty-in.dev { font-family: Mukta, "Nirmala UI", "Noto Sans Devanagari", sans-serif; font-size: 1.12rem; }

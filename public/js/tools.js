@@ -112,7 +112,7 @@ Object.assign(I18N.mr, {
   'ld.sub': '7/12 उतारा, खरेदीखत किंवा प्लॉटसाठी जमिनीचे क्षेत्र एका युनिटमधून दुसऱ्यात बदला.', 'ld.val': 'क्षेत्र', 'ld.unit': 'युनिट',
   'ld.guntha': 'गुंठा', 'ld.acre': 'एकर', 'ld.hectare': 'हेक्टर', 'ld.are': 'आर', 'ld.sqft': 'चौ. फूट', 'ld.sqm': 'चौ. मीटर', 'ld.sqyd': 'चौ. यार्ड',
   'ld.ag': 'एकर – गुंठे', 'ld.ha': 'हेक्टर – आर (7/12 प्रमाणे)', 'ld.note': '1 गुंठा = 1089 चौ. फूट, 1 एकर = 40 गुंठे, 1 हेक्टर = 100 आर. अधिकृत कामासाठी सरकारी नोंदी तपासा.',
-  'ty.sub': 'भरती परीक्षेसारखा English टायपिंग सराव. खालच्या box मध्ये टाईप करायला सुरुवात केली की वेळ सुरू होईल.', 'ty.new': 'नवीन परिच्छेद', 'ty.time': 'वेळ', 'ty.acc': 'अचूकता',
+  'ty.sub': 'भरती परीक्षेसारखा English / मराठी / हिंदी टायपिंग सराव. खालच्या box मध्ये टाईप करायला सुरुवात केली की वेळ सुरू होईल.', 'ty.new': 'नवीन परिच्छेद', 'ty.time': 'वेळ', 'ty.acc': 'अचूकता',
   'ty.ph': 'इथे टाईप करायला सुरुवात करा…', 'ty.net': 'Net WPM', 'ty.gross': 'Gross WPM', 'ty.errs': 'चुका',
   'wc.ph': 'इथे मजकूर टाका किंवा paste करा…', 'wc.words': 'शब्द', 'wc.chars': 'अक्षरे', 'wc.nospace': 'जागेशिवाय', 'wc.sent': 'वाक्ये', 'wc.lines': 'ओळी', 'wc.clear': 'रिकामे करा',
   'in.p': 'मूळ रक्कम (₹)', 'in.type': 'व्याजाचा प्रकार', 'in.simple': 'सरळ व्याज', 'in.q': 'चक्रवाढ: तिमाही (FD)', 'in.m': 'चक्रवाढ: मासिक', 'in.h': 'चक्रवाढ: सहामाही', 'in.y': 'चक्रवाढ: वार्षिक', 'in.mat': 'मुदतीनंतर रक्कम',
@@ -121,7 +121,7 @@ Object.assign(I18N.hi, {
   'ld.sub': '7/12, बैनामा या प्लॉट के लिए ज़मीन का क्षेत्रफल एक यूनिट से दूसरे में बदलें.', 'ld.val': 'क्षेत्रफल', 'ld.unit': 'यूनिट',
   'ld.guntha': 'गुंठा', 'ld.acre': 'एकड़', 'ld.hectare': 'हेक्टेयर', 'ld.are': 'आर', 'ld.sqft': 'वर्ग फुट', 'ld.sqm': 'वर्ग मीटर', 'ld.sqyd': 'वर्ग गज',
   'ld.ag': 'एकड़ – गुंठा', 'ld.ha': 'हेक्टेयर – आर (7/12 अनुसार)', 'ld.note': '1 गुंठा = 1089 वर्ग फुट, 1 एकड़ = 40 गुंठा, 1 हेक्टेयर = 100 आर. आधिकारिक काम के लिए सरकारी रिकॉर्ड जाँचें.',
-  'ty.sub': 'भर्ती परीक्षा जैसा English टाइपिंग अभ्यास. नीचे box में टाइप शुरू करते ही समय शुरू होगा.', 'ty.new': 'नया पैराग्राफ', 'ty.time': 'समय', 'ty.acc': 'शुद्धता',
+  'ty.sub': 'भर्ती परीक्षा जैसा English / हिंदी / मराठी टाइपिंग अभ्यास. नीचे box में टाइप शुरू करते ही समय शुरू होगा.', 'ty.new': 'नया पैराग्राफ', 'ty.time': 'समय', 'ty.acc': 'शुद्धता',
   'ty.ph': 'यहाँ टाइप करना शुरू करें…', 'ty.net': 'Net WPM', 'ty.gross': 'Gross WPM', 'ty.errs': 'गलतियाँ',
   'wc.ph': 'यहाँ text लिखें या paste करें…', 'wc.words': 'शब्द', 'wc.chars': 'अक्षर', 'wc.nospace': 'बिना space', 'wc.sent': 'वाक्य', 'wc.lines': 'पंक्तियाँ', 'wc.clear': 'खाली करें',
   'in.p': 'मूल राशि (₹)', 'in.type': 'ब्याज का प्रकार', 'in.simple': 'साधारण ब्याज', 'in.q': 'चक्रवृद्धि: तिमाही (FD)', 'in.m': 'चक्रवृद्धि: मासिक', 'in.h': 'चक्रवृद्धि: छमाही', 'in.y': 'चक्रवृद्धि: वार्षिक', 'in.mat': 'परिपक्वता राशि',
@@ -130,7 +130,7 @@ Object.assign(I18N.en, {
   'ld.sub': 'Convert land area for 7/12 extracts, sale deeds or plots.', 'ld.val': 'Area', 'ld.unit': 'Unit',
   'ld.guntha': 'Guntha', 'ld.acre': 'Acre', 'ld.hectare': 'Hectare', 'ld.are': 'Are', 'ld.sqft': 'Sq ft', 'ld.sqm': 'Sq m', 'ld.sqyd': 'Sq yard',
   'ld.ag': 'Acre – guntha', 'ld.ha': 'Hectare – are (as on 7/12)', 'ld.note': '1 guntha = 1089 sq ft, 1 acre = 40 guntha, 1 hectare = 100 are. Check government records for official work.',
-  'ty.sub': 'Exam-style English typing practice. The timer starts when you begin typing in the box below.', 'ty.new': 'New passage', 'ty.time': 'Time', 'ty.acc': 'Accuracy',
+  'ty.sub': 'Exam-style English / Marathi / Hindi typing practice. The timer starts when you begin typing in the box below.', 'ty.new': 'New passage', 'ty.time': 'Time', 'ty.acc': 'Accuracy',
   'ty.ph': 'Start typing here…', 'ty.net': 'Net WPM', 'ty.gross': 'Gross WPM', 'ty.errs': 'Errors',
   'wc.ph': 'Type or paste text here…', 'wc.words': 'Words', 'wc.chars': 'Characters', 'wc.nospace': 'No spaces', 'wc.sent': 'Sentences', 'wc.lines': 'Lines', 'wc.clear': 'Clear',
   'in.p': 'Principal (₹)', 'in.type': 'Interest type', 'in.simple': 'Simple interest', 'in.q': 'Compound: quarterly (FD)', 'in.m': 'Compound: monthly', 'in.h': 'Compound: half-yearly', 'in.y': 'Compound: yearly', 'in.mat': 'Maturity amount',
@@ -689,38 +689,63 @@ Object.assign(I18N.en, {
   ['ldV', 'ldU'].forEach((id) => $('#' + id).addEventListener('input', land)); land();
 
   // =============== 19. Typing speed test ===============
-  const PASSAGES = [
+  const PASSAGES = {
+    en: [
     'Digital services have changed the way citizens apply for government schemes. Today a student in a small village can fill an admission form, pay the fee online and download the receipt within minutes. Good typing speed and accuracy help candidates finish such work quickly and without mistakes.',
     'Agriculture is the backbone of the rural economy. Farmers depend on timely rain, quality seeds and fair prices for their crops. Many state schemes now offer subsidies for drip irrigation, crop insurance and farm machinery, and the applications for these schemes are mostly accepted online.',
     'A clerk in a government office handles letters, files and records every day. The work requires patience, clear language and attention to detail. Candidates preparing for clerical posts should practise typing daily, because speed improves slowly and accuracy matters more than speed.',
     'Public libraries play an important role in building a reading culture. They provide free access to books, newspapers and the internet for people who cannot afford them. A well maintained library becomes a meeting place for students, job seekers and senior citizens of the town.',
     'Cleanliness is not only the duty of the municipal staff but of every citizen. Simple habits such as using dustbins, separating wet and dry waste and avoiding plastic bags can keep our streets clean. When people work together, even a large city can become clean and healthy.',
-  ];
-  let TY = { text: '', start: 0, timer: null, done: false, dur: 60 };
+  ],
+    mr: [
+      'डिजिटल सेवांमुळे नागरिकांचे जीवन सोपे झाले आहे. आता गावातील विद्यार्थीसुद्धा मोबाईलवरून प्रवेश अर्ज भरू शकतो, फी भरू शकतो आणि पावती डाउनलोड करू शकतो. अचूक आणि वेगवान टायपिंगमुळे अशी कामे कमी वेळात पूर्ण होतात.',
+      'शेती हा ग्रामीण अर्थव्यवस्थेचा कणा आहे. शेतकऱ्यांना वेळेवर पाऊस, चांगले बियाणे आणि पिकाला योग्य भाव मिळणे आवश्यक असते. ठिबक सिंचन, पीक विमा आणि शेती अवजारांसाठी शासन अनेक योजना राबवते.',
+      'सार्वजनिक वाचनालये वाचन संस्कृती वाढवण्याचे महत्त्वाचे काम करतात. तिथे पुस्तके, वर्तमानपत्रे आणि इंटरनेट मोफत मिळते. विद्यार्थी, नोकरी शोधणारे तरुण आणि ज्येष्ठ नागरिक यांच्यासाठी वाचनालय हक्काचे ठिकाण असते.',
+      'स्वच्छता ही फक्त महानगरपालिकेची नाही तर प्रत्येक नागरिकाची जबाबदारी आहे. कचराकुंडीचा वापर करणे, ओला आणि सुका कचरा वेगळा ठेवणे आणि प्लास्टिक पिशव्या टाळणे अशा सवयींनी आपले शहर स्वच्छ राहते.',
+    ],
+    hi: [
+      'डिजिटल सेवाओं ने नागरिकों का जीवन आसान बना दिया है। अब गाँव का विद्यार्थी भी मोबाइल से प्रवेश फॉर्म भर सकता है, शुल्क जमा कर सकता है और रसीद डाउनलोड कर सकता है। सही और तेज़ टाइपिंग से ऐसे काम जल्दी पूरे होते हैं।',
+      'कृषि ग्रामीण अर्थव्यवस्था की रीढ़ है। किसानों को समय पर बारिश, अच्छे बीज और फसल का उचित मूल्य मिलना ज़रूरी है। ड्रिप सिंचाई, फसल बीमा और कृषि यंत्रों के लिए सरकार कई योजनाएँ चलाती है।',
+      'स्वच्छता केवल नगर निगम के कर्मचारियों का ही नहीं बल्कि हर नागरिक का कर्तव्य है। कूड़ेदान का उपयोग करना, गीला और सूखा कचरा अलग रखना और प्लास्टिक की थैलियों से बचना जैसी आदतें शहर को साफ़ रखती हैं।',
+      'सरकारी कार्यालय में लिपिक को रोज़ पत्र, फ़ाइलें और अभिलेख संभालने होते हैं। इस काम में धैर्य, स्पष्ट भाषा और बारीकी की ज़रूरत होती है। लिपिक पद की तैयारी करने वाले उम्मीदवारों को रोज़ टाइपिंग का अभ्यास करना चाहिए।',
+    ],
+  };
+  // Marathi / Hindi text is compared letter by letter as the eye sees it (क्षि is one letter), see VYLang.graphemes
+  const tyNorm = (v) => (v.normalize ? v.normalize('NFC') : v);
+  const tySplit = (v) => (window.VYLang ? VYLang.graphemes(v) : [...v]);
+  let TY = { text: '', segs: [], start: 0, timer: null, done: false, dur: 60 };
   function tyNew() {
     clearInterval(TY.timer);
-    const cur = TY.text; let next = cur;
-    while (next === cur) next = PASSAGES[Math.floor(Math.random() * PASSAGES.length)];
-    TY = { text: next, start: 0, timer: null, done: false, dur: +$('#tyDur').value };
+    const lang = $('#tyLang').value, list = PASSAGES[lang] || PASSAGES.en, cur = TY.text; let next = cur;
+    while (next === cur) next = tyNorm(list[Math.floor(Math.random() * list.length)]);
+    TY = { text: next, segs: tySplit(next), start: 0, timer: null, done: false, dur: +$('#tyDur').value };
+    const dev = lang !== 'en';
+    $('#tyText').classList.toggle('dev', dev); $('#tyIn').classList.toggle('dev', dev); $('#tyNote').hidden = !dev;
+    $('#tyText').lang = $('#tyIn').lang = lang;
     $('#tyIn').value = ''; $('#tyIn').disabled = false; $('#tyRes').hidden = true;
     $('#tyTime').textContent = fmtT(TY.dur); $('#tyWpm').textContent = '0'; $('#tyAcc').textContent = '100%';
     tyPaint('');
   }
   const fmtT = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec) % 60).padStart(2, '0')}`;
-  function tyPaint(typed) {
-    const tx = TY.text; let html = '';
-    for (let i = 0; i < tx.length; i++) {
-      const ch = esc(tx[i]);
-      if (i < typed.length) html += `<span class="${typed[i] === tx[i] ? 'ok' : 'bad'}">${ch}</span>`;
-      else if (i === typed.length) html += `<span class="cur">${ch}</span>`;
-      else html += ch;
+  // Walk the passage letter by letter: finished letters are green / red, the first unfinished one gets the cursor
+  function tyCompare(typed) {
+    const marks = []; let pos = 0, errs = 0, done = 0;
+    for (const g of TY.segs) {
+      const end = pos + g.length;
+      if (typed.length >= end) { const ok = typed.slice(pos, end) === g; marks.push(ok ? 'ok' : 'bad'); done++; if (!ok) errs++; } else marks.push(marks.includes('cur') ? '' : 'cur');
+      pos = end;
     }
+    return { marks, errs, done };
+  }
+  function tyPaint(typed) {
+    const { marks } = tyCompare(typed); let html = '';
+    TY.segs.forEach((g, i) => { const ch = esc(g); html += marks[i] ? `<span class="${marks[i]}">${ch}</span>` : ch; });
     $('#tyText').innerHTML = html;
   }
   function tyStats(final) {
-    const typed = $('#tyIn').value, mins = Math.max(1 / 60, (Date.now() - TY.start) / 60000);
-    let errs = 0; for (let i = 0; i < typed.length; i++) if (typed[i] !== TY.text[i]) errs++;
-    const gross = typed.length / 5 / mins, net = Math.max(0, gross - errs / mins), acc = typed.length ? ((typed.length - errs) / typed.length) * 100 : 100;
+    const typed = tyNorm($('#tyIn').value), mins = Math.max(1 / 60, (Date.now() - TY.start) / 60000);
+    const { errs, done } = tyCompare(typed);
+    const gross = typed.length / 5 / mins, net = Math.max(0, gross - errs / mins), acc = done ? ((done - errs) / done) * 100 : 100;
     $('#tyWpm').textContent = Math.round(net); $('#tyAcc').textContent = Math.round(acc) + '%';
     if (final) { $('#tyNet').textContent = Math.round(net); $('#tyGross').textContent = Math.round(gross); $('#tyErr').textContent = errs; $('#tyRes').hidden = false; }
   }
@@ -731,11 +756,11 @@ Object.assign(I18N.en, {
       TY.start = Date.now();
       TY.timer = setInterval(() => { const left = TY.dur - Math.floor((Date.now() - TY.start) / 1000); $('#tyTime').textContent = fmtT(left); tyStats(false); if (left <= 0) tyEnd(); }, 250);
     }
-    const typed = $('#tyIn').value; tyPaint(typed);
+    const typed = tyNorm($('#tyIn').value); tyPaint(typed);
     if (typed.length >= TY.text.length) tyEnd();
   });
   $('#tyIn').addEventListener('paste', (e) => e.preventDefault());
-  $('#tyNew').addEventListener('click', tyNew); $('#tyDur').addEventListener('change', tyNew);
+  $('#tyNew').addEventListener('click', tyNew); $('#tyDur').addEventListener('change', tyNew); $('#tyLang').addEventListener('change', tyNew);
   tyNew();
 
   // =============== 20. Word / character counter ===============

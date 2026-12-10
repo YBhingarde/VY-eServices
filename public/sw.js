@@ -1,7 +1,7 @@
 // VY E-Services service worker. Bump VERSION on every deploy that changes cached files.
 // Rules: pages are network-first (always fresh when online, cached copy when offline);
 // /api/ and /admin/ are never touched; heavy OCR/PDF libraries are not cached here.
-const VERSION = 'vy-2026-12-10-2';
+const VERSION = 'vy-2026-12-10-3';
 const CORE = ['/', '/tools', '/offline', '/css/style.css', '/css/tools.css', '/css/pages.css', '/js/config.js', '/js/i18n.js', '/js/main.js', '/js/pwa.js', '/images/logo/vy-logo.png', '/images/logo/favicon.png'];
 
 self.addEventListener('install', (e) => {
