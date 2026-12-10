@@ -2,7 +2,7 @@
 
 Status legend: `todo` · `done` · `skipped (reason)`
 
-**Next step:** Last – dark mode toggle, then final regression + README / REPORT
+**Next step:** Final – full regression on a fresh DB, README, REPORT.md
 
 ## Step 0
 - [done] Read codebase, backup `.wrangler/state` → `../vy-backup/state-20261210-1221`
@@ -91,8 +91,12 @@ Status legend: `todo` · `done` · `skipped (reason)`
 - [done] Tests: `tests/ui-phase8.mjs` (83 checks desktop + mobile: preview, saving + reload, reset, print mode shows only the document, Chrome PDF = 1 A4 page with the text, HTML injection, gender forms, language switches)
 - [done] Bugs found while testing: a full biodata ran onto page 2 → compact rows + 2-column kundali table; the last change before leaving the page could be lost to the save delay → flush on pagehide / visibilitychange
 
-## Last
-- [todo] Dark mode toggle
+## Last – Dark mode (commit "Dark mode")
+- [done] `css/dark.css` (variables + overrides for surfaces that are hard-coded white) and `js/theme.js` (in `<head>`, applied before the first paint, saved as `vy_theme`); moon / sun button in the header of the home page, tools page, every server-rendered page (bharti / yojana / blog / links) and the offline page
+- [done] Light stays the default, also when the phone prefers dark. Browser bar colour (`theme-color`) follows. Button label translated (server pages get it from `PT`, others from `I18N`)
+- [done] Kept light on purpose: A4 document previews / printouts, image and PDF previews (black signatures on transparent), QR codes; logo gets a light backing
+- [done] Tests: `tests/ui-dark.mjs` (47 checks desktop + 360 px: default, toggle, saved, labels in 3 languages, tool fields, paper stays white in preview and print, SSR pages, back to light)
+- [skipped] Admin panel dark mode: internal screen, not asked for; it keeps the light theme
 
 ## Decisions
 - Testing: `wrangler dev --env-file tests/.env.test` (test-only password, `.dev.vars` is never opened). Test DB lives in `.wrangler-test/` (`--persist-to`), so the owner's local DB only receives the migrations.

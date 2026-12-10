@@ -233,6 +233,7 @@ Object.assign(I18N.mr, {
   'tl.elig': 'मी पात्र आहे का?', 'tl.elig.d': 'भरती आणि योजनांची पात्रता', 'nav.yojana': 'योजना', 'nav.blog': 'ब्लॉग', 'nav.links': 'महत्त्वाच्या लिंक', 'bh.all': 'सर्व भरती पहा', 'pwa.install': 'App इंस्टॉल करा',
   'tl.upiqr': 'UPI QR (रकमेसह)', 'tl.upiqr.d': 'ठराविक रकमेचा QR',
   'tl.qr': 'QR Code बनवा', 'tl.qr.d': 'Link, UPI, text साठी QR',
+  'theme.dark': 'डार्क मोड', 'theme.light': 'लाईट मोड',
 });
 Object.assign(I18N.hi, {
   'svc.fee': 'सेवा शुल्क ₹{n}', 'mq.t1': 'पारदर्शक फीस', 'mq.t2': 'हर काम की रसीद', 'mq.t3': 'दस्तावेज़ सुरक्षित', 'mq.t4': 'घर बैठे सेवा', 'mq.t5': 'मराठी · हिंदी · English', 'mq.t6': '{n} मुफ़्त टूल्स',
@@ -296,6 +297,7 @@ Object.assign(I18N.hi, {
   'tl.elig': 'क्या मैं पात्र हूँ?', 'tl.elig.d': 'भर्ती और योजनाओं की पात्रता', 'nav.yojana': 'योजना', 'nav.blog': 'ब्लॉग', 'nav.links': 'ज़रूरी लिंक', 'bh.all': 'सभी भर्ती देखें', 'pwa.install': 'App इंस्टॉल करें',
   'tl.upiqr': 'UPI QR (राशि सहित)', 'tl.upiqr.d': 'तय राशि का QR',
   'tl.qr': 'QR Code बनाएँ', 'tl.qr.d': 'Link, UPI, text के लिए QR',
+  'theme.dark': 'डार्क मोड', 'theme.light': 'लाइट मोड',
 });
 Object.assign(I18N.en, {
   'svc.fee': 'Service fee ₹{n}', 'mq.t1': 'Transparent fees', 'mq.t2': 'Receipt for every job', 'mq.t3': 'Documents kept safe', 'mq.t4': 'Service from home', 'mq.t5': 'Marathi · Hindi · English', 'mq.t6': '{n} free tools',
@@ -359,6 +361,7 @@ Object.assign(I18N.en, {
   'tl.elig': 'Am I eligible?', 'tl.elig.d': 'Eligibility for jobs and schemes', 'nav.yojana': 'Schemes', 'nav.blog': 'Blog', 'nav.links': 'Important links', 'bh.all': 'See all jobs', 'pwa.install': 'Install app',
   'tl.upiqr': 'UPI QR with amount', 'tl.upiqr.d': 'QR for a fixed amount',
   'tl.qr': 'QR Code maker', 'tl.qr.d': 'QR for link, UPI, text',
+  'theme.dark': 'Dark mode', 'theme.light': 'Light mode',
 });
 
 // Tool list (used on both the home page and the tools page)

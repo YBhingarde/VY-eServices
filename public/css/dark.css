@@ -1,0 +1,60 @@
+/* ===== Dark theme =====
+   Switched on by js/theme.js (html[data-theme="dark"], saved as vy_theme). Light stays the default.
+   Most colours come from the variables; the rest overrides surfaces that are hard-coded white in the light theme.
+   Things that must stay light on purpose: the A4 document previews, image / PDF previews (signatures are black ink
+   on transparent), QR codes. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --navy: #9DB7FF; --navy-2: #3B6CF0; --navy-ink: #DCE6FF;
+  --orange-soft: rgba(255, 122, 0, .16);
+  --ink: #E5EBF6; --muted: #9AA8C2; --line: rgba(255, 255, 255, .11);
+  --glass: rgba(20, 28, 46, .68); --glass-strong: rgba(20, 28, 46, .88); --glass-border: rgba(255, 255, 255, .08);
+  --shadow: 0 1px 1px rgba(0, 0, 0, .25), 0 12px 32px rgba(0, 0, 0, .38); --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
+  --card: #18223A; --card-2: #111A2D; --navy-bg: #1E3A8A;
+}
+html[data-theme="dark"] body { background: #0B1220; color: var(--ink); }
+html[data-theme="dark"] .bg { background: linear-gradient(160deg, #0B1220 0%, #0E1A33 50%, #1A1420 100%); }
+html[data-theme="dark"] .bg span { opacity: .16; }
+html[data-theme="dark"] #preloader { background: #0B1220; }
+html[data-theme="dark"] body.lite .glass { background: rgba(20, 28, 46, .96); }
+html[data-theme="dark"] .modal { background: rgba(20, 28, 46, .94); }
+html[data-theme="dark"] .nav a:hover, html[data-theme="dark"] .nav a.active { background: rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .seg { background: rgba(255, 255, 255, .07); }
+
+/* white cards, buttons and fields -> dark surfaces */
+html[data-theme="dark"] :is(.btn-ghost, .seg button.active, .hero-visual .mini, .filters button, .cd, .bh-meta div, details.docs, .marquee .mi, .astats div,
+  .modal .mava, .to-top, .p-badge, .p-badge .bi, .hb-name, .rv-emoji, .rv-card, .tw-cats button, .tw-pts i, .tw-t, .sd-list, .rate .amt span, .drop-busy,
+  .tool .chip, .calc-tbl, details.ded, .pk-bar .chip, .el-grp, .pf-card, .pf-grip, .pf-acts button, .lg-key, .sp-lang a.active, .sp-chips a, .sp-facts > div,
+  .sp-box, .sp-nav a, .drop, .meta span, .flist li, .flist li .fi, .flist li button, .big-res div, .card-sec, .pj-grid a, .words-out, .ty-stats span, .ty-text) {
+  background-color: var(--card); background-image: none; border-color: var(--line);
+}
+html[data-theme="dark"] :is(.input, select.input, textarea.input) { background: var(--card-2); color: var(--ink); border-color: rgba(255, 255, 255, .14); }
+html[data-theme="dark"] .input::placeholder { color: #6F7D98; }
+html[data-theme="dark"] .input:focus { border-color: #5B85F5; box-shadow: 0 0 0 4px rgba(91, 133, 245, .2); }
+
+/* navy backgrounds (white text on them) keep a deep navy instead of the light accent */
+html[data-theme="dark"] :is(.btn-navy, .filters button.active, .tw-cats button.on, .tool .chip.on, .calc-tbl thead th, .pk-bar .chip.on, .sp-chips a.active, .sp-nav a.active, .pk.active) {
+  background: var(--navy-bg); border-color: var(--navy-bg); color: #fff;
+}
+html[data-theme="dark"] :is(.bh-head, .modal::before) { background: linear-gradient(135deg, #12275E, #1E3A8A); }
+html[data-theme="dark"] .bar-split span:first-child, html[data-theme="dark"] .bmi-bar i { filter: brightness(1.4); }
+
+html[data-theme="dark"] .stat b { background: linear-gradient(135deg, #DCE6FF, #7FA2FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* the navy logo needs a light backing on a dark page */
+html[data-theme="dark"] :is(.logo img, footer img, #preloader img, .hero-visual .main img.logo-big) { background: rgba(255, 255, 255, .92); border-radius: 12px; padding: 3px 8px; }
+
+/* status boxes: same meaning, dark-friendly tints */
+html[data-theme="dark"] .drop-err { background: rgba(229, 72, 77, .14); border-color: rgba(229, 72, 77, .4); color: #FFB4B0; }
+html[data-theme="dark"] :is(.verify, .sp-verify) { background: rgba(245, 158, 11, .12); border-color: rgba(245, 158, 11, .35); color: #FCD27B; }
+html[data-theme="dark"] :is(.verify.ok, .rv-ok) { background: rgba(18, 161, 80, .14); border-color: rgba(18, 161, 80, .4); color: #8BE0AE; }
+html[data-theme="dark"] :is(.svc small) { color: #5BD08A; }
+html[data-theme="dark"] .bmi-u { color: var(--muted); }
+
+/* keep these light: they show real paper / images */
+html[data-theme="dark"] :is(.preview img, .preview canvas, .pf-th, .pf-canvas, .sp-img, .ed-crop .h, .dc-prev .a4) { background-color: #fff; }
+html[data-theme="dark"] .dc-prev { background: #0F1729; }
+html[data-theme="dark"] .a4 { color: #1B1B1B; }
+
+/* theme button */
+.theme-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .7); color: var(--navy); display: grid; place-items: center; cursor: pointer; font-size: 1.1rem; flex: none; }
+html[data-theme="dark"] .theme-btn { background: var(--card); color: #FFD27A; }
